@@ -7,17 +7,24 @@ use Illuminate\Support\Facades\Route;
 
 
 return Application::configure(basePath: dirname(__DIR__))
-
     ->withRouting(
         using: function () {
             Route::middleware('api')
                 ->prefix('api')
+                ->namespace(config('global.namespace'))
                 ->group(base_path('routes/api.php'));
 
+            Route::middleware('api')
+                ->prefix('webhooks')
+                ->name('webhooks.')
+                ->namespace(config('global.namespace'))
+                ->group(base_path('routes/webhooks.php'));
+
             Route::middleware('web')
+                ->namespace(config('global.namespace'))
                 ->group(base_path('routes/web.php'));
         },
-        commands: __DIR__.'/../routes/console.php',
+        commands: __DIR__ . '/../routes/console.php',
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware) {
