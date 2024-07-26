@@ -9,12 +9,12 @@ use Illuminate\Support\Facades\Route;
 return Application::configure(basePath: dirname(__DIR__))
     ->withRouting(
         using: function () {
-            Route::middleware('api')
+            Route::middleware(['api', 'throttle:api'])
                 ->prefix('api')
                 ->namespace(config('global.namespace'))
                 ->group(base_path('routes/api.php'));
 
-            Route::middleware('api')
+            Route::middleware(['api', 'throttle:api'])
                 ->prefix('webhooks')
                 ->name('webhooks.')
                 ->namespace(config('global.namespace'))
