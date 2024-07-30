@@ -15,6 +15,7 @@
         "league/flysystem-path-prefixing": "^3.28",
         "league/flysystem-read-only": "^3.28",
         "league/flysystem-sftp-v3": "3.0",
+        "mavinoo/laravel-batch": "^2.4",
         "yajra/laravel-datatables-oracle": "^11.1"
     },
     "require-dev": {
