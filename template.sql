@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: localhost:3306
--- Generation Time: Jul 31, 2024 at 07:11 PM
+-- Generation Time: Jul 31, 2024 at 07:31 PM
 -- Server version: 8.0.30
 -- PHP Version: 8.3.9
 
@@ -616,6 +616,48 @@ CREATE TABLE `failed_jobs` (
 -- --------------------------------------------------------
 
 --
+-- Table structure for table `general_settings`
+--
+
+CREATE TABLE `general_settings` (
+  `id` bigint UNSIGNED NOT NULL,
+  `ar_name` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `en_name` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `ar_description` blob,
+  `en_description` blob,
+  `ar_company_name` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `en_company_name` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `ar_address` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `en_address` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `mobile` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `email` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `fax` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `telephone` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `whatsapp` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `viber` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `snapchat` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `facebook` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `twitter` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `instagram` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `google` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `linkedin` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `application_commission` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT '0',
+  `app_logo` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT '/uploads/placeholder/default_image.png',
+  `status` enum('active','inactive') COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'active',
+  `updated_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  `created_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Dumping data for table `general_settings`
+--
+
+INSERT INTO `general_settings` (`id`, `ar_name`, `en_name`, `ar_description`, `en_description`, `ar_company_name`, `en_company_name`, `ar_address`, `en_address`, `mobile`, `email`, `fax`, `telephone`, `whatsapp`, `viber`, `snapchat`, `facebook`, `twitter`, `instagram`, `google`, `linkedin`, `application_commission`, `app_logo`, `status`, `updated_at`, `created_at`) VALUES
+(1, 'تيمبليت', 'template', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '0', '/uploads/placeholder/default_image.png', 'active', '2024-07-31 19:21:11', '2024-07-31 19:21:11');
+
+-- --------------------------------------------------------
+
+--
 -- Table structure for table `jobs`
 --
 
@@ -670,7 +712,8 @@ INSERT INTO `migrations` (`id`, `migration`, `batch`) VALUES
 (3, '2024_07_31_172655_create_continents_table', 1),
 (4, '2024_07_31_182723_create_countries_table', 1),
 (5, '2024_07_31_184426_create_country_phone_codes_table', 1),
-(6, '2024_07_31_184437_create_cities_table', 1);
+(6, '2024_07_31_184437_create_cities_table', 1),
+(7, '2024_07_31_191427_create_general_settings_table', 2);
 
 -- --------------------------------------------------------
 
@@ -728,6 +771,12 @@ ALTER TABLE `country_phone_codes`
 ALTER TABLE `failed_jobs`
   ADD PRIMARY KEY (`id`),
   ADD UNIQUE KEY `failed_jobs_uuid_unique` (`uuid`);
+
+--
+-- Indexes for table `general_settings`
+--
+ALTER TABLE `general_settings`
+  ADD PRIMARY KEY (`id`);
 
 --
 -- Indexes for table `jobs`
@@ -791,6 +840,12 @@ ALTER TABLE `failed_jobs`
   MODIFY `id` bigint UNSIGNED NOT NULL AUTO_INCREMENT;
 
 --
+-- AUTO_INCREMENT for table `general_settings`
+--
+ALTER TABLE `general_settings`
+  MODIFY `id` bigint UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+
+--
 -- AUTO_INCREMENT for table `jobs`
 --
 ALTER TABLE `jobs`
@@ -800,7 +855,7 @@ ALTER TABLE `jobs`
 -- AUTO_INCREMENT for table `migrations`
 --
 ALTER TABLE `migrations`
-  MODIFY `id` int UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
+  MODIFY `id` int UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=8;
 
 --
 -- AUTO_INCREMENT for table `personal_access_tokens`

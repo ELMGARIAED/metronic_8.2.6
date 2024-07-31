@@ -20,12 +20,10 @@ return new class extends Migration
             $table->enum('status', ['active', 'inactive'])->default('active');
             $table->timestamp('updated_at')->default(DB::raw('CURRENT_TIMESTAMP on update CURRENT_TIMESTAMP'));
             $table->timestamp('created_at')->default(DB::raw('CURRENT_TIMESTAMP'));
-            $table->softDeletes();
 
             $table->foreign('country_id')
                 ->references('id')->on('countries')
                 ->onDelete('cascade');
-
 
             $table->engine = 'InnoDB';
             $table->charset = 'utf8mb4';
