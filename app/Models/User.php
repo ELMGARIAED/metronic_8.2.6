@@ -75,6 +75,16 @@ class User extends Authenticatable
     }
 
     /**
+     * Profile image attribute refactor value
+     * @param $value
+     * @return string|null
+     */
+    public function getProfileImageAttribute($value): ?string
+    {
+        return !is_null($value) ? asset($value) : null;
+    }
+
+    /**
      * Status Name attribute refactor value
      * @return mixed
      */
