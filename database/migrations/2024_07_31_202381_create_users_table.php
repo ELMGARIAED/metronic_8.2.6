@@ -21,10 +21,12 @@ return new class extends Migration
             $table->string('first_name');
             $table->string('last_name')->nullable();
             $table->string('email')->nullable();
+            $table->boolean('email_verified')->default(0);
             $table->string('profile_image')->default('/uploads/placeholder/user_avatar.png');
             $table->string('password');
             $table->boolean('is_admin')->default(0);
             $table->string('mobile')->nullable();
+            $table->boolean('mobile_verified')->default(0);
             $table->enum('main_language', ['ar', 'en'])->default('ar');
             $table->enum('status', ['active', 'inactive'])->default('active');
             $table->string('time_zone')->nullable();

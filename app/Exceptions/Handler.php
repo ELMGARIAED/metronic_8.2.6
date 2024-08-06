@@ -2,14 +2,18 @@
 
 namespace App\Exceptions;
 
+use Exception;
 use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Auth\AuthenticationException;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Foundation\Exceptions\Handler as ExceptionHandler;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Session\TokenMismatchException;
+use Illuminate\Support\Arr;
 use Illuminate\Validation\ValidationException;
+use League\OAuth2\Server\Exception\OAuthServerException;
 use Psr\Log\LogLevel;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Exception\HttpException;
@@ -69,6 +73,7 @@ class Handler extends ExceptionHandler
         ModelNotFoundException::class,
         TokenMismatchException::class,
         ValidationException::class,
+        OAuthServerException::class,
     ];
 
     /**
@@ -117,6 +122,19 @@ class Handler extends ExceptionHandler
     public function respond(array $data, array $headers = []): JsonResponse
     {
         return response()->json($data, $this->getStatusCode(), $headers);
+    }
+
+    /**
+     * Report or log an exception.
+     *
+     * @param Throwable $e
+     * @return void
+     *
+     * @throws Throwable
+     */
+    public function report(Throwable $e): void
+    {
+        parent::report($e);
     }
 
     /**
@@ -218,5 +236,23 @@ class Handler extends ExceptionHandler
         }
 
         return parent::render($request, $e);
+    }
+
+    /**
+     * @param $request
+     * @param AuthenticationException $exception
+     * @return RedirectResponse|JsonResponse
+     */
+    protected function unauthenticated($request, AuthenticationException $exception): JsonResponse|RedirectResponse
+    {
+        if (str_contains($request->url(), '/api/')){
+            return $this->setStatusCode(401)->respondWithError('Unauthenticated');
+        }
+        $guard = Arr::get($exception->guards(), 0);
+        $login = match ($guard) {
+            'admin' => '/admin/login',
+            default => '/',
+        };
+        return redirect()->guest($login);
     }
 }

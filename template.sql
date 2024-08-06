@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: localhost:3306
--- Generation Time: Aug 01, 2024 at 09:01 AM
+-- Generation Time: Aug 03, 2024 at 03:59 PM
 -- Server version: 8.0.30
 -- PHP Version: 8.3.9
 
@@ -787,7 +787,10 @@ INSERT INTO `migrations` (`id`, `migration`, `batch`) VALUES
 (18, '2024_08_01_084537_create_oauth_access_tokens_table', 11),
 (19, '2024_08_01_084538_create_oauth_refresh_tokens_table', 11),
 (20, '2024_08_01_084539_create_oauth_clients_table', 11),
-(21, '2024_08_01_084540_create_oauth_personal_access_clients_table', 11);
+(21, '2024_08_01_084540_create_oauth_personal_access_clients_table', 11),
+(22, '2024_08_03_155202_create_user_email_verifications_table', 12),
+(23, '2024_08_03_155219_create_user_mobile_verifications_table', 12),
+(24, '2024_08_03_155324_create_password_reset_tokens_table', 12);
 
 -- --------------------------------------------------------
 
@@ -904,6 +907,23 @@ CREATE TABLE `pages` (
 -- --------------------------------------------------------
 
 --
+-- Table structure for table `password_reset_tokens`
+--
+
+CREATE TABLE `password_reset_tokens` (
+  `id` bigint UNSIGNED NOT NULL,
+  `user_id` bigint UNSIGNED NOT NULL,
+  `token` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `token_request_at` timestamp NULL DEFAULT NULL,
+  `token_request_count` int NOT NULL DEFAULT '0',
+  `status` enum('active','inactive') COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'active',
+  `updated_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  `created_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- --------------------------------------------------------
+
+--
 -- Table structure for table `permissions`
 --
 
@@ -990,10 +1010,12 @@ CREATE TABLE `users` (
   `first_name` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
   `last_name` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
   `email` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `email_verified` tinyint(1) NOT NULL DEFAULT '0',
   `profile_image` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT '/uploads/placeholder/user_avatar.png',
   `password` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
   `is_admin` tinyint(1) NOT NULL DEFAULT '0',
   `mobile` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `mobile_verified` tinyint(1) NOT NULL DEFAULT '0',
   `main_language` enum('ar','en') COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'ar',
   `status` enum('active','inactive') COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'active',
   `time_zone` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
@@ -1006,8 +1028,42 @@ CREATE TABLE `users` (
 -- Dumping data for table `users`
 --
 
-INSERT INTO `users` (`id`, `role_id`, `currency_id`, `country_id`, `phone_code_id`, `first_name`, `last_name`, `email`, `profile_image`, `password`, `is_admin`, `mobile`, `main_language`, `status`, `time_zone`, `remember_token`, `updated_at`, `created_at`) VALUES
-(1, 1, 1, 85, 77, 'admin', NULL, 'admin@gmail.com', '/uploads/placeholder/user_avatar.png', '$2y$12$zt5OUHigDCim1pBacJURfev6B69ZWDOB.GFzXS5I.b2P0E0h.y1ke', 1, NULL, 'ar', 'active', NULL, NULL, '2024-08-01 09:00:22', '2024-08-01 05:59:53');
+INSERT INTO `users` (`id`, `role_id`, `currency_id`, `country_id`, `phone_code_id`, `first_name`, `last_name`, `email`, `email_verified`, `profile_image`, `password`, `is_admin`, `mobile`, `mobile_verified`, `main_language`, `status`, `time_zone`, `remember_token`, `updated_at`, `created_at`) VALUES
+(1, 1, 1, 85, 77, 'admin', NULL, 'admin@gmail.com', 0, '/uploads/placeholder/user_avatar.png', '$2y$12$zt5OUHigDCim1pBacJURfev6B69ZWDOB.GFzXS5I.b2P0E0h.y1ke', 1, NULL, 0, 'ar', 'active', NULL, NULL, '2024-08-01 09:00:22', '2024-08-01 05:59:53');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `user_email_verifications`
+--
+
+CREATE TABLE `user_email_verifications` (
+  `id` bigint UNSIGNED NOT NULL,
+  `user_id` bigint UNSIGNED NOT NULL,
+  `token` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `token_request_at` timestamp NULL DEFAULT NULL,
+  `token_request_count` int NOT NULL DEFAULT '0',
+  `status` enum('active','inactive') COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'active',
+  `updated_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  `created_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `user_mobile_verifications`
+--
+
+CREATE TABLE `user_mobile_verifications` (
+  `id` bigint UNSIGNED NOT NULL,
+  `user_id` bigint UNSIGNED NOT NULL,
+  `token` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `token_request_at` timestamp NULL DEFAULT NULL,
+  `token_request_count` int NOT NULL DEFAULT '0',
+  `status` enum('active','inactive') COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'active',
+  `updated_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  `created_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- --------------------------------------------------------
 
@@ -1150,6 +1206,13 @@ ALTER TABLE `pages`
   ADD PRIMARY KEY (`id`);
 
 --
+-- Indexes for table `password_reset_tokens`
+--
+ALTER TABLE `password_reset_tokens`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `password_reset_tokens_user_id_foreign` (`user_id`);
+
+--
 -- Indexes for table `permissions`
 --
 ALTER TABLE `permissions`
@@ -1186,6 +1249,20 @@ ALTER TABLE `users`
   ADD KEY `users_currency_id_foreign` (`currency_id`),
   ADD KEY `users_phone_code_id_foreign` (`phone_code_id`),
   ADD KEY `users_role_id_foreign` (`role_id`);
+
+--
+-- Indexes for table `user_email_verifications`
+--
+ALTER TABLE `user_email_verifications`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `user_email_verifications_user_id_foreign` (`user_id`);
+
+--
+-- Indexes for table `user_mobile_verifications`
+--
+ALTER TABLE `user_mobile_verifications`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `user_mobile_verifications_user_id_foreign` (`user_id`);
 
 --
 -- Indexes for table `walkthroughs`
@@ -1261,7 +1338,7 @@ ALTER TABLE `jobs`
 -- AUTO_INCREMENT for table `migrations`
 --
 ALTER TABLE `migrations`
-  MODIFY `id` int UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=22;
+  MODIFY `id` int UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=25;
 
 --
 -- AUTO_INCREMENT for table `oauth_clients`
@@ -1279,6 +1356,12 @@ ALTER TABLE `oauth_personal_access_clients`
 -- AUTO_INCREMENT for table `pages`
 --
 ALTER TABLE `pages`
+  MODIFY `id` bigint UNSIGNED NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT for table `password_reset_tokens`
+--
+ALTER TABLE `password_reset_tokens`
   MODIFY `id` bigint UNSIGNED NOT NULL AUTO_INCREMENT;
 
 --
@@ -1310,6 +1393,18 @@ ALTER TABLE `role_permissions`
 --
 ALTER TABLE `users`
   MODIFY `id` bigint UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
+
+--
+-- AUTO_INCREMENT for table `user_email_verifications`
+--
+ALTER TABLE `user_email_verifications`
+  MODIFY `id` bigint UNSIGNED NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT for table `user_mobile_verifications`
+--
+ALTER TABLE `user_mobile_verifications`
+  MODIFY `id` bigint UNSIGNED NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT for table `walkthroughs`
@@ -1346,6 +1441,12 @@ ALTER TABLE `currency_rates`
   ADD CONSTRAINT `currency_rates_currency_id_foreign` FOREIGN KEY (`currency_id`) REFERENCES `currencies` (`id`) ON DELETE CASCADE;
 
 --
+-- Constraints for table `password_reset_tokens`
+--
+ALTER TABLE `password_reset_tokens`
+  ADD CONSTRAINT `password_reset_tokens_user_id_foreign` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE;
+
+--
 -- Constraints for table `role_permissions`
 --
 ALTER TABLE `role_permissions`
@@ -1360,6 +1461,18 @@ ALTER TABLE `users`
   ADD CONSTRAINT `users_currency_id_foreign` FOREIGN KEY (`currency_id`) REFERENCES `currencies` (`id`) ON DELETE CASCADE,
   ADD CONSTRAINT `users_phone_code_id_foreign` FOREIGN KEY (`phone_code_id`) REFERENCES `country_phone_codes` (`id`) ON DELETE CASCADE,
   ADD CONSTRAINT `users_role_id_foreign` FOREIGN KEY (`role_id`) REFERENCES `roles` (`id`) ON DELETE CASCADE;
+
+--
+-- Constraints for table `user_email_verifications`
+--
+ALTER TABLE `user_email_verifications`
+  ADD CONSTRAINT `user_email_verifications_user_id_foreign` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE;
+
+--
+-- Constraints for table `user_mobile_verifications`
+--
+ALTER TABLE `user_mobile_verifications`
+  ADD CONSTRAINT `user_mobile_verifications_user_id_foreign` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE;
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;

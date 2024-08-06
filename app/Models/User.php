@@ -9,18 +9,21 @@ use Illuminate\Notifications\Notifiable;
 use Illuminate\Support\Facades\App;
 use Laravel\Passport\HasApiTokens;
 
+/**
+ * @property mixed $main_language
+ */
 class User extends Authenticatable
 {
-    use HasFactory, Notifiable,HasApiTokens;
+    use HasFactory, Notifiable, HasApiTokens;
 
     /**
      * Fillable array
      * @var string[]
      */
     protected $fillable = [
-        'role_id', 'currency_id','country_id','phone_code_id',
-        'first_name', 'last_name', 'email', 'profile_image', 'password', 'is_admin',
-        'mobile', 'main_language', 'time_zone', 'status',
+        'role_id', 'currency_id', 'country_id', 'phone_code_id',
+        'first_name', 'last_name', 'email', 'email_verified', 'profile_image', 'password', 'is_admin',
+        'mobile','mobile_verified', 'main_language', 'time_zone', 'status',
     ];
 
     /**
