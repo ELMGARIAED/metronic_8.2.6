@@ -1,11 +1,16 @@
 <?php
 
 use App\Rules\ImageMaliciousDetectionRule;
+use Carbon\Carbon;
 use Illuminate\Contracts\Translation\Translator;
 use Illuminate\Foundation\Application;
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Lang;
 use Illuminate\Support\Facades\Request;
+use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
+use Intervention\Gif\Exceptions\NotReadableException;
+use Intervention\Image\Laravel\Facades\Image;
 
 /**
  * photo role function
@@ -226,6 +231,58 @@ function paginate($object): array
 function currentApiPageSize(): int|array|string
 {
     return (int)Request::header('Accept-PageSize', 15);
+}
+
+/**
+ * upload images function
+ * @param $name
+ * @param $path
+ * @param $file
+ * @param $ImageName
+ * @return false|string
+ */
+function extracted_image($name, $path, $file, $ImageName): false|string
+{
+//    $ImageNameWebp = $name . '.webp';
+    $FolderName = Carbon::now()->toDateString();
+    try {
+        $image = Image::read($file->getRealPath())->encodeByExtension($file->getClientOriginalExtension());
+        $savedPath = '/uploads/photos/' . $path . '/' . $FolderName . '/' . $ImageName;
+        Storage::disk('public')->put($savedPath, $image);
+//        uploadImageToCDN($savedPath, $image);
+//        $image_webp = Image::read($file->getRealPath())->encodeByExtension('webp');
+//        $savedPathWebp = '/uploads/photos/' . $path . '/' . $FolderName . '/' . $ImageNameWebp;
+//        Storage::disk('public')->put($savedPathWebp, $image_webp);
+//        uploadImageToCDN($savedPathWebp, $image_webp);
+        return $savedPath;
+    } catch (NotReadableException $e) {
+        return false;
+    }
+}
+/**
+ * upload image from file
+ * @param $file
+ * @param string $path
+ * @return false|string
+ */
+function uploadFileImage($file, string $path = ''): false|string
+{
+    $name = Str::random(16);
+    $ImageName = $name . '.' . $file->getClientOriginalExtension();
+    return extracted_image($name, $path, $file, $ImageName);
+
+}
+
+/**
+ * upload image to cdn
+ * @param $path
+ * @param $file
+ * @return void
+ */
+function uploadImageToCDN($path, $file): void
+{
+    $disk = Storage::disk('cdn');
+    $disk->put($path, $file);
 }
 
 

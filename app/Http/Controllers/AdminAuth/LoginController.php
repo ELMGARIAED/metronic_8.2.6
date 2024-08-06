@@ -3,7 +3,7 @@
 namespace App\Http\Controllers\AdminAuth;
 
 use App\Http\Controllers\Controller;
-use App\Http\Requests\AdminAuth\LoginRequest;
+use App\Http\Requests\AdminAuth\UpdateProfileRequest;
 use App\Models\User;
 use Illuminate\Contracts\View\Factory;
 use Illuminate\Contracts\View\View;
@@ -48,7 +48,7 @@ class LoginController extends Controller
     }
 
 
-    public function login(LoginRequest $request)
+    public function login(UpdateProfileRequest $request)
     {
         $count = User::query()
             ->where('email', $request->email)

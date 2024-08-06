@@ -28,4 +28,14 @@ Route::group(['namespace' => 'Admin'], function () {
     Route::get('/profile/{user_id}', 'ProfileController@edit')->name('profile.edit');
     Route::post('/profile/update', 'ProfileController@update')->name('profile.update');
 
+    //common
+    Route::group(['prefix' => 'common'], function () {
+        Route::get('/loadCurrencies', 'CommonController@loadCurrencies')->name('loadCurrencies');
+        Route::get('/loadContinents', 'CommonController@loadCurrencies')->name('loadContinents');
+        Route::get('/loadCountries', 'CommonController@loadCountries')->name('loadCountries');
+        Route::get('/loadCountriesAll', 'CommonController@loadCountriesAll')->name('loadCountriesAll');
+        Route::get('/loadPhoneCodes', 'CommonController@loadPhoneCodes')->name('loadPhoneCodes');
+        Route::get('/loadPhoneCodesAll', 'CommonController@loadPhoneCodes')->name('loadPhoneCodesAll');
+    });
+
 });

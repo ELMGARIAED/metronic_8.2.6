@@ -1,3 +1,4 @@
+<!DOCTYPE html>
 <html lang="{{\Illuminate\Support\Facades\App::getlocale()}}" direction="{{direction()}}" dir="{{direction()}}"
       style="direction: {{direction()}}">
 <!--begin::Head-->

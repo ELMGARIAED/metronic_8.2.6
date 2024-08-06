@@ -11,7 +11,7 @@
         <div
             class="menu menu-rounded menu-column menu-lg-row my-5 my-lg-0 align-items-stretch fw-semibold px-2 px-lg-0"
             id="kt_app_header_menu" data-kt-menu="true">
-
+            @yield('header_links')
         </div>
         <!--end::Menu-->
     </div>
@@ -317,7 +317,7 @@
                 <!--end::Menu item-->
                 <!--begin::Menu item-->
                 <div class="menu-item px-5 my-1">
-                    <a href="#" class="menu-link px-5">{{admin('Account settings')}}</a>
+                    <a href="{{route('admin.profile.edit',Auth::user()->id)}}" class="menu-link px-5">{{admin('Account settings')}}</a>
                 </div>
                 <!--end::Menu item-->
                 <!--begin::Menu item-->
