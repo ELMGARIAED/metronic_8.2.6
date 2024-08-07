@@ -98,7 +98,7 @@
                             <!--end::Input group=-->
                             <div class="fv-row mb-7">
                                 <!--begin::Password-->
-                                <input type="text" placeholder="{{admin('password')}}" name="password" id="password"
+                                <input type="password" placeholder="{{admin('password')}}" name="password" id="password"
                                        autocomplete="off"
                                        class="form-control form-control-solid"/>
                                 <!--end::Password-->

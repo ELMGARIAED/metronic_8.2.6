@@ -3,18 +3,15 @@
 namespace App\Http\Controllers\AdminAuth;
 
 use App\Http\Controllers\Controller;
-use App\Http\Requests\AdminAuth\UpdateProfileRequest;
+use App\Http\Requests\AdminAuth\LoginRequest;
 use App\Models\User;
 use Illuminate\Contracts\View\Factory;
 use Illuminate\Contracts\View\View;
 use Illuminate\Foundation\Application;
 use Illuminate\Http\RedirectResponse;
-use Illuminate\Http\Response;
-use Illuminate\Support\Facades\File;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Session;
-use Illuminate\Validation\Rule;
 
 class LoginController extends Controller
 {
@@ -48,7 +45,7 @@ class LoginController extends Controller
     }
 
 
-    public function login(UpdateProfileRequest $request)
+    public function login(LoginRequest $request)
     {
         $count = User::query()
             ->where('email', $request->email)
