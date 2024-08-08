@@ -135,11 +135,13 @@
                             <div class="row g-2">
                                 <!--begin::Col-->
                                 <div class="col-4">
-                                    <a href="#"
+                                    <a href="{{route('admin.settings.general.edit')}}"
                                        class="d-flex flex-column flex-center text-center text-gray-800 text-hover-primary bg-hover-light rounded py-4 px-3 mb-3">
-                                        <img src="{{ asset('/adminAssets/media/svg/brand-logos/amazon.svg') }}"
-                                             class="w-25px h-25px mb-2" alt=""/>
-                                        <span class="fw-semibold">AWS</span>
+                                        <i class="ki-duotone ki-setting-2 fs-2x text-primary">
+                                            <span class="path1"></span>
+                                            <span class="path2"></span>
+                                        </i>
+                                        <span class="fw-semibold">{{admin('General Settings')}}</span>
                                     </a>
                                 </div>
                                 <!--end::Col-->

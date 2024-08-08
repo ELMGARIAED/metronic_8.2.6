@@ -38,4 +38,60 @@ Route::group(['namespace' => 'Admin'], function () {
         Route::get('/loadPhoneCodesAll', 'CommonController@loadPhoneCodes')->name('loadPhoneCodesAll');
     });
 
+    // settings
+    Route::group(['prefix' => 'settings'], function () {
+
+        // general
+        Route::group(['prefix' => 'general'], function () {
+            Route::get('/', 'GeneralSettingsController@edit')->name('settings.general.edit');
+            Route::post('/update', 'GeneralSettingsController@update')->name('settings.general.update');
+        });
+
+//        //static_pages
+//        Route::group(['prefix' => 'static_pages'], function () {
+//            Route::get('/edit/{id}', 'StaticPagesController@edit')->name('settings.static_pages.edit');
+//            Route::post('/static_pages/update', 'StaticPagesController@update')->name('settings.static_pages.update');
+//        });
+//
+//        // currencies
+//        Route::group(['prefix' => 'currencies'], function () {
+//            Route::get('/', 'CurrenciesController@index')->name('settings.currencies.index');
+//            Route::get('/load', 'CurrenciesController@load')->name('settings.currencies.load');
+//            Route::post('/delete', 'CurrenciesController@destroy')->name('settings.currencies.destroy');
+//            Route::post('/disable', 'CurrenciesController@disable')->name('settings.currencies.disable');
+//            Route::post('/activate', 'CurrenciesController@activate')->name('settings.currencies.activate');
+//            Route::get('/create', 'CurrenciesController@create')->name('settings.currencies.create');
+//            Route::post('/store', 'CurrenciesController@store')->name('settings.currencies.store');
+//            Route::get('/edit/{id}', 'CurrenciesController@edit')->name('settings.currencies.edit');
+//            Route::post('/update', 'CurrenciesController@update')->name('settings.currencies.update');
+//        });
+//
+//        // faqs
+//        Route::group(['prefix' => 'faqs'], function () {
+//            Route::get('/', 'FaqsController@index')->name('settings.faqs.index');
+//            Route::get('/load', 'FaqsController@load')->name('settings.faqs.load');
+//            Route::post('/delete', 'FaqsController@destroy')->name('settings.faqs.destroy');
+//            Route::post('/disable', 'FaqsController@disable')->name('settings.faqs.disable');
+//            Route::post('/activate', 'FaqsController@activate')->name('settings.faqs.activate');
+//            Route::get('/create', 'FaqsController@create')->name('settings.faqs.create');
+//            Route::post('/store', 'FaqsController@store')->name('settings.faqs.store');
+//            Route::get('/edit/{id}', 'FaqsController@edit')->name('settings.faqs.edit');
+//            Route::post('/update', 'FaqsController@update')->name('settings.faqs.update');
+//        });
+//
+//        // walkthroughs
+//        Route::group(['prefix' => 'walkthroughs'], function () {
+//            Route::get('/', 'WalkthroughsController@index')->name('settings.walkthroughs.index');
+//            Route::get('/load', 'WalkthroughsController@load')->name('settings.walkthroughs.load');
+//            Route::post('/delete', 'WalkthroughsController@destroy')->name('settings.walkthroughs.destroy');
+//            Route::post('/disable', 'WalkthroughsController@disable')->name('settings.walkthroughs.disable');
+//            Route::post('/activate', 'WalkthroughsController@activate')->name('settings.walkthroughs.activate');
+//            Route::get('/create', 'WalkthroughsController@create')->name('settings.walkthroughs.create');
+//            Route::post('/store', 'WalkthroughsController@store')->name('settings.walkthroughs.store');
+//            Route::get('/edit/{id}', 'WalkthroughsController@edit')->name('settings.walkthroughs.edit');
+//            Route::post('/update', 'WalkthroughsController@update')->name('settings.walkthroughs.update');
+//        });
+
+    });
+
 });

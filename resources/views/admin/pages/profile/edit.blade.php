@@ -104,9 +104,6 @@
                                             <!--end::Remove-->
                                         </div>
                                         <!--end::Image input-->
-                                        <!--begin::Hint-->
-                                        <div class="form-text">Allowed file types: png, jpg, jpeg.</div>
-                                        <!--end::Hint-->
                                     </div>
                                     <!--end::Col-->
                                 </div>
@@ -193,7 +190,7 @@
                                         <!--begin::Input-->
                                         <select name="country_id" id="country_id" aria-label="{{admin('Choose')}}" data-control="select2" data-placeholder="{{admin('Choose')}}" class="form-select form-select-solid form-select-lg">
                                             <option value="{{$data->country_id}}"
-                                                    selected="selected">{{$data->country_id}}
+                                                    data-kt-select2-country="{{$data->country->flag_image}}" selected="selected">{{$data->country_id}}
                                                 - {{$data->country->name}}</option>
                                         </select>
                                         <!--end::Input-->
@@ -288,8 +285,27 @@
 @section('scripts')
 
     <script>
+        const optionFormat = (item) => {
+            if (!item.id) {
+                return item.text;
+            }
+
+            var span = document.createElement('span');
+            var template = '';
+
+            var flagImage = item.flagImage ?? item.element.getAttribute('data-kt-select2-country');
+            template += '<img src="' + flagImage + '" class="rounded-circle h-20px me-2" alt="image"/>';
+            template += item.text;
+
+            span.innerHTML = template;
+
+            return $(span);
+        }
         $('#country_id').select2({
-            placeholder: "{{admin('Choose')}}"
+            placeholder: "{{admin('Choose')}}",
+            minimumResultsForSearch: Infinity,
+            templateSelection: optionFormat,
+            templateResult: optionFormat
         });
         $('#phone_code_id').select2({
             placeholder: "{{admin('Choose')}}"
@@ -360,6 +376,9 @@
 
                 $('#country_id').select2({
                     placeholder: '{{admin('Choose')}}',
+                    minimumResultsForSearch: Infinity,
+                    templateSelection: optionFormat,
+                    templateResult: optionFormat,
                     allowClear: true,
                     ajax: {
                         url: '{{route('admin.loadCountries')}}',
@@ -380,6 +399,8 @@
                                     return {
                                         id: item.id,
                                         text: item.id + " - " + item.name,
+                                        'data-kt-select2-country': item.flag_image, // Ensure this attribute is correctly set
+                                        flagImage: item.flag_image, // Ensure this attribute is correctly set
                                     }
                                 }),
                                 pagination: {
@@ -393,7 +414,6 @@
             }
 
             function feedPhoneCodes(myData) {
-                console.log(myData);
                 $.ajaxSetup({
                     headers: {
                         'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
@@ -437,13 +457,13 @@
         });
     </script>
     <script>
-        const KTSignInGeneral = function () {
+        const KTEdit = function () {
 
 
             // Elements
             let form;
             let submitButton;
-            const handleSignInForm = function() {
+            const handleEditForm = function() {
                 let validation;
 
                 // Init form validation rules. For more info check the FormValidation plugin's official documentation:https://formvalidation.io/
@@ -715,14 +735,14 @@
                 init: function () {
                     form = document.querySelector('#edit_form');
                     submitButton = document.querySelector('#edit_submit');
-                    handleSignInForm();
+                    handleEditForm();
                 }
             };
         }();
 
         // On document ready
         KTUtil.onDOMContentLoaded(function () {
-            KTSignInGeneral.init();
+            KTEdit.init();
         });
 
     </script>

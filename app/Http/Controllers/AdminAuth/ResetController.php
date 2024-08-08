@@ -5,7 +5,6 @@ namespace App\Http\Controllers\AdminAuth;
 use App\Events\AdminAuth\ForgetPasswordEvent;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\AdminAuth\ForgetRequest;
-use App\Http\Requests\AdminAuth\LoginRequest;
 use App\Http\Requests\AdminAuth\ResetRequest;
 use App\Models\PasswordResetToken;
 use App\Models\User;
@@ -14,7 +13,6 @@ use Exception;
 use Illuminate\Contracts\View\Factory;
 use Illuminate\Contracts\View\View;
 use Illuminate\Foundation\Application;
-use Illuminate\Support\Facades\Session;
 
 class ResetController extends Controller
 {
