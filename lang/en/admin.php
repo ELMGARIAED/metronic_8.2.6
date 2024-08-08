@@ -85,6 +85,6 @@ return [
     'Enter code was sent to you and new password.' => 'Enter code was sent to you and new password.',
     'code' => 'Code',
     'Code is required' => 'Code is required',
-    'Code is wrong' => 'Code is wrong',  
-  'Reset Password Successfully' => 'Reset Password Successfully',
+    'Code is wrong' => 'Code is wrong',
+    'Reset Password Successfully' => 'Reset Password Successfully',
 ];
