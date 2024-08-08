@@ -20,6 +20,10 @@ Route::get('/locale/{locale}', function ($locale) {
 Route::group(['prefix' => 'admin'], function () {
     Route::get('/login', 'AdminAuth\LoginController@showLoginForm')->name('admin.login');
     Route::post('/login', 'AdminAuth\LoginController@login')->name('admin.doLogin');
+    Route::get('/forget', 'AdminAuth\ResetController@showForgetForm')->name('admin.forget');
+    Route::post('/forget', 'AdminAuth\ResetController@forget')->name('admin.doForget');
+    Route::get('/reset/{base_64_id}', 'AdminAuth\ResetController@showResetForm')->name('admin.reset');
+    Route::post('/reset', 'AdminAuth\ResetController@reset')->name('admin.doReset');
     Route::post('/logout', 'AdminAuth\LoginController@logout')->name('admin.logout');
 });
 Route::get('/', function () {

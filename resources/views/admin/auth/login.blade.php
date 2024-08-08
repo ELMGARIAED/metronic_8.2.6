@@ -108,7 +108,7 @@
                             <div class="d-flex flex-stack flex-wrap gap-3 fs-base fw-semibold mb-10">
                                 <div></div>
                                 <!--begin::Link-->
-                                <a href="authentication/layouts/fancy/reset-password.html" class="link-primary" >{{admin('Forgot Password ?')}}</a>
+                                <a href="{{route('admin.forget')}}" class="link-primary" >{{admin('Forgot Password ?')}}</a>
                                 <!--end::Link-->
                             </div>
                             <!--end::Wrapper-->

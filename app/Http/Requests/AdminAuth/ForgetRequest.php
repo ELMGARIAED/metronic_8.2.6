@@ -1,0 +1,45 @@
+<?php
+
+namespace App\Http\Requests\AdminAuth;
+
+use Illuminate\Contracts\Validation\ValidationRule;
+use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
+
+class ForgetRequest extends FormRequest
+{
+    /**
+     * Determine if the user is authorized to make this request.
+     */
+    public function authorize(): bool
+    {
+        return true;
+    }
+
+    /**
+     * Get the validation rules that apply to the request.
+     *
+     * @return array<string, ValidationRule|array|string>
+     */
+    public function rules(): array
+    {
+        return [
+            'email' => ['required', 'email', Rule::exists('users', 'email')->where(function ($query) {
+                return $query->where('role_id', '!=', 2);
+            })],
+        ];
+    }
+
+    /**
+     * Get the validation messages
+     * @return array
+     */
+    public function messages(): array
+    {
+        return [
+            'email.required' => admin('Email is required'),
+            'email.exists' => admin('Email is not exists'),
+            'email.email' => admin('Email is not correct'),
+        ];
+    }
+}
