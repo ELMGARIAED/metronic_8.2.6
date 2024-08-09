@@ -145,6 +145,19 @@
                                     </a>
                                 </div>
                                 <!--end::Col-->
+                                <!--begin::Col-->
+                                <div class="col-4">
+                                    <a href="{{route('admin.settings.currencies.index')}}"
+                                       class="d-flex flex-column flex-center text-center text-gray-800 text-hover-primary bg-hover-light rounded py-4 px-3 mb-3">
+                                        <i class="ki-duotone ki-dollar fs-2x text-primary">
+                                            <span class="path1"></span>
+                                            <span class="path2"></span>
+                                            <span class="path3"></span>
+                                        </i>
+                                        <span class="fw-semibold">{{admin('Currencies')}}</span>
+                                    </a>
+                                </div>
+                                <!--end::Col-->
                             </div>
                             <!--end::Row-->
                         </div>

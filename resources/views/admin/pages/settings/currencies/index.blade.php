@@ -52,7 +52,11 @@
                         <!--begin::Card title-->
                         <div class="card-title">
 											<span class="card-icon">
-												<i class="fa fa-money-bill-wave-alt"></i>
+                                                <i class="ki-duotone ki-dollar fs-2x text-primary">
+                                                    <span class="path1"></span>
+                                                    <span class="path2"></span>
+                                                    <span class="path3"></span>
+                                                </i>
 											</span>
                             <h3 class="card-label">{{admin('Currencies')}}</h3>
                         </div>
@@ -113,6 +117,7 @@
                                                     data-kt-select2="true" data-placeholder="Select option"
                                                     data-allow-clear="true" data-kt-table-filter="status"
                                                     data-hide-search="true">
+                                                <option></option>
                                                 <option value="active">{{admin('active')}}</option>
                                                 <option value="inactive">{{admin('inactive')}}</option>
                                             </select>
@@ -201,29 +206,31 @@
                             </div>
                             <!--end::Card toolbar-->
                         </div>
-                        <br>
                         <!--end::Card header-->
-                        <!--begin::Card body-->
-                        <div class="card-body">
-                            <!--begin::Table-->
-                            <div class="table-responsive">
-                                <table id="kt_table" class="table table-striped table-row-bordered gy-5 gs-7">
-                                    <thead>
-                                    <tr class="fw-semibold fs-6 text-gray-800">
-                                        <th>#</th>
-                                        <th>{{admin('Name')}}</th>
-                                        <th>{{admin('ISO')}}</th>
-                                        <th>{{admin('Change Factor')}}</th>
-                                        <th>{{admin('Status')}}</th>
-                                        <th class="text-end min-w-100px">{{admin('Actions')}}</th>
-                                    </tr>
-                                    </thead>
-                                </table>
+                        <!--begin::Card body wrapper-->
+                        <div style="display: block; width: 100%;">
+                            <!--begin::Card body-->
+                            <div class="card-body">
+                                <!--begin::Table-->
+                                <div class="table-responsive">
+                                    <table id="kt_table" class="table table-striped table-row-bordered gy-5 gs-7">
+                                        <thead>
+                                        <tr class="fw-semibold fs-6 text-gray-800">
+                                            <th>#</th>
+                                            <th>{{admin('Name')}}</th>
+                                            <th>{{admin('ISO')}}</th>
+                                            <th>{{admin('Change Factor')}}</th>
+                                            <th>{{admin('Status')}}</th>
+                                            <th class="text-end min-w-100px">{{admin('Actions')}}</th>
+                                        </tr>
+                                        </thead>
+                                    </table>
+                                </div>
+                                <!--end::Table-->
                             </div>
-
-                            <!--end::Table-->
+                            <!--end::Card body-->
                         </div>
-                        <!--end::Card body-->
+                        <!--end::Card body wrapper-->
                     </div>
                     <!--end::Card-->
                 </div>
@@ -329,6 +336,8 @@
                         table = dt.$;
                         dt.on('draw', function () {
                             handleDeleteRows();
+                            handleDisableRows();
+                            handleActivateRows();
                             KTMenu.createInstances();
                         });
                     };
@@ -402,10 +411,82 @@
                         });
                     }
 
-                    // Delete customer
-                    var handleDeleteRows = () => {
+                    // Delete item
+                    const handleDeleteRows = () => {
                         // Select all delete buttons
                         const deleteButtons = document.querySelectorAll('[data-kt-table-filter="delete_row"]');
+
+                        deleteButtons.forEach(d => {
+                            // Delete button on click
+                            d.addEventListener('click', function (e) {
+                                e.preventDefault();
+                                // Select parent row
+                                const parent = e.target.closest('tr');
+
+                                // Get customer name
+                                const id = parent.querySelectorAll('td')[0].innerText;
+
+                                Swal.fire({
+                                    title: "{{admin('Are you sure !!')}}",
+                                    text: "{{admin('Are you want to delete this item ??')}}",
+                                    icon: "error",
+                                    showCancelButton: true,
+                                    confirmButtonText: "{{admin('Sure')}}",
+                                    cancelButtonText: "{{admin('Cancel')}}",
+                                    customClass: {
+                                        confirmButton: "btn fw-bold btn-danger",
+                                        cancelButton: "btn fw-bold btn-active-light-primary"
+                                    }
+                                }).then(function (result) {
+                                    if (result.value === true) {
+                                        swal.close();
+                                        removeTableRow(id, swal);
+                                    }
+                                });
+                            })
+                        });
+                    }
+
+                    // Disable item
+                    const handleDisableRows = () => {
+                        // Select all delete buttons
+                        const deleteButtons = document.querySelectorAll('[data-kt-table-filter="disable_row"]');
+
+                        deleteButtons.forEach(d => {
+                            // Delete button on click
+                            d.addEventListener('click', function (e) {
+                                e.preventDefault();
+                                // Select parent row
+                                const parent = e.target.closest('tr');
+
+                                // Get customer name
+                                const id = parent.querySelectorAll('td')[0].innerText;
+
+                                Swal.fire({
+                                    title: "{{admin('Are you sure !!')}}",
+                                    text: "{{admin('Are you want to disable this item ??')}}",
+                                    icon: "warning",
+                                    showCancelButton: true,
+                                    confirmButtonText: "{{admin('Sure')}}",
+                                    cancelButtonText: "{{admin('Cancel')}}",
+                                    customClass: {
+                                        confirmButton: "btn fw-bold btn-danger",
+                                        cancelButton: "btn fw-bold btn-active-light-primary"
+                                    }
+                                }).then(function (result) {
+                                    if (result.value === true) {
+                                        swal.close();
+                                        disableTableRow(id, swal);
+                                    }
+                                });
+                            })
+                        });
+                    }
+
+                    // Activate item
+                    const handleActivateRows = () => {
+                        // Select all delete buttons
+                        const deleteButtons = document.querySelectorAll('[data-kt-table-filter="active_row"]');
 
                         deleteButtons.forEach(d => {
                             // Delete button on click
@@ -416,59 +497,28 @@
                                 const parent = e.target.closest('tr');
 
                                 // Get customer name
-                                const customerName = parent.querySelectorAll('td')[1].innerText;
+                                const id = parent.querySelectorAll('td')[0].innerText;
 
-                                // SweetAlert2 pop up --- official docs reference: https://sweetalert2.github.io/
                                 Swal.fire({
-                                    text: "Are you sure you want to delete " + customerName + "?",
+                                    title: "{{admin('Are you sure !!')}}",
+                                    text: "{{admin('Are you want to activate this item ??')}}",
                                     icon: "warning",
                                     showCancelButton: true,
-                                    buttonsStyling: false,
-                                    confirmButtonText: "Yes, delete!",
-                                    cancelButtonText: "No, cancel",
+                                    confirmButtonText: "{{admin('Sure')}}",
+                                    cancelButtonText: "{{admin('Cancel')}}",
                                     customClass: {
                                         confirmButton: "btn fw-bold btn-danger",
                                         cancelButton: "btn fw-bold btn-active-light-primary"
                                     }
                                 }).then(function (result) {
-                                    if (result.value) {
-                                        // Simulate delete request -- for demo purpose only
-                                        Swal.fire({
-                                            text: "Deleting " + customerName,
-                                            icon: "info",
-                                            buttonsStyling: false,
-                                            showConfirmButton: false,
-                                            timer: 2000
-                                        }).then(function () {
-                                            Swal.fire({
-                                                text: "You have deleted " + customerName + "!.",
-                                                icon: "success",
-                                                buttonsStyling: false,
-                                                confirmButtonText: "Ok, got it!",
-                                                customClass: {
-                                                    confirmButton: "btn fw-bold btn-primary",
-                                                }
-                                            }).then(function () {
-                                                // delete row data from server and re-draw datatable
-                                                dt.draw();
-                                            });
-                                        });
-                                    } else if (result.dismiss === 'cancel') {
-                                        Swal.fire({
-                                            text: customerName + " was not deleted.",
-                                            icon: "error",
-                                            buttonsStyling: false,
-                                            confirmButtonText: "Ok, got it!",
-                                            customClass: {
-                                                confirmButton: "btn fw-bold btn-primary",
-                                            }
-                                        });
+                                    if (result.value === true) {
+                                        swal.close();
+                                        activateTableRow(id, swal);
                                     }
                                 });
                             })
                         });
                     }
-
 
                     // Public methods
                     return {
@@ -476,7 +526,9 @@
                             initDatatable();
                             exportButtons();
                             handleFilterDatatable();
-                            // handleDeleteRows();
+                            handleDeleteRows();
+                            handleDisableRows();
+                            handleActivateRows();
                         }
                     }
                 }();
@@ -486,6 +538,66 @@
                     KTDatatablesServerSide.init();
                 });
 
+                function removeTableRow(id, swal) {
+                    var table = $('#kt_table').DataTable();
+                    $.ajax({
+                        url: "{{route('admin.settings.currencies.destroy')}}",
+                        type: "post",
+                        data: {
+                            id: id,
+                            _token: '{{csrf_token()}}'
+                        },
+                        success: function () {
+                            swal.fire("{{admin('Success Operation.')}}", "{{admin('Delete is happened.')}}", "success");
+                            table.ajax.reload(null, false);
+                        },
+                        error: function (err) {
+                            swal.fire("{{admin('Wrong Operation !')}}", "{{admin('Delete is not happened !')}}", "error");
+                            table.ajax.reload(null, false);
+                        }
+                    });
+                }
 
+                function disableTableRow(id, swal) {
+                    var table = $('#kt_table').DataTable();
+                    $.ajax({
+                        url: "{{route('admin.settings.currencies.disable')}}",
+                        type: "post",
+                        data: {
+                            id: id,
+                            _token: '{{csrf_token()}}'
+                        },
+                        success: function () {
+                            swal.fire("{{admin('Success Operation.')}}", "{{admin('Disable is happened.')}}", "success");
+                            table.ajax.reload(null, false);
+
+                        },
+                        error: function (err) {
+                            swal.fire("{{admin('Wrong Operation !')}}", "{{admin('Disable is not happened !')}}", "error");
+                            table.ajax.reload(null, false);
+                        }
+                    });
+                }
+
+                function activateTableRow(id, swal) {
+                    var table = $('#kt_table').DataTable();
+                    $.ajax({
+                        url: "{{route('admin.settings.currencies.activate')}}",
+                        type: "post",
+                        data: {
+                            id: id,
+                            _token: '{{csrf_token()}}'
+                        },
+                        success: function () {
+                            swal.fire("{{admin('Success Operation.')}}", "{{admin('Activate is happened.')}}", "success");
+                            table.ajax.reload(null, false);
+
+                        },
+                        error: function (err) {
+                            swal.fire("{{admin('Wrong Operation !')}}", "{{admin('Activate is not happened !')}}", "error");
+                            table.ajax.reload(null, false);
+                        }
+                    });
+                }
             </script>
 @endsection
