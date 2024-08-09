@@ -118,4 +118,11 @@ return [
     'English Name at least must be 2 digits' => 'English Name at least must be 2 digits',
     'Image is not correct' => 'Image is not correct',
     'Image is too big' => 'Image is too big',
+    'Static Pages' => 'Static Pages',
+    'Arabic Content' => 'Arabic Content',
+    'English Content' => 'English Content',
+    'Arabic Content is required' => 'Arabic Content is required',
+    'Arabic Content at least must be 2 digits' => 'Arabic Content at least must be 2 digits',
+    'English Content is required' => 'English Content is required',
+    'English Content at least must be 2 digits' => 'English Content at least must be 2 digits',
 ];

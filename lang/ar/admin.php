@@ -118,4 +118,11 @@ return [
     'English Name at least must be 2 digits' => 'الإسم باللغة الإنجليزية على الأقل يحتوي على خانتين',
     'Image is not correct' => 'الصورة غير صحيحة',
     'Image is too big' => 'حجم الصورة كبير',
+    'Static Pages' => 'الصفحات الثابتة',
+    'Arabic Content' => 'المحتوى باللغة العربية',
+    'English Content' => 'المحتوى باللغة الإنجليزية',
+    'Arabic Content is required' => 'المحتوى باللغة العربية مطلوب',
+    'Arabic Content at least must be 2 digits' => 'المحتوى باللغة العربية على الأقل يحتوي على خانتين',
+    'English Content is required' => 'المحتوى باللغة الإنجليزية مطلوب',
+    'English Content at least must be 2 digits' => 'المحتوى باللغة الإنجليزية على الأقل يحتوي على خانتين',
 ];

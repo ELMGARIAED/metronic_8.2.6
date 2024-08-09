@@ -47,11 +47,11 @@ Route::group(['namespace' => 'Admin'], function () {
             Route::post('/update', 'GeneralSettingsController@update')->name('settings.general.update');
         });
 
-//        //static_pages
-//        Route::group(['prefix' => 'static_pages'], function () {
-//            Route::get('/edit/{id}', 'StaticPagesController@edit')->name('settings.static_pages.edit');
-//            Route::post('/static_pages/update', 'StaticPagesController@update')->name('settings.static_pages.update');
-//        });
+        //pages
+        Route::group(['prefix' => 'pages'], function () {
+            Route::get('/edit/{id}', 'PagesController@edit')->name('settings.pages.edit');
+            Route::post('/pages/update', 'PagesController@update')->name('settings.pages.update');
+        });
 //
 //        // currencies
 //        Route::group(['prefix' => 'currencies'], function () {
