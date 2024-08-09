@@ -52,19 +52,19 @@ Route::group(['namespace' => 'Admin'], function () {
             Route::get('/edit/{id}', 'PagesController@edit')->name('settings.pages.edit');
             Route::post('/pages/update', 'PagesController@update')->name('settings.pages.update');
         });
-//
-//        // currencies
-//        Route::group(['prefix' => 'currencies'], function () {
-//            Route::get('/', 'CurrenciesController@index')->name('settings.currencies.index');
-//            Route::get('/load', 'CurrenciesController@load')->name('settings.currencies.load');
-//            Route::post('/delete', 'CurrenciesController@destroy')->name('settings.currencies.destroy');
-//            Route::post('/disable', 'CurrenciesController@disable')->name('settings.currencies.disable');
-//            Route::post('/activate', 'CurrenciesController@activate')->name('settings.currencies.activate');
-//            Route::get('/create', 'CurrenciesController@create')->name('settings.currencies.create');
-//            Route::post('/store', 'CurrenciesController@store')->name('settings.currencies.store');
-//            Route::get('/edit/{id}', 'CurrenciesController@edit')->name('settings.currencies.edit');
-//            Route::post('/update', 'CurrenciesController@update')->name('settings.currencies.update');
-//        });
+
+        // currencies
+        Route::group(['prefix' => 'currencies'], function () {
+            Route::get('/', 'CurrenciesController@index')->name('settings.currencies.index');
+            Route::get('/load', 'CurrenciesController@load')->name('settings.currencies.load');
+            Route::post('/delete', 'CurrenciesController@destroy')->name('settings.currencies.destroy');
+            Route::post('/disable', 'CurrenciesController@disable')->name('settings.currencies.disable');
+            Route::post('/activate', 'CurrenciesController@activate')->name('settings.currencies.activate');
+            Route::get('/create', 'CurrenciesController@create')->name('settings.currencies.create');
+            Route::post('/store', 'CurrenciesController@store')->name('settings.currencies.store');
+            Route::get('/edit/{id}', 'CurrenciesController@edit')->name('settings.currencies.edit');
+            Route::post('/update', 'CurrenciesController@update')->name('settings.currencies.update');
+        });
 //
 //        // faqs
 //        Route::group(['prefix' => 'faqs'], function () {

@@ -3,6 +3,7 @@
     {{$data->name}}
 @endsection
 @section('styles')
+@endsection
     @section('header_links')
         <!--begin:Menu item-->
         <div data-kt-menu-trigger="{default: 'click', lg: 'hover'}" data-kt-menu-placement="bottom-start"
