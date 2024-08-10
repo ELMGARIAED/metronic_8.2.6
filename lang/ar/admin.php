@@ -144,7 +144,7 @@ return [
     'New Record' => 'إضافة عنصر جديد',
     'Change Factor' => 'معامل التحويل',
     'Actions' => 'الإجراءات',
-    'Delete' =>  'حذف',
+    'Delete' => 'حذف',
     'Disable' => 'تعطيل',
     'Activate' => 'تفعيل',
     'CSV' => 'CSV',
@@ -163,4 +163,8 @@ return [
     'Disable is not happened !' => 'لم يتم تعطيل العنصر !',
     'Activate is happened.' => 'تم تفعيل العنصر.',
     'Activate is not happened !' => 'لم يتم تفعيل العنصر !',
+    'Change factor is required' => 'معامل التحويل مطلوب',
+    'ISO is required' => 'رمز العملة مطلوب',
+    'Change Factor is required' => 'معامل التحويل مطلوب',  
+  'Add Operation Successfully' => 'Add Operation Successfully',
 ];

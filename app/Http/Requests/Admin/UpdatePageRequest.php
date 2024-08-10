@@ -3,12 +3,10 @@
 namespace App\Http\Requests\Admin;
 
 use AllowDynamicProperties;
-use App\Http\Controllers\Controller;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Contracts\Validation\Validator;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Http\JsonResponse;
-use Illuminate\Validation\Rule;
 
 /**
  * @property array $email_validation

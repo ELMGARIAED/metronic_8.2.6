@@ -4,11 +4,12 @@ namespace App\Http\Controllers\Admin;
 
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\Admin\AddCurrencyRequest;
+use App\Http\Requests\Admin\UpdateCurrencyRequest;
 use App\Models\Currency;
 use App\Models\CurrencyRate;
 use Carbon\Carbon;
 use Illuminate\Contracts\Routing\ResponseFactory;
-use Illuminate\Contracts\Support\Renderable;
 use Illuminate\Contracts\View\Factory;
 use Illuminate\Contracts\View\View;
 use Illuminate\Foundation\Application;
@@ -83,22 +84,13 @@ class CurrenciesController extends Controller
         return view('admin.pages.settings.currencies.add');
     }
 
-    public function store(Request $request)
+    /**
+     * Store currency function
+     * @param AddCurrencyRequest $request
+     * @return array
+     */
+    public function store(AddCurrencyRequest $request)
     {
-        $request->validate([
-            'en_name' => 'min: 2|required',
-            'ar_name' => 'min: 2|required',
-            'iso' => ['required'],
-            'change_factor' => ['required'],
-        ],
-            [
-                'en_name.required' => admin('English Name is required'),
-                'en_name.min' => admin('English Name at least must be 2 digits'),
-                'ar_name.required' => admin('Arabic Name is required'),
-                'ar_name.min' => admin('Arabic Name at least must be 2 digits'),
-                'iso.required' => admin('ISO is required'),
-                'change_factor.required' => admin('Change Factor is required'),
-            ]);
         $data = $request->only([
             'en_name', 'ar_name', 'iso',
         ]);
@@ -107,19 +99,12 @@ class CurrenciesController extends Controller
         if ($item) {
             $newData['currency_id'] = $item->id;
             $newData['change_factor'] = $request->get('change_factor');
-            $item->change_factor = $request->get('change_factor');
             CurrencyRate::query()->create($newData);
-            $item->displayName =@$item->name;
-            $item->change_factor = $request->get('change_factor');
-
-            addLog(\auth()->id(), NULL, $item, 'add', Currency::class, $item->id);
-
             $return = ["result" => "ok", "message" => admin("Add Operation Successfully")];
         } else {
             $return = ["result" => "error", "message" => admin("Add Operation Failed")];
         }
         return $return;
-
     }
 
     /**
@@ -134,45 +119,23 @@ class CurrenciesController extends Controller
 
     }
 
-    public function update(Request $request)
+    /**
+     * Update Currency Function
+     * @param UpdateCurrencyRequest $request
+     * @return array
+     */
+    public function update(UpdateCurrencyRequest $request)
     {
-
-        $request->validate([
-            'en_name' => 'min: 2|required',
-            'ar_name' => 'min: 2|required',
-            'iso' => ['required'],
-            'change_factor' => ['required'],
-        ],
-            [
-                'en_name.required' => admin('English Name is required'),
-                'en_name.min' => admin('English Name at least must be 2 digits'),
-                'ar_name.required' => admin('Arabic Name is required'),
-                'ar_name.min' => admin('Arabic Name at least must be 2 digits'),
-                'iso.required' => admin('Iso is required'),
-                'change_factor.required' => admin('Change Factor is required'),
-            ]);
         $data = $request->only([
             'en_name', 'ar_name', 'iso',
         ]);
         $data['status'] = $request['status'] == "on" ? 'active' : 'inactive';
-        $itemBefore = Currency::query()->findOrFail($request->get('id'));
-
-        $item = Currency::query()->findOrFail($request->get('id'))->update($data);
+        Currency::query()->findOrFail($request->get('id'))->update($data);
+        $item = Currency::query()->findOrFail($request->get('id'));
         if ($item) {
-            $itemBefore->displayName =@$itemBefore->name;
-            $itemBefore->change_factor=@CurrencyRate::query()->where('currency_id', $request->get('id'))->first()->change_factor;
-            $current_item=Currency::find($itemBefore->id);
-            $current_item->displayName =@$current_item->name;
-
-            $current_item->change_factor = $request->get('change_factor');
-
-            if ($current_item != $itemBefore){
-                addLog(\auth()->id(), $itemBefore, $current_item, 'edit', Currency::class, $current_item->id);
-            }
-            CurrencyRate::query()->where('currency_id', $request->get('id'))->update([
+            CurrencyRate::query()->where('currency_id', $item->id)->update([
                 'change_factor' => $request->get('change_factor'),
             ]);
-
             $return = ["result" => "ok", "message" => admin("Edit Operation Successfully")];
         } else {
             $return = ["result" => "error", "message" => admin("Edit Operation Failed")];

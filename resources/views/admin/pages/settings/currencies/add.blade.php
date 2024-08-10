@@ -1,6 +1,6 @@
 @extends('admin.layout.master')
 @section('pageTitle')
-    {{$data->name}}
+    {{admin('New Record')}}
 @endsection
 @section('styles')
     @section('header_links')
@@ -28,8 +28,27 @@
         <div data-kt-menu-trigger="{default: 'click', lg: 'hover'}" data-kt-menu-placement="bottom-start"
              class="menu-item menu-here-bg menu-lg-down-accordion me-0 me-lg-2">
             <!--begin:Menu link-->
-            <a href="{{route('admin.settings.pages.edit',$data->id)}}" class="menu-link">
-                <span class="menu-title">{{$data->name}}</span>
+            <a href="{{route('admin.settings.currencies.index')}}" class="menu-link">
+                <span class="menu-title">{{admin('Currency Management')}}</span>
+                <span class="menu-arrow d-lg-none"></span>
+            </a>
+            <!--end:Menu link-->
+        </div>
+        <!--end:Menu item-->
+        <!--begin:Menu item-->
+        <div data-kt-menu-trigger="{default: 'click', lg: 'hover'}" data-kt-menu-placement="bottom-start"
+             class="menu-item menu-here-bg menu-lg-down-accordion me-0 me-lg-2">
+            <!--begin:Menu link-->
+            <span class="bullet bg-gray-500 w-5px h-2px"></span>
+            <!--end:Menu link-->
+        </div>
+        <!--end:Menu item-->
+        <!--begin:Menu item-->
+        <div data-kt-menu-trigger="{default: 'click', lg: 'hover'}" data-kt-menu-placement="bottom-start"
+             class="menu-item menu-here-bg menu-lg-down-accordion me-0 me-lg-2">
+            <!--begin:Menu link-->
+            <a href="{{route('admin.settings.currencies.create')}}" class="menu-link">
+                <span class="menu-title">{{admin('New Record')}}</span>
                 <span class="menu-arrow d-lg-none"></span>
             </a>
             <!--end:Menu link-->
@@ -51,7 +70,7 @@
                              aria-controls="kt_account_profile_details">
                             <!--begin::Card title-->
                             <div class="card-title m-0">
-                                <h3 class="fw-bold m-0">{{$data->name}}</h3>
+                                <h3 class="fw-bold m-0">{{admin('New Record')}}</h3>
                             </div>
                             <!--end::Card title-->
                         </div>
@@ -59,9 +78,7 @@
                         <!--begin::Content-->
                         <div id="kt_account_settings_profile_details" class="collapse show">
                             <!--begin::Form-->
-                            <form id="edit_form" class="form">
-                                <input class="form-control hidden"
-                                       type="hidden" name="id" value="{{$data->id}}"/>
+                            <form id="add_form" class="form">
                                 <!--begin::Card body-->
                                 <div class="card-body border-top p-9">
                                     <div class="form form-group row">
@@ -71,8 +88,7 @@
                                             <div class="input-group mb-5">
                                                 <input type="text"
                                                        class="form-control form-control-lg form-control-solid"
-                                                       name="ar_name"
-                                                       value="{{$data->ar_name}}">
+                                                       name="ar_name">
                                             </div>
                                         </div>
                                         <div class="col-lg-6 fv-row">
@@ -81,28 +97,39 @@
                                             <div class="input-group mb-5">
                                                 <input type="text"
                                                        class="form-control form-control-lg form-control-solid"
-                                                       name="en_name"
-                                                       value="{{$data->en_name}}">
+                                                       name="en_name">
                                             </div>
                                         </div>
                                     </div>
                                     <div class="form form-group row">
                                         <div class="col-lg-6 fv-row">
                                             <span
-                                                class="fs-6 fw-semibold form-label mt-3 required">{{admin('Arabic Content')}}</span>
+                                                class="fs-6 fw-semibold form-label mt-3 required">{{admin('ISO')}}</span>
                                             <div class="input-group mb-5">
-                                            <textarea class="form-control form-control-lg form-control-solid"
-                                                      id="ar_value" name="ar_value"
-                                                      rows="10" cols="150">{{$data->ar_value}}</textarea>
+                                                <input type="text"
+                                                       class="form-control form-control-lg form-control-solid"
+                                                       name="iso">
                                             </div>
                                         </div>
                                         <div class="col-lg-6 fv-row">
                                             <span
-                                                class="fs-6 fw-semibold form-label mt-3 required">{{admin('English Content')}}</span>
+                                                class="fs-6 fw-semibold form-label mt-3 required">{{admin('Change Factor')}}</span>
                                             <div class="input-group mb-5">
-                                            <textarea class="form-control form-control-lg form-control-solid"
-                                                      id="en_value" name="en_value"
-                                                      rows="10" cols="150">{{$data->en_value}}</textarea>
+                                                <input type="number"
+                                                       class="form-control form-control-lg form-control-solid"
+                                                       name="change_factor"
+                                                       min="0.001" step="0.001" value="0">
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="form form-group row">
+                                        <div class="col-lg-6 fv-row">
+                                            <span
+                                                class="fs-6 fw-semibold form-label mt-3 required">{{admin('Status')}}</span>
+                                            <div class="input-group mb-5">
+                                                <div class="form-check form-switch form-check-custom form-check-solid">
+                                                    <input class="form-check-input" type="checkbox"  name="status" checked />
+                                                </div>
                                             </div>
                                         </div>
                                     </div>
@@ -110,7 +137,7 @@
                                 <!--end::Card body-->
                                 <!--begin::Actions-->
                                 <div class="card-footer d-flex justify-content-end py-6 px-9">
-                                    <button type="submit" class="btn btn-primary" id="edit_submit"
+                                    <button type="submit" class="btn btn-primary" id="add_submit"
                                             style="margin:0 auto;">
                                         <!--begin::Indicator label-->
                                         <span class="indicator-label">{{admin('Save')}}</span>
@@ -138,37 +165,8 @@
 
     @endsection
     @section('scripts')
-        <script src="{{ asset('/adminAssets/plugins/custom/tinymce/tinymce.bundle.js') }}" type="text/javascript"></script>
         <script>
-            // TinyMCE configuration
-            var tinymceOptions = {
-                selector: "textarea",
-                height: 480,
-                setup: function (editor) {
-                    editor.on('change', function () {
-                        tinymce.triggerSave(); // Ensure the content is saved to the textarea
-                    });
-                }
-            };
-
-            // Apply dark mode if needed
-            if (KTThemeMode.getMode() === "dark") {
-                tinymceOptions["skin"] = "oxide-dark";
-                tinymceOptions["content_css"] = "dark";
-            }
-
-            // Initialize TinyMCE editors
-            $(document).ready(function () {
-                tinymce.init(tinymceOptions);
-            });
-
-            // Manually update textarea values with TinyMCE content before form submission
-            document.getElementById('edit_form').addEventListener('submit', function(event) {
-                // Trigger save to ensure the latest content is saved in the textarea
-                tinymce.triggerSave();
-            });
-
-            const KTEdit = function () {
+            const KTAdd = function () {
                 // Elements
                 let form;
                 let submitButton;
@@ -181,6 +179,7 @@
                         form,
                         {
                             fields: {
+
                                 ar_name: {
                                     validators: {
                                         notEmpty: {
@@ -192,6 +191,7 @@
                                         }
                                     }
                                 },
+
                                 en_name: {
                                     validators: {
                                         notEmpty: {
@@ -203,28 +203,24 @@
                                         }
                                     }
                                 },
-                                ar_value: {
+
+                                change_factor: {
                                     validators: {
                                         notEmpty: {
-                                            message: "{{admin('Arabic Content is required')}}"
+                                            message: "{{admin('Change factor is required')}}"
                                         },
-                                        stringLength: {
-                                            min: 2,
-                                            message: "{{admin('Arabic Content at least must be 2 digits')}}"
-                                        }
-                                    }
+                                    },
                                 },
-                                en_value: {
+
+                                iso: {
                                     validators: {
                                         notEmpty: {
-                                            message: "{{admin('English Content is required')}}"
+                                            message: "{{admin('ISO is required')}}"
                                         },
-                                        stringLength: {
-                                            min: 2,
-                                            message: "{{admin('English Content at least must be 2 digits')}}"
-                                        }
-                                    }
+                                    },
                                 },
+
+
                             },
                             plugins: {
                                 trigger: new FormValidation.plugins.Trigger(),
@@ -238,7 +234,7 @@
                     );
 
                     // Handle form submission
-                    $('#edit_submit').on('click', function (e) {
+                    $('#add_submit').on('click', function (e) {
                         e.preventDefault();
                         validation.validate().then(function (status) {
                             if (status === 'Valid') {
@@ -255,8 +251,8 @@
                                 });
 
                                 $.ajax({
-                                    url: "{{ route('admin.settings.pages.update') }}",
-                                    data: new FormData($("#edit_form")[0]),
+                                    url: "{{ route('admin.settings.currencies.store') }}",
+                                    data: new FormData($("#add_form")[0]),
                                     dataType: 'json',
                                     async: true,
                                     type: 'POST',
@@ -282,7 +278,7 @@
                     if (e['result'] === 'ok') {
                         showSuccessMessage(e['message']);
                         setTimeout(function () {
-                            $(location).attr('href', '{{route('admin.settings.pages.edit', $data->id)}}');
+                            $(location).attr('href', '{{route('admin.settings.currencies.index')}}');
                         }, 1500);
                     } else {
                         showErrorMessage(e['message']);
@@ -327,8 +323,8 @@
                 return {
                     // Initialization
                     init: function () {
-                        form = document.querySelector('#edit_form');
-                        submitButton = document.querySelector('#edit_submit');
+                        form = document.querySelector('#add_form');
+                        submitButton = document.querySelector('#add_submit');
                         handleEditForm();
                     }
                 };
@@ -336,7 +332,7 @@
 
             // On document ready
             KTUtil.onDOMContentLoaded(function () {
-                KTEdit.init();
+                KTAdd.init();
             });
         </script>
     @endsection

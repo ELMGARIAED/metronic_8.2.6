@@ -162,5 +162,9 @@ return [
     'Disable is happened.' => 'Disable is happened.',
     'Disable is not happened !' => 'Disable is not happened !',
     'Activate is happened.' => 'Activate is happened.',
-    'Activate is not happened !' => 'Activate is not happened !',
+    'Activate is not happened !' => 'Activate is not happened !',  
+  'Change factor is required' => 'Change factor is required',  
+  'ISO is required' => 'ISO is required',  
+  'Change Factor is required' => 'Change Factor is required',  
+  'Add Operation Successfully' => 'Add Operation Successfully',
 ];
