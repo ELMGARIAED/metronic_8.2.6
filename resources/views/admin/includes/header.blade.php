@@ -171,6 +171,23 @@
                                     </a>
                                 </div>
                                 <!--end::Col-->
+                                <!--begin::Col-->
+                                <div class="col-4">
+                                    <a href="{{route('admin.settings.walkthroughs.index')}}"
+                                       class="d-flex flex-column flex-center text-center text-gray-800 text-hover-primary bg-hover-light rounded py-4 px-3 mb-3">
+                                        <i class="ki-duotone ki-courier-express fs-2x text-primary">
+                                            <span class="path1"></span>
+                                            <span class="path2"></span>
+                                            <span class="path3"></span>
+                                            <span class="path4"></span>
+                                            <span class="path5"></span>
+                                            <span class="path6"></span>
+                                            <span class="path7"></span>
+                                        </i>
+                                        <span class="fw-semibold">{{admin('Walkthroughs')}}</span>
+                                    </a>
+                                </div>
+                                <!--end::Col-->
                             </div>
                             <!--end::Row-->
                         </div>
