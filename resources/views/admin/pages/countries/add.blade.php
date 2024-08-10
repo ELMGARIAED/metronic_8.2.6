@@ -328,12 +328,6 @@
                 }
             });
 
-            // Manually update textarea values with TinyMCE content before form submission
-            document.getElementById('add_form').addEventListener('submit', function(event) {
-                // Trigger save to ensure the latest content is saved in the textarea
-                tinymce.triggerSave();
-            });
-
             const KTAdd = function () {
                 // Elements
                 let form;

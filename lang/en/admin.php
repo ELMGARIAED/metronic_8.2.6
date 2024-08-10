@@ -192,6 +192,9 @@ return [
     'Continent' => 'Continent',
     'Native Name is required' => 'Native Name is required',
     'Continent is required' => 'Continent is required',
-    'Country Code is required' => 'Country Code is required',  
-  'Phone Code is required at least insert one' => 'Phone Code is required at least insert one',
+    'Country Code is required' => 'Country Code is required',
+    'Phone Code is required at least insert one' => 'Phone Code is required at least insert one',
+    'Cities' => 'Cities',
+    'Cities Management' => 'Cities Management',
+    'Country Name' => 'Country Name',
 ];

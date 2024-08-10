@@ -194,4 +194,7 @@ return [
     'Continent is required' => 'القارة مطلوبة',
     'Country Code is required' => 'رمز الدولة مطلوب',
     'Phone Code is required at least insert one' => 'أدخل مفتاح واحد للدولة على الأقل',
+    'Cities' => 'المدن',
+    'Cities Management' => 'إدارة المدن',
+    'Country Name' => 'اسم الدولة',
 ];

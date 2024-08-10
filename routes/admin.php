@@ -108,4 +108,18 @@ Route::group(['namespace' => 'Admin'], function () {
         Route::post('/update', 'CountriesController@update')->name('countries.update');
     });
 
+    // cities
+    Route::group(['prefix' => 'cities'], function () {
+        Route::get('/{country_id}', 'CitiesController@index')->name('cities.index');
+        Route::get('/{country_id}/load', 'CitiesController@load')->name('cities.load');
+        Route::post('/{country_id}/delete', 'CitiesController@destroy')->name('cities.destroy');
+        Route::post('/{country_id}/disable', 'CitiesController@disable')->name('cities.disable');
+        Route::post('/{country_id}/activate', 'CitiesController@activate')->name('cities.activate');
+        Route::get('/{country_id}/create', 'CitiesController@create')->name('cities.create');
+        Route::post('/{country_id}/store', 'CitiesController@store')->name('cities.store');
+        Route::get('/{country_id}/edit/{id}', 'CitiesController@edit')->name('cities.edit');
+        Route::post('/{country_id}/update', 'CitiesController@update')->name('cities.update');
+        Route::post('/{country_id}/delete_image', 'CitiesController@delete_image')->name('cities.delete_image');
+    });
+
 });
