@@ -350,7 +350,7 @@
                     };
                     // Hook export buttons
                     const exportButtons = () => {
-                        const documentTitle = '{{admin('Countries')}}';
+                        const documentTitle = '{{admin('Cities')}}';
                         const buttons = new $.fn.dataTable.Buttons(dt, {
                             buttons: [
                                 {

@@ -122,4 +122,30 @@ Route::group(['namespace' => 'Admin'], function () {
         Route::post('/{country_id}/delete_image', 'CitiesController@delete_image')->name('cities.delete_image');
     });
 
+   // categories
+    Route::group(['prefix' => 'categories'], function () {
+        Route::get('/', 'CategoriesController@index')->name('categories.index');
+        Route::get('/load', 'CategoriesController@load')->name('categories.load');
+        Route::post('/delete', 'CategoriesController@destroy')->name('categories.destroy');
+        Route::post('/disable', 'CategoriesController@disable')->name('categories.disable');
+        Route::post('/activate', 'CategoriesController@activate')->name('categories.activate');
+        Route::get('/create', 'CategoriesController@create')->name('categories.create');
+        Route::post('/store', 'CategoriesController@store')->name('categories.store');
+        Route::get('/edit/{id}', 'CategoriesController@edit')->name('categories.edit');
+        Route::post('/update', 'CategoriesController@update')->name('categories.update');
+    });
+
+    // sub_categories
+    Route::group(['prefix' => 'sub_categories'], function () {
+        Route::get('/{category_id}', 'SubCategoriesController@index')->name('sub_categories.index');
+        Route::get('/{category_id}/load', 'SubCategoriesController@load')->name('sub_categories.load');
+        Route::post('/{category_id}/delete', 'SubCategoriesController@destroy')->name('sub_categories.destroy');
+        Route::post('/{category_id}/disable', 'SubCategoriesController@disable')->name('sub_categories.disable');
+        Route::post('/{category_id}/activate', 'SubCategoriesController@activate')->name('sub_categories.activate');
+        Route::get('/{category_id}/create', 'SubCategoriesController@create')->name('sub_categories.create');
+        Route::post('/{category_id}/store', 'SubCategoriesController@store')->name('sub_categories.store');
+        Route::get('/{category_id}/edit/{id}', 'SubCategoriesController@edit')->name('sub_categories.edit');
+        Route::post('/{category_id}/update', 'SubCategoriesController@update')->name('sub_categories.update');
+    });
+
 });

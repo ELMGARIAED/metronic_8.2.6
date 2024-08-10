@@ -197,4 +197,8 @@ return [
     'Cities' => 'Cities',
     'Cities Management' => 'Cities Management',
     'Country Name' => 'Country Name',
+    'Categories Management' => 'Categories Management',
+    'Categories' => 'Categories',
+    'Sub Categories' => 'Sub Categories',
+    'Sub Categories Management' => 'Sub Categories Management',
 ];

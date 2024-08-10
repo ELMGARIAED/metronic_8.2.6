@@ -117,7 +117,7 @@ class CitiesController extends Controller
     }
 
     /**
-     * Update Country Function
+     * Update city Function
      * @param UpdateCityRequest $request
      * @param $country_id
      * @return array

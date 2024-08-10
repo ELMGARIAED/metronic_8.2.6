@@ -197,4 +197,8 @@ return [
     'Cities' => 'المدن',
     'Cities Management' => 'إدارة المدن',
     'Country Name' => 'اسم الدولة',
+    'Categories Management' => 'إدارة التصنيفات',
+    'Categories' => 'التصنيفات',
+    'Sub Categories' => 'التصنيفات الفرعية',
+    'Sub Categories Management' => 'إدارة التصنيفات الفرعية',
 ];

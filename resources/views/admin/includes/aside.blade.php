@@ -84,6 +84,23 @@
                     </div>
                     <!--end:Menu item-->
                     <!--begin:Menu item-->
+                    <div data-kt-menu-trigger="click" class="menu-item menu-accordion">
+                        <!--begin:Menu link-->
+                        <a class="menu-link {{ Request::segment(2) === 'categories' || Request::segment(2) === 'sub_categories' ? 'active' : '' }}"
+                           href="{{route('admin.categories.index')}}">
+															<span class="menu-icon">
+													<i class="ki-duotone ki-tag fs-2">
+														<span class="path1"></span>
+														<span class="path2"></span>
+														<span class="path3"></span>
+													</i>
+												</span>
+                            <span class="menu-title">{{admin('Categories Management')}}</span>
+                        </a>
+                        <!--end:Menu link-->
+                    </div>
+                    <!--end:Menu item-->
+                    <!--begin:Menu item-->
                     <div data-kt-menu-trigger="click" class="menu-item menu-accordion hover show">
                         <!--begin:Menu link-->
                         <span class="menu-link {{ Request::segment(3) === 'pages' ? 'active' : '' }}">
