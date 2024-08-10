@@ -1,0 +1,65 @@
+<?php
+
+namespace App\Http\Requests\Admin;
+
+use AllowDynamicProperties;
+use Illuminate\Contracts\Validation\ValidationRule;
+use Illuminate\Contracts\Validation\Validator;
+use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Http\JsonResponse;
+
+/**
+ * @property array $email_validation
+ */
+#[AllowDynamicProperties] class UpdateFaqRequest extends FormRequest
+{
+    /**
+     * Determine if the user is authorized to make this request.
+     */
+    public function authorize(): bool
+    {
+        return true;
+    }
+
+
+    /**
+     * validation instance if we want to modify data before validation
+     */
+    protected function getValidatorInstance(): Validator|JsonResponse
+    {
+        return parent::getValidatorInstance();
+    }
+
+    /**
+     * Get the validation rules that apply to the request.
+     *
+     * @return array<string, ValidationRule|array|string>
+     */
+    public function rules(): array
+    {
+        return [
+            'ar_name' => 'min: 2|required',
+            'en_name' => 'min: 2|required',
+            'ar_value' => 'min: 2|required',
+            'en_value' => 'min: 2|required',
+        ];
+    }
+
+    /**
+     * Get the validation messages
+     * @return array
+     */
+    public function messages(): array
+    {
+        return [
+            'ar_name.required' => admin('Arabic Name is required'),
+            'ar_name.min' => admin('Arabic Name at least must be 2 digits'),
+            'en_name.required' => admin('English Name is required'),
+            'en_name.min' => admin('English Name at least must be 2 digits'),
+            'ar_value.required' => admin('Arabic Content is required'),
+            'ar_value.min' => admin('Arabic Content at least must be 2 digits'),
+            'en_value.required' => admin('English Content is required'),
+            'en_value.min' => admin('English Content at least must be 2 digits'),
+        ];
+    }
+}

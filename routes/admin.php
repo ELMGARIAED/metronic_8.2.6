@@ -65,19 +65,19 @@ Route::group(['namespace' => 'Admin'], function () {
             Route::get('/edit/{id}', 'CurrenciesController@edit')->name('settings.currencies.edit');
             Route::post('/update', 'CurrenciesController@update')->name('settings.currencies.update');
         });
-//
-//        // faqs
-//        Route::group(['prefix' => 'faqs'], function () {
-//            Route::get('/', 'FaqsController@index')->name('settings.faqs.index');
-//            Route::get('/load', 'FaqsController@load')->name('settings.faqs.load');
-//            Route::post('/delete', 'FaqsController@destroy')->name('settings.faqs.destroy');
-//            Route::post('/disable', 'FaqsController@disable')->name('settings.faqs.disable');
-//            Route::post('/activate', 'FaqsController@activate')->name('settings.faqs.activate');
-//            Route::get('/create', 'FaqsController@create')->name('settings.faqs.create');
-//            Route::post('/store', 'FaqsController@store')->name('settings.faqs.store');
-//            Route::get('/edit/{id}', 'FaqsController@edit')->name('settings.faqs.edit');
-//            Route::post('/update', 'FaqsController@update')->name('settings.faqs.update');
-//        });
+
+        // faqs
+        Route::group(['prefix' => 'faqs'], function () {
+            Route::get('/', 'FaqsController@index')->name('settings.faqs.index');
+            Route::get('/load', 'FaqsController@load')->name('settings.faqs.load');
+            Route::post('/delete', 'FaqsController@destroy')->name('settings.faqs.destroy');
+            Route::post('/disable', 'FaqsController@disable')->name('settings.faqs.disable');
+            Route::post('/activate', 'FaqsController@activate')->name('settings.faqs.activate');
+            Route::get('/create', 'FaqsController@create')->name('settings.faqs.create');
+            Route::post('/store', 'FaqsController@store')->name('settings.faqs.store');
+            Route::get('/edit/{id}', 'FaqsController@edit')->name('settings.faqs.edit');
+            Route::post('/update', 'FaqsController@update')->name('settings.faqs.update');
+        });
 //
 //        // walkthroughs
 //        Route::group(['prefix' => 'walkthroughs'], function () {

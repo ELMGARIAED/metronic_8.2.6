@@ -168,4 +168,6 @@ return [
     'Change Factor is required' => 'Change Factor is required',
     'Add Operation Successfully' => 'Add Operation Successfully',
     'Add Operation Failed' => 'Add Operation Failed',
+    'FAQ' => 'FAQ',
+    'FAQ Management' => 'FAQ Management',
 ];

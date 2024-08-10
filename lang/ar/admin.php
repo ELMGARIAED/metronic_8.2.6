@@ -168,4 +168,6 @@ return [
     'Change Factor is required' => 'معامل التحويل مطلوب',
     'Add Operation Successfully' => 'تمت عملية الإضافة بنجاح',
     'Add Operation Failed' => 'حدث خطأ أثناء عملية الإضافة',
+    'FAQ' => 'الأسئلة الشائعة',
+    'FAQ Management' => 'إدارة الأسئلة الشائعة',
 ];

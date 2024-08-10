@@ -348,23 +348,38 @@
                             buttons: [
                                 {
                                     extend: 'print',
-                                    title: documentTitle
+                                    title: documentTitle,
+                                    exportOptions: {
+                                        columns: [0, 1, 2, 3, 4]
+                                    }
                                 },
                                 {
                                     extend: 'copyHtml5',
-                                    title: documentTitle
+                                    title: documentTitle,
+                                    exportOptions: {
+                                        columns: [0, 1, 2, 3, 4]
+                                    }
                                 },
                                 {
                                     extend: 'excelHtml5',
-                                    title: documentTitle
+                                    title: documentTitle,
+                                    exportOptions: {
+                                        columns: [0, 1, 2, 3, 4]
+                                    }
                                 },
                                 {
                                     extend: 'csvHtml5',
-                                    title: documentTitle
+                                    title: documentTitle,
+                                    exportOptions: {
+                                        columns: [0, 1, 2, 3, 4]
+                                    }
                                 },
                                 {
                                     extend: 'pdfHtml5',
-                                    title: documentTitle
+                                    title: documentTitle,
+                                    exportOptions: {
+                                        columns: [0, 1, 2, 3, 4]
+                                    }
                                 }
                             ]
                         }).container().appendTo($('#kt_datatable_buttons'));
