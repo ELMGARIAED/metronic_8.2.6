@@ -343,7 +343,7 @@
                     };
                     // Hook export buttons
                     const exportButtons = () => {
-                        const documentTitle = '{{admin('FAQ')}}';
+                        const documentTitle = '{{admin('Walkthroughs')}}';
                         const buttons = new $.fn.dataTable.Buttons(dt, {
                             buttons: [
                                 {
@@ -408,7 +408,7 @@
                         filterButton.addEventListener('click', function () {
                             const data = function (d) {
                                 d.id = $("#id").val();
-                                d.name = $("#name").val();
+                                d.title = $("#title").val();
                                 d.status = $("#status").val();
                             };
                             dt.search(data).draw();
@@ -419,7 +419,7 @@
                                 $(item).val(null).trigger('change');
                             });
                             filterForm.querySelector('[data-kt-table-filter="id"]').value = null;
-                            filterForm.querySelector('[data-kt-table-filter="name"]').value = null;
+                            filterForm.querySelector('[data-kt-table-filter="title"]').value = null;
                             dt.search('').draw();
                         });
                     }

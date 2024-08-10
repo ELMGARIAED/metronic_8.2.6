@@ -70,15 +70,15 @@
                     <!--begin:Menu item-->
                     <div data-kt-menu-trigger="click" class="menu-item menu-accordion">
                         <!--begin:Menu link-->
-                        <a class="menu-link" href="pages/user-profile/overview.html">
+                        <a class="menu-link {{ Request::segment(2) === 'countries' || Request::segment(2) === 'cities' ? 'active' : '' }}"
+                           href="{{route('admin.countries.index')}}">
 															<span class="menu-icon">
-													<i class="ki-duotone ki-address-book fs-2">
+													<i class="ki-duotone ki-flag fs-2">
 														<span class="path1"></span>
 														<span class="path2"></span>
-														<span class="path3"></span>
 													</i>
 												</span>
-                            <span class="menu-title">User Profile</span>
+                            <span class="menu-title">{{admin('Countries Management')}}</span>
                         </a>
                         <!--end:Menu link-->
                     </div>
@@ -86,7 +86,7 @@
                     <!--begin:Menu item-->
                     <div data-kt-menu-trigger="click" class="menu-item menu-accordion hover show">
                         <!--begin:Menu link-->
-                        <span class="menu-link {{ Request::segment(3) === 'pages' ? 'active' : '' }}" >
+                        <span class="menu-link {{ Request::segment(3) === 'pages' ? 'active' : '' }}">
 												<span class="menu-icon">
                                                     <i class="ki-duotone ki-triangle fs-2">
                                                         <span class="path1"></span>

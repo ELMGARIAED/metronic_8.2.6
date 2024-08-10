@@ -31,7 +31,7 @@ Route::group(['namespace' => 'Admin'], function () {
     //common
     Route::group(['prefix' => 'common'], function () {
         Route::get('/loadCurrencies', 'CommonController@loadCurrencies')->name('loadCurrencies');
-        Route::get('/loadContinents', 'CommonController@loadCurrencies')->name('loadContinents');
+        Route::get('/loadContinents', 'CommonController@loadContinents')->name('loadContinents');
         Route::get('/loadCountries', 'CommonController@loadCountries')->name('loadCountries');
         Route::get('/loadCountriesAll', 'CommonController@loadCountriesAll')->name('loadCountriesAll');
         Route::get('/loadPhoneCodes', 'CommonController@loadPhoneCodes')->name('loadPhoneCodes');
@@ -92,6 +92,20 @@ Route::group(['namespace' => 'Admin'], function () {
             Route::post('/update', 'WalkthroughsController@update')->name('settings.walkthroughs.update');
         });
 
+    });
+
+    // countries
+    Route::group(['prefix' => 'countries'], function () {
+        Route::get('/', 'CountriesController@index')->name('countries.index');
+        Route::get('/load', 'CountriesController@load')->name('countries.load');
+        Route::post('/delete', 'CountriesController@destroy')->name('countries.destroy');
+        Route::post('/phoneCode/delete', 'CountriesController@destroyPhoneCode')->name('countries.destroyPhoneCode');
+        Route::post('/disable', 'CountriesController@disable')->name('countries.disable');
+        Route::post('/activate', 'CountriesController@activate')->name('countries.activate');
+        Route::get('/create', 'CountriesController@create')->name('countries.create');
+        Route::post('/store', 'CountriesController@store')->name('countries.store');
+        Route::get('/edit/{id}', 'CountriesController@edit')->name('countries.edit');
+        Route::post('/update', 'CountriesController@update')->name('countries.update');
     });
 
 });
