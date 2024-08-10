@@ -66,12 +66,12 @@ class SubCategory extends Model
     }
 
     /**
-     * All sub_sub categories related to category
+     * All  extra sub categories related to category
      * @return HasMany
      */
-    public function sub_sub_categories(): HasMany
+    public function extra_sub_categories(): HasMany
     {
-        return $this->hasMany(SubSubCategory::class, 'sub_category_id', 'id');
+        return $this->hasMany(ExtraSubCategory::class, 'sub_category_id', 'id');
     }
 
     /**

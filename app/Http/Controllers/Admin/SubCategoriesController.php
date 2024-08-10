@@ -83,7 +83,7 @@ class SubCategoriesController extends Controller
     }
 
     /**
-     * Store cub_category function
+     * Store sub_category function
      * @param $category_id
      * @param AddSubCategoryRequest $request
      * @return array
@@ -121,7 +121,7 @@ class SubCategoriesController extends Controller
     }
 
     /**
-     * Update cub_category Function
+     * Update sub_category Function
      * @param UpdateSubCategoryRequest $request
      * @param $category_id
      * @return array

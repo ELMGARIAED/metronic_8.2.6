@@ -86,7 +86,7 @@
                     <!--begin:Menu item-->
                     <div data-kt-menu-trigger="click" class="menu-item menu-accordion">
                         <!--begin:Menu link-->
-                        <a class="menu-link {{ Request::segment(2) === 'categories' || Request::segment(2) === 'sub_categories' ? 'active' : '' }}"
+                        <a class="menu-link {{ Request::segment(2) === 'categories' || Request::segment(2) === 'sub_categories'|| Request::segment(2) === 'extra_sub_categories' ? 'active' : '' }}"
                            href="{{route('admin.categories.index')}}">
 															<span class="menu-icon">
 													<i class="ki-duotone ki-tag fs-2">

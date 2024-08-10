@@ -201,4 +201,8 @@ return [
     'Categories' => 'التصنيفات',
     'Sub Categories' => 'التصنيفات الفرعية',
     'Sub Categories Management' => 'إدارة التصنيفات الفرعية',
+    'Category' => 'التصنيف',
+    'Extra Sub Categories' => 'التصنيفات الفرعية الإضافية',
+    'Extra Sub Categories Management' => 'إدارة التصنيفات الفرعية الإضافية',
+    'Sub Category' => 'التصنيف الفرعي',
 ];

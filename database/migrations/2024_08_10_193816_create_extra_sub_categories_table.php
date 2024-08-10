@@ -12,7 +12,7 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('sub_sub_categories', function (Blueprint $table) {
+        Schema::create('extra_sub_categories', function (Blueprint $table) {
             $table->bigIncrements('id');
             $table->unsignedBigInteger('sub_category_id');
             $table->string('en_name');
@@ -37,6 +37,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('sub_sub_categories');
+        Schema::dropIfExists('extra_sub_categories');
     }
 };

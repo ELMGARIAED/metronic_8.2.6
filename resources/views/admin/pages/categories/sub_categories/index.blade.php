@@ -229,6 +229,7 @@
                                         <tr class="fw-semibold fs-6 text-gray-800">
                                             <th>#</th>
                                             <th>{{admin('Name')}}</th>
+                                            <th>{{admin('Category')}}</th>
                                             <th>{{admin('Image')}}</th>
                                             <th>{{admin('Status')}}</th>
                                             <th class="text-end min-w-100px">{{admin('Actions')}}</th>
@@ -283,6 +284,7 @@
                             columns: [
                                 {data: 'id', "className": "text-center"},
                                 {data: 'name', "className": "text-center", orderable: false,},
+                                {data: 'category_name', "className": "text-center", orderable: false,},
                                 {data: 'image', "className": "text-center", orderable: false,},
                                 {data: 'status', "className": "text-center"},
                                 {
@@ -299,6 +301,10 @@
                                         var x = '<a href="#" class="btn btn-light btn-active-light-primary btn-sm" data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">{{admin('Actions')}}';
                                         x = x + '<i class="ki-duotone ki-down fs-5 m-0"></i></a>';
                                         x = x + '<div class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-125px py-4" data-kt-menu="true">';
+                                        // extra_sub_categories
+                                        x = x + '<div class="menu-item px-3">';
+                                        x = x + '<a href="/admin/extra_sub_categories/{{$category_id}}/' + full.id + '" class="menu-link px-3">{{admin('Extra Sub Categories')}}</a>';
+                                        x = x + '</div>';
                                         // edit
                                         x = x + '<div class="menu-item px-3">';
                                         x = x + '<a href="/admin/sub_categories/{{$category_id}}/edit/' + full.id + '" class="menu-link px-3">{{admin('Edit')}}</a>';
@@ -361,42 +367,42 @@
                     };
                     // Hook export buttons
                     const exportButtons = () => {
-                        const documentTitle = '{{admin('Countries')}}';
+                        const documentTitle = '{{admin('Sub Categories')}}';
                         const buttons = new $.fn.dataTable.Buttons(dt, {
                             buttons: [
                                 {
                                     extend: 'print',
                                     title: documentTitle,
                                     exportOptions: {
-                                        columns: [0, 1, 2, 3]
+                                        columns: [0, 1, 2, 3, 4]
                                     }
                                 },
                                 {
                                     extend: 'copyHtml5',
                                     title: documentTitle,
                                     exportOptions: {
-                                        columns: [0, 1, 2, 3]
+                                        columns: [0, 1, 2, 3, 4]
                                     }
                                 },
                                 {
                                     extend: 'excelHtml5',
                                     title: documentTitle,
                                     exportOptions: {
-                                        columns: [0, 1, 2, 3]
+                                        columns: [0, 1, 2, 3, 4]
                                     }
                                 },
                                 {
                                     extend: 'csvHtml5',
                                     title: documentTitle,
                                     exportOptions: {
-                                        columns: [0, 1, 2, 3]
+                                        columns: [0, 1, 2, 3, 4]
                                     }
                                 },
                                 {
                                     extend: 'pdfHtml5',
                                     title: documentTitle,
                                     exportOptions: {
-                                        columns: [0, 1, 2, 3]
+                                        columns: [0, 1, 2, 3, 4]
                                     }
                                 }
                             ]

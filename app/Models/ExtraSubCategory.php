@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Support\Facades\App;
 
-class SubSubCategory extends Model
+class ExtraSubCategory extends Model
 {
     /**
      * Fillable array
@@ -65,10 +65,10 @@ class SubSubCategory extends Model
     }
 
     /**
-     * sub category related to sub_sub category
+     * sub category related to extra sub category
      * @return BelongsTo
      */
-    public function category(): belongsTo
+    public function sub_category(): belongsTo
     {
         return $this->belongsTo(SubCategory::class);
     }

@@ -201,4 +201,8 @@ return [
     'Categories' => 'Categories',
     'Sub Categories' => 'Sub Categories',
     'Sub Categories Management' => 'Sub Categories Management',
+    'Category' => 'Category',  
+  'Extra Sub Categories' => 'Extra Sub Categories',  
+  'Extra Sub Categories Management' => 'Extra Sub Categories Management',  
+  'Sub Category' => 'Sub Category',
 ];

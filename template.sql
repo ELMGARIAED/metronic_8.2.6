@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: localhost:3306
--- Generation Time: Aug 03, 2024 at 03:59 PM
+-- Generation Time: Aug 10, 2024 at 09:14 PM
 -- Server version: 8.0.30
 -- PHP Version: 8.3.9
 
@@ -20,6 +20,22 @@ SET time_zone = "+00:00";
 --
 -- Database: `template`
 --
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `categories`
+--
+
+CREATE TABLE `categories` (
+  `id` bigint UNSIGNED NOT NULL,
+  `en_name` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `ar_name` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `image` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT '/uploads/placeholder/default_image.png',
+  `status` enum('active','inactive') COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'active',
+  `updated_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  `created_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- --------------------------------------------------------
 
@@ -89,7 +105,7 @@ CREATE TABLE `countries` (
 --
 
 INSERT INTO `countries` (`id`, `continent_id`, `en_name`, `ar_name`, `flag_image`, `native_name`, `iso_code`, `status`, `updated_at`, `created_at`) VALUES
-(9, 2, 'Algeria', 'الجزائر', '/uploads/photos/countries/flags/2020-04-09/0Y8MWnh8Rvu9R71B.png', 'الجزائر', 'DZ', 'inactive', '2024-07-31 19:07:01', '2024-07-31 19:07:01'),
+(9, 2, 'Algeria', 'الجزائر', '/uploads/photos/countries/flags/2020-04-09/0Y8MWnh8Rvu9R71B.png', 'الجزائر', 'DZ', 'inactive', '2024-08-10 13:28:07', '2024-07-31 19:07:01'),
 (10, 2, 'Angola', 'أنغولا', '/uploads/photos/countries/flags/2020-04-09/cbKYWAWjylbcmiYN.png', 'Angola', 'AO', 'inactive', '2024-07-31 19:07:01', '2024-07-31 19:07:01'),
 (11, 2, 'Benin', 'بنين', '/uploads/photos/countries/flags/2020-04-09/MIYunYZfAgyIRp8Q.png', 'Benin', 'BJ', 'inactive', '2024-07-31 19:07:01', '2024-07-31 19:07:01'),
 (12, 2, 'Botswana', 'بوتسوانا', '/uploads/photos/countries/flags/2020-04-09/urI9NtO8pCfjMJuX.png', 'بوتسوانا', 'BW', 'inactive', '2024-07-31 19:07:01', '2024-07-31 19:07:01'),
@@ -616,7 +632,7 @@ CREATE TABLE `currencies` (
 --
 
 INSERT INTO `currencies` (`id`, `en_name`, `ar_name`, `iso`, `status`, `updated_at`, `created_at`) VALUES
-(1, 'US Dollar', 'دولار أمريكي', 'USD', 'active', '2024-07-31 19:50:30', '2024-07-31 19:50:30');
+(1, 'US Dollar', 'دولار أمريكي', 'USD', 'active', '2024-08-09 19:04:02', '2024-07-31 19:50:30');
 
 -- --------------------------------------------------------
 
@@ -639,6 +655,23 @@ CREATE TABLE `currency_rates` (
 
 INSERT INTO `currency_rates` (`id`, `currency_id`, `change_factor`, `status`, `updated_at`, `created_at`) VALUES
 (1, 1, '1', 'active', '2024-07-31 19:50:44', '2024-07-31 19:50:44');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `extra_sub_categories`
+--
+
+CREATE TABLE `extra_sub_categories` (
+  `id` bigint UNSIGNED NOT NULL,
+  `sub_category_id` bigint UNSIGNED NOT NULL,
+  `en_name` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `ar_name` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `image` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT '/uploads/placeholder/default_image.png',
+  `status` enum('active','inactive') COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'active',
+  `updated_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  `created_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- --------------------------------------------------------
 
@@ -713,7 +746,7 @@ CREATE TABLE `general_settings` (
 --
 
 INSERT INTO `general_settings` (`id`, `ar_name`, `en_name`, `ar_description`, `en_description`, `ar_company_name`, `en_company_name`, `ar_address`, `en_address`, `mobile`, `email`, `fax`, `telephone`, `whatsapp`, `viber`, `snapchat`, `facebook`, `twitter`, `instagram`, `google`, `linkedin`, `application_commission`, `app_logo`, `status`, `updated_at`, `created_at`) VALUES
-(1, 'تيمبليت', 'template', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '0', '/uploads/placeholder/default_image.png', 'active', '2024-07-31 19:21:11', '2024-07-31 19:21:11');
+(1, 'تيمبليت', 'template', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '0', '/uploads/photos/setting/app/2024-08-08/lMOIbnuvw2j30xhW.png', 'active', '2024-08-08 10:12:39', '2024-07-31 19:21:11');
 
 -- --------------------------------------------------------
 
@@ -790,7 +823,10 @@ INSERT INTO `migrations` (`id`, `migration`, `batch`) VALUES
 (21, '2024_08_01_084540_create_oauth_personal_access_clients_table', 11),
 (22, '2024_08_03_155202_create_user_email_verifications_table', 12),
 (23, '2024_08_03_155219_create_user_mobile_verifications_table', 12),
-(24, '2024_08_03_155324_create_password_reset_tokens_table', 12);
+(24, '2024_08_03_155324_create_password_reset_tokens_table', 12),
+(25, '2024_08_10_193758_create_categories_table', 13),
+(26, '2024_08_10_193805_create_sub_categories_table', 13),
+(27, '2024_08_10_193816_create_extra_sub_categories_table', 13);
 
 -- --------------------------------------------------------
 
@@ -897,12 +933,21 @@ CREATE TABLE `pages` (
   `key` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
   `ar_name` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
   `en_name` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `ar_value` blob NOT NULL,
-  `en_value` blob NOT NULL,
+  `ar_value` longblob NOT NULL,
+  `en_value` longblob NOT NULL,
   `status` enum('active','inactive') COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'active',
   `updated_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
   `created_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Dumping data for table `pages`
+--
+
+INSERT INTO `pages` (`id`, `key`, `ar_name`, `en_name`, `ar_value`, `en_value`, `status`, `updated_at`, `created_at`) VALUES
+(1, 'privacy_policy', 'سياسة الخصوصية', 'Privacy Policy', 0x3c7020636c6173733d224d736f4e6f726d616c22206469723d2252544c22207374796c653d226d617267696e3a2030636d3b206261636b67726f756e642d696d6167653a20696e697469616c3b206261636b67726f756e642d706f736974696f6e3a20696e697469616c3b206261636b67726f756e642d73697a653a20696e697469616c3b206261636b67726f756e642d7265706561743a20696e697469616c3b206261636b67726f756e642d6174746163686d656e743a20696e697469616c3b206261636b67726f756e642d6f726967696e3a20696e697469616c3b206261636b67726f756e642d636c69703a20696e697469616c3b20666f6e742d73697a653a20313270743b20666f6e742d66616d696c793a2043616c696272692c2073616e732d73657269663b20636f6c6f723a20233030303030303b20646972656374696f6e3a2072746c3b20756e69636f64652d626964693a20656d6265643b20746578742d616c69676e3a2063656e7465723b223e3c7374726f6e673ed8b3d98ad8a7d8b3d8a920d8a7d984d8aed8b5d988d8b5d98ad8a93c2f7374726f6e673e3c2f703e, 0x3c70207374796c653d22746578742d616c69676e3a2063656e7465723b223e5072697661637920506f6c6963793c2f703e, 'active', '2024-08-09 13:38:24', '2024-08-09 11:07:33'),
+(2, 'term_conditions ', 'الشروط و الأحكام', 'Terms And Conditions', 0x3c70207374796c653d22746578742d616c69676e3a2063656e7465723b223e3c7374726f6e673ed8a7d984d8b4d8b1d988d8b720d98820d8a7d984d8a3d8add983d8a7d9853c2f7374726f6e673e3c2f703e, 0x3c70207374796c653d22746578742d616c69676e3a2063656e7465723b223e3c656d3e5465726d7320416e6420436f6e646974696f6e733c2f656d3e3c2f703e, 'active', '2024-08-09 13:38:58', '2024-08-09 11:07:37'),
+(3, 'about_us', 'من نحن', 'About Us', 0x3c70207374796c653d22746578742d616c69676e3a2063656e7465723b223e3c7374726f6e673ed985d98620d986d8add9863c2f7374726f6e673e3c2f703e, 0x3c70207374796c653d22746578742d616c69676e3a2063656e7465723b223e3c656d3e41626f75742055733c2f656d3e3c2f703e, 'active', '2024-08-09 13:39:25', '2024-08-09 11:07:53');
 
 -- --------------------------------------------------------
 
@@ -998,6 +1043,23 @@ CREATE TABLE `role_permissions` (
 -- --------------------------------------------------------
 
 --
+-- Table structure for table `sub_categories`
+--
+
+CREATE TABLE `sub_categories` (
+  `id` bigint UNSIGNED NOT NULL,
+  `category_id` bigint UNSIGNED NOT NULL,
+  `en_name` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `ar_name` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `image` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT '/uploads/placeholder/default_image.png',
+  `status` enum('active','inactive') COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'active',
+  `updated_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  `created_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- --------------------------------------------------------
+
+--
 -- Table structure for table `users`
 --
 
@@ -1029,7 +1091,7 @@ CREATE TABLE `users` (
 --
 
 INSERT INTO `users` (`id`, `role_id`, `currency_id`, `country_id`, `phone_code_id`, `first_name`, `last_name`, `email`, `email_verified`, `profile_image`, `password`, `is_admin`, `mobile`, `mobile_verified`, `main_language`, `status`, `time_zone`, `remember_token`, `updated_at`, `created_at`) VALUES
-(1, 1, 1, 85, 77, 'admin', NULL, 'admin@gmail.com', 0, '/uploads/placeholder/user_avatar.png', '$2y$12$zt5OUHigDCim1pBacJURfev6B69ZWDOB.GFzXS5I.b2P0E0h.y1ke', 1, NULL, 0, 'ar', 'active', NULL, NULL, '2024-08-01 09:00:22', '2024-08-01 05:59:53');
+(1, 1, 1, 85, 77, 'super', 'admin', 'admin@gmail.com', 0, '/uploads/photos/users/admin/2024-08-06/ON7j6aIgY27ncwh1.png', '$2y$12$Qfzp2Vy8CQw/9JCeG2YDHuGYby41ytuXE6yDdMH/UcuIrn7R1Rlkq', 1, '595583239', 0, 'ar', 'active', NULL, NULL, '2024-08-09 18:13:33', '2024-08-01 05:59:53');
 
 -- --------------------------------------------------------
 
@@ -1088,6 +1150,12 @@ CREATE TABLE `walkthroughs` (
 --
 
 --
+-- Indexes for table `categories`
+--
+ALTER TABLE `categories`
+  ADD PRIMARY KEY (`id`);
+
+--
 -- Indexes for table `cities`
 --
 ALTER TABLE `cities`
@@ -1126,6 +1194,13 @@ ALTER TABLE `currencies`
 ALTER TABLE `currency_rates`
   ADD PRIMARY KEY (`id`),
   ADD KEY `currency_rates_currency_id_foreign` (`currency_id`);
+
+--
+-- Indexes for table `extra_sub_categories`
+--
+ALTER TABLE `extra_sub_categories`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `sub_sub_categories_sub_category_id_foreign` (`sub_category_id`);
 
 --
 -- Indexes for table `failed_jobs`
@@ -1241,6 +1316,13 @@ ALTER TABLE `role_permissions`
   ADD KEY `role_permissions_permission_id_foreign` (`permission_id`);
 
 --
+-- Indexes for table `sub_categories`
+--
+ALTER TABLE `sub_categories`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `sub_categories_category_id_foreign` (`category_id`);
+
+--
 -- Indexes for table `users`
 --
 ALTER TABLE `users`
@@ -1275,6 +1357,12 @@ ALTER TABLE `walkthroughs`
 --
 
 --
+-- AUTO_INCREMENT for table `categories`
+--
+ALTER TABLE `categories`
+  MODIFY `id` bigint UNSIGNED NOT NULL AUTO_INCREMENT;
+
+--
 -- AUTO_INCREMENT for table `cities`
 --
 ALTER TABLE `cities`
@@ -1290,13 +1378,13 @@ ALTER TABLE `continents`
 -- AUTO_INCREMENT for table `countries`
 --
 ALTER TABLE `countries`
-  MODIFY `id` bigint UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=1505446;
+  MODIFY `id` bigint UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=1505445;
 
 --
 -- AUTO_INCREMENT for table `country_phone_codes`
 --
 ALTER TABLE `country_phone_codes`
-  MODIFY `id` bigint UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=244;
+  MODIFY `id` bigint UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=243;
 
 --
 -- AUTO_INCREMENT for table `currencies`
@@ -1308,6 +1396,12 @@ ALTER TABLE `currencies`
 -- AUTO_INCREMENT for table `currency_rates`
 --
 ALTER TABLE `currency_rates`
+  MODIFY `id` bigint UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+
+--
+-- AUTO_INCREMENT for table `extra_sub_categories`
+--
+ALTER TABLE `extra_sub_categories`
   MODIFY `id` bigint UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
 
 --
@@ -1338,7 +1432,7 @@ ALTER TABLE `jobs`
 -- AUTO_INCREMENT for table `migrations`
 --
 ALTER TABLE `migrations`
-  MODIFY `id` int UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=25;
+  MODIFY `id` int UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=28;
 
 --
 -- AUTO_INCREMENT for table `oauth_clients`
@@ -1356,7 +1450,7 @@ ALTER TABLE `oauth_personal_access_clients`
 -- AUTO_INCREMENT for table `pages`
 --
 ALTER TABLE `pages`
-  MODIFY `id` bigint UNSIGNED NOT NULL AUTO_INCREMENT;
+  MODIFY `id` bigint UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
 
 --
 -- AUTO_INCREMENT for table `password_reset_tokens`
@@ -1387,6 +1481,12 @@ ALTER TABLE `roles`
 --
 ALTER TABLE `role_permissions`
   MODIFY `id` bigint UNSIGNED NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT for table `sub_categories`
+--
+ALTER TABLE `sub_categories`
+  MODIFY `id` bigint UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
 
 --
 -- AUTO_INCREMENT for table `users`
@@ -1441,6 +1541,12 @@ ALTER TABLE `currency_rates`
   ADD CONSTRAINT `currency_rates_currency_id_foreign` FOREIGN KEY (`currency_id`) REFERENCES `currencies` (`id`) ON DELETE CASCADE;
 
 --
+-- Constraints for table `extra_sub_categories`
+--
+ALTER TABLE `extra_sub_categories`
+  ADD CONSTRAINT `sub_sub_categories_sub_category_id_foreign` FOREIGN KEY (`sub_category_id`) REFERENCES `sub_categories` (`id`) ON DELETE CASCADE;
+
+--
 -- Constraints for table `password_reset_tokens`
 --
 ALTER TABLE `password_reset_tokens`
@@ -1452,6 +1558,12 @@ ALTER TABLE `password_reset_tokens`
 ALTER TABLE `role_permissions`
   ADD CONSTRAINT `role_permissions_permission_id_foreign` FOREIGN KEY (`permission_id`) REFERENCES `permissions` (`id`) ON DELETE CASCADE,
   ADD CONSTRAINT `role_permissions_role_id_foreign` FOREIGN KEY (`role_id`) REFERENCES `roles` (`id`) ON DELETE CASCADE;
+
+--
+-- Constraints for table `sub_categories`
+--
+ALTER TABLE `sub_categories`
+  ADD CONSTRAINT `sub_categories_category_id_foreign` FOREIGN KEY (`category_id`) REFERENCES `categories` (`id`) ON DELETE CASCADE;
 
 --
 -- Constraints for table `users`

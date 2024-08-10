@@ -148,4 +148,17 @@ Route::group(['namespace' => 'Admin'], function () {
         Route::post('/{category_id}/update', 'SubCategoriesController@update')->name('sub_categories.update');
     });
 
+    // extra_sub_categories
+    Route::group(['prefix' => 'extra_sub_categories'], function () {
+        Route::get('/{category_id}/{sub_category_id}', 'ExtraSubCategoriesController@index')->name('extra_sub_categories.index');
+        Route::get('/{category_id}/{sub_category_id}/load', 'ExtraSubCategoriesController@load')->name('extra_sub_categories.load');
+        Route::post('/{category_id}/{sub_category_id}/delete', 'ExtraSubCategoriesController@destroy')->name('extra_sub_categories.destroy');
+        Route::post('/{category_id}/{sub_category_id}/disable', 'ExtraSubCategoriesController@disable')->name('extra_sub_categories.disable');
+        Route::post('/{category_id}/{sub_category_id}/activate', 'ExtraSubCategoriesController@activate')->name('extra_sub_categories.activate');
+        Route::get('/{category_id}/{sub_category_id}/create', 'ExtraSubCategoriesController@create')->name('extra_sub_categories.create');
+        Route::post('/{category_id}/{sub_category_id}/store', 'ExtraSubCategoriesController@store')->name('extra_sub_categories.store');
+        Route::get('/{category_id}/{sub_category_id}/edit/{id}', 'ExtraSubCategoriesController@edit')->name('extra_sub_categories.edit');
+        Route::post('/{category_id}/{sub_category_id}/update', 'ExtraSubCategoriesController@update')->name('extra_sub_categories.update');
+    });
+
 });
