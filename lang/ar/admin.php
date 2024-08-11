@@ -205,4 +205,9 @@ return [
     'Extra Sub Categories' => 'التصنيفات الفرعية الإضافية',
     'Extra Sub Categories Management' => 'إدارة التصنيفات الفرعية الإضافية',
     'Sub Category' => 'التصنيف الفرعي',
+    'Admin Contacts Management' => 'إدارة تواصلات الأعضاء',
+    'Admin Contacts' => 'تواصلات الأعضاء',
+    'Subject' => 'الموضوع',
+    'Creation Date' => 'تاريخ الإنشاء',
+    'View' => 'تفاصيل',
 ];

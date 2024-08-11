@@ -101,6 +101,22 @@
                     </div>
                     <!--end:Menu item-->
                     <!--begin:Menu item-->
+                    <div data-kt-menu-trigger="click" class="menu-item menu-accordion">
+                        <!--begin:Menu link-->
+                        <a class="menu-link {{ Request::segment(2) === 'admin_contacts' ? 'active' : '' }}"
+                           href="{{route('admin.admin_contacts.index')}}">
+															<span class="menu-icon">
+													<i class="ki-duotone ki-phone fs-2">
+														<span class="path1"></span>
+														<span class="path2"></span>
+													</i>
+												</span>
+                            <span class="menu-title">{{admin('Admin Contacts Management')}}</span>
+                        </a>
+                        <!--end:Menu link-->
+                    </div>
+                    <!--end:Menu item-->
+                    <!--begin:Menu item-->
                     <div data-kt-menu-trigger="click" class="menu-item menu-accordion hover show">
                         <!--begin:Menu link-->
                         <span class="menu-link {{ Request::segment(3) === 'pages' ? 'active' : '' }}">

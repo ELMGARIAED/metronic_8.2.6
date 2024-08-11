@@ -161,4 +161,14 @@ Route::group(['namespace' => 'Admin'], function () {
         Route::post('/{category_id}/{sub_category_id}/update', 'ExtraSubCategoriesController@update')->name('extra_sub_categories.update');
     });
 
+    // admin_contacts
+    Route::group(['prefix' => 'admin_contacts'], function () {
+        Route::get('/', 'AdminContactsController@index')->name('admin_contacts.index');
+        Route::get('/load', 'AdminContactsController@load')->name('admin_contacts.load');
+        Route::get('/details/{id}', 'AdminContactsController@show')->name('admin_contacts.show');
+        Route::post('/delete', 'AdminContactsController@destroy')->name('admin_contacts.destroy');
+        Route::post('/disable', 'AdminContactsController@disable')->name('admin_contacts.disable');
+        Route::post('/activate', 'AdminContactsController@activate')->name('admin_contacts.activate');
+    });
+
 });
