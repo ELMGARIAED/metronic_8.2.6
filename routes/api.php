@@ -3,6 +3,33 @@
 use App\Http\Controllers\API\TestController;
 use Illuminate\Support\Facades\Route;
 
-Route::prefix('/v1')->as('API')->group(function () {
-    Route::get('/test', [TestController::class,'test']);
+Route::group(['namespace' => 'API\V1', 'prefix' => '/v1/'], static function () {
+
+    //pages
+    Route::get('/pages/{key}', 'PageController@page');
+
+    //settings
+    Route::get('/settings', 'SettingController@settings');
+
+    //faqs
+    Route::get('/faqs', 'FaqController@faqs');
+
+    //walkthroughs
+    Route::get('/walkthroughs', 'WalkthroughController@walkthroughs');
+
+    //countries
+    Route::get('/countries', 'CountryController@countries');
+    Route::get('/phone_codes', 'CountryController@phone_codes');
+    Route::get('/cities/{country_id}', 'CountryController@cities');
+
+    //currencies
+    Route::get('/currencies', 'CurrencyController@currencies');
+
+    //categories
+    Route::get('/categories', 'CategoryController@categories');
+    Route::get('/sub_categories/{category_id}', 'CategoryController@sub_categories');
+    Route::get('/extra_sub_categories/{sub_category_id}', 'CategoryController@extra_sub_categories');
+
+    //contact_us
+    Route::post('/contact_us', 'ContactUsController@contact_us');
 });

@@ -4,9 +4,10 @@ namespace App\Listeners\AdminAuth;
 
 use App\Events\AdminAuth\ForgetPasswordEvent;
 use App\Mail\AdminAuth\SendForgetPasswordMailable;
+use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Support\Facades\Mail;
 
-class ForgetPasswordListener
+class ForgetPasswordListener implements ShouldQueue
 {
     /**
      * Create the event listener.
