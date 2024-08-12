@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: localhost:3306
--- Generation Time: Aug 10, 2024 at 09:14 PM
+-- Generation Time: Aug 12, 2024 at 10:20 PM
 -- Server version: 8.0.30
 -- PHP Version: 8.3.9
 
@@ -20,6 +20,23 @@ SET time_zone = "+00:00";
 --
 -- Database: `template`
 --
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `admin_contacts`
+--
+
+CREATE TABLE `admin_contacts` (
+  `id` bigint UNSIGNED NOT NULL,
+  `email` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `subject` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `content` blob,
+  `reply` blob,
+  `status` enum('active','inactive') COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'active',
+  `updated_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  `created_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- --------------------------------------------------------
 
@@ -764,6 +781,15 @@ CREATE TABLE `jobs` (
   `created_at` int UNSIGNED NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+--
+-- Dumping data for table `jobs`
+--
+
+INSERT INTO `jobs` (`id`, `queue`, `payload`, `attempts`, `reserved_at`, `available_at`, `created_at`) VALUES
+(1, 'default', '{\"uuid\":\"def48717-14d1-4276-bd26-917b0e4a9efc\",\"displayName\":\"App\\\\Listeners\\\\API\\\\UserMobileVerifiedListener\",\"job\":\"Illuminate\\\\Queue\\\\CallQueuedHandler@call\",\"maxTries\":null,\"maxExceptions\":null,\"failOnTimeout\":false,\"backoff\":null,\"timeout\":null,\"retryUntil\":null,\"data\":{\"commandName\":\"Illuminate\\\\Events\\\\CallQueuedListener\",\"command\":\"O:36:\\\"Illuminate\\\\Events\\\\CallQueuedListener\\\":20:{s:5:\\\"class\\\";s:44:\\\"App\\\\Listeners\\\\API\\\\UserMobileVerifiedListener\\\";s:6:\\\"method\\\";s:6:\\\"handle\\\";s:4:\\\"data\\\";a:1:{i:0;O:38:\\\"App\\\\Events\\\\API\\\\UserMobileVerifiedEvent\\\":1:{s:4:\\\"data\\\";O:45:\\\"Illuminate\\\\Contracts\\\\Database\\\\ModelIdentifier\\\":5:{s:5:\\\"class\\\";s:15:\\\"App\\\\Models\\\\User\\\";s:2:\\\"id\\\";i:5;s:9:\\\"relations\\\";a:0:{}s:10:\\\"connection\\\";s:5:\\\"mysql\\\";s:15:\\\"collectionClass\\\";N;}}}s:5:\\\"tries\\\";N;s:13:\\\"maxExceptions\\\";N;s:7:\\\"backoff\\\";N;s:10:\\\"retryUntil\\\";N;s:7:\\\"timeout\\\";N;s:13:\\\"failOnTimeout\\\";b:0;s:17:\\\"shouldBeEncrypted\\\";b:0;s:3:\\\"job\\\";N;s:10:\\\"connection\\\";N;s:5:\\\"queue\\\";N;s:5:\\\"delay\\\";N;s:11:\\\"afterCommit\\\";N;s:10:\\\"middleware\\\";a:0:{}s:7:\\\"chained\\\";a:0:{}s:15:\\\"chainConnection\\\";N;s:10:\\\"chainQueue\\\";N;s:19:\\\"chainCatchCallbacks\\\";N;}\"}}', 0, NULL, 1723498022, 1723498022),
+(2, 'default', '{\"uuid\":\"cdc49edf-f7d4-4257-ae15-7cc57b371aee\",\"displayName\":\"App\\\\Listeners\\\\API\\\\UserEmailVerifiedListener\",\"job\":\"Illuminate\\\\Queue\\\\CallQueuedHandler@call\",\"maxTries\":null,\"maxExceptions\":null,\"failOnTimeout\":false,\"backoff\":null,\"timeout\":null,\"retryUntil\":null,\"data\":{\"commandName\":\"Illuminate\\\\Events\\\\CallQueuedListener\",\"command\":\"O:36:\\\"Illuminate\\\\Events\\\\CallQueuedListener\\\":20:{s:5:\\\"class\\\";s:43:\\\"App\\\\Listeners\\\\API\\\\UserEmailVerifiedListener\\\";s:6:\\\"method\\\";s:6:\\\"handle\\\";s:4:\\\"data\\\";a:1:{i:0;O:37:\\\"App\\\\Events\\\\API\\\\UserEmailVerifiedEvent\\\":1:{s:4:\\\"data\\\";O:45:\\\"Illuminate\\\\Contracts\\\\Database\\\\ModelIdentifier\\\":5:{s:5:\\\"class\\\";s:15:\\\"App\\\\Models\\\\User\\\";s:2:\\\"id\\\";i:5;s:9:\\\"relations\\\";a:0:{}s:10:\\\"connection\\\";s:5:\\\"mysql\\\";s:15:\\\"collectionClass\\\";N;}}}s:5:\\\"tries\\\";N;s:13:\\\"maxExceptions\\\";N;s:7:\\\"backoff\\\";N;s:10:\\\"retryUntil\\\";N;s:7:\\\"timeout\\\";N;s:13:\\\"failOnTimeout\\\";b:0;s:17:\\\"shouldBeEncrypted\\\";b:0;s:3:\\\"job\\\";N;s:10:\\\"connection\\\";N;s:5:\\\"queue\\\";N;s:5:\\\"delay\\\";N;s:11:\\\"afterCommit\\\";N;s:10:\\\"middleware\\\";a:0:{}s:7:\\\"chained\\\";a:0:{}s:15:\\\"chainConnection\\\";N;s:10:\\\"chainQueue\\\";N;s:19:\\\"chainCatchCallbacks\\\";N;}\"}}', 0, NULL, 1723499432, 1723499432),
+(3, 'default', '{\"uuid\":\"5134c825-e5cd-44c3-b0f0-6cbbb35d4f75\",\"displayName\":\"App\\\\Listeners\\\\API\\\\UserEmailVerifiedListener\",\"job\":\"Illuminate\\\\Queue\\\\CallQueuedHandler@call\",\"maxTries\":null,\"maxExceptions\":null,\"failOnTimeout\":false,\"backoff\":null,\"timeout\":null,\"retryUntil\":null,\"data\":{\"commandName\":\"Illuminate\\\\Events\\\\CallQueuedListener\",\"command\":\"O:36:\\\"Illuminate\\\\Events\\\\CallQueuedListener\\\":20:{s:5:\\\"class\\\";s:43:\\\"App\\\\Listeners\\\\API\\\\UserEmailVerifiedListener\\\";s:6:\\\"method\\\";s:6:\\\"handle\\\";s:4:\\\"data\\\";a:1:{i:0;O:37:\\\"App\\\\Events\\\\API\\\\UserEmailVerifiedEvent\\\":1:{s:4:\\\"data\\\";O:45:\\\"Illuminate\\\\Contracts\\\\Database\\\\ModelIdentifier\\\":5:{s:5:\\\"class\\\";s:15:\\\"App\\\\Models\\\\User\\\";s:2:\\\"id\\\";i:5;s:9:\\\"relations\\\";a:0:{}s:10:\\\"connection\\\";s:5:\\\"mysql\\\";s:15:\\\"collectionClass\\\";N;}}}s:5:\\\"tries\\\";N;s:13:\\\"maxExceptions\\\";N;s:7:\\\"backoff\\\";N;s:10:\\\"retryUntil\\\";N;s:7:\\\"timeout\\\";N;s:13:\\\"failOnTimeout\\\";b:0;s:17:\\\"shouldBeEncrypted\\\";b:0;s:3:\\\"job\\\";N;s:10:\\\"connection\\\";N;s:5:\\\"queue\\\";N;s:5:\\\"delay\\\";N;s:11:\\\"afterCommit\\\";N;s:10:\\\"middleware\\\";a:0:{}s:7:\\\"chained\\\";a:0:{}s:15:\\\"chainConnection\\\";N;s:10:\\\"chainQueue\\\";N;s:19:\\\"chainCatchCallbacks\\\";N;}\"}}', 0, NULL, 1723499521, 1723499521);
+
 -- --------------------------------------------------------
 
 --
@@ -826,7 +852,8 @@ INSERT INTO `migrations` (`id`, `migration`, `batch`) VALUES
 (24, '2024_08_03_155324_create_password_reset_tokens_table', 12),
 (25, '2024_08_10_193758_create_categories_table', 13),
 (26, '2024_08_10_193805_create_sub_categories_table', 13),
-(27, '2024_08_10_193816_create_extra_sub_categories_table', 13);
+(27, '2024_08_10_193816_create_extra_sub_categories_table', 13),
+(29, '2024_08_11_103336_create_admin_contacts_table', 14);
 
 -- --------------------------------------------------------
 
@@ -845,6 +872,18 @@ CREATE TABLE `oauth_access_tokens` (
   `updated_at` timestamp NULL DEFAULT NULL,
   `expires_at` datetime DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Dumping data for table `oauth_access_tokens`
+--
+
+INSERT INTO `oauth_access_tokens` (`id`, `user_id`, `client_id`, `name`, `scopes`, `revoked`, `created_at`, `updated_at`, `expires_at`) VALUES
+('1f0ec175ba85185bda1b2734d9f04b701467e7663e1649035bd573625d985712930529cd39cacf42', 5, 1, 'application', '[]', 0, '2024-08-12 16:59:53', '2024-08-12 16:59:53', '2025-08-12 19:59:53'),
+('21908744c0c46148ec350593852be091e88204b05516bcd8953e80872f671bfe82f0120a4806bdad', 3, 1, 'application', '[]', 0, '2024-08-12 16:38:49', '2024-08-12 16:38:49', '2025-08-12 19:38:49'),
+('28988f3d2a89a7383bf9bb8e29d4676702feff352d19a8cb0dcc566df8fef514425591ca03ba45fe', 4, 1, 'application', '[]', 0, '2024-08-12 16:40:50', '2024-08-12 16:40:50', '2025-08-12 19:40:50'),
+('69ae5e1c92673d035a863ac5786f5f0d4ae3a2b2070819a0f02281651e42ac8a45d1805e36f84a62', 5, 1, 'application', '[]', 0, '2024-08-12 19:09:59', '2024-08-12 19:09:59', '2025-08-12 22:09:59'),
+('a45a8bef6c458cbd1148c60fe4144cd775264697695a0bc384bd5e039ff7fe899577fcafac8afc65', 5, 1, 'application', '[]', 1, '2024-08-12 17:42:18', '2024-08-12 19:01:14', '2025-08-12 20:42:18'),
+('dcb73b28dcad8102901cbb161723860e032dc8e83d59e509739be2733764f76f91d2c63eaaaed1c6', 5, 1, 'application', '[]', 0, '2024-08-12 16:42:40', '2024-08-12 16:42:40', '2025-08-12 19:42:40');
 
 -- --------------------------------------------------------
 
@@ -1091,7 +1130,8 @@ CREATE TABLE `users` (
 --
 
 INSERT INTO `users` (`id`, `role_id`, `currency_id`, `country_id`, `phone_code_id`, `first_name`, `last_name`, `email`, `email_verified`, `profile_image`, `password`, `is_admin`, `mobile`, `mobile_verified`, `main_language`, `status`, `time_zone`, `remember_token`, `updated_at`, `created_at`) VALUES
-(1, 1, 1, 85, 77, 'super', 'admin', 'admin@gmail.com', 0, '/uploads/photos/users/admin/2024-08-06/ON7j6aIgY27ncwh1.png', '$2y$12$Qfzp2Vy8CQw/9JCeG2YDHuGYby41ytuXE6yDdMH/UcuIrn7R1Rlkq', 1, '595583239', 0, 'ar', 'active', NULL, NULL, '2024-08-09 18:13:33', '2024-08-01 05:59:53');
+(1, 1, 1, 85, 77, 'super', 'admin', 'admin@gmail.com', 0, '/uploads/photos/users/admin/2024-08-06/ON7j6aIgY27ncwh1.png', '$2y$12$Qfzp2Vy8CQw/9JCeG2YDHuGYby41ytuXE6yDdMH/UcuIrn7R1Rlkq', 1, '595583239', 0, 'ar', 'active', NULL, NULL, '2024-08-09 18:13:33', '2024-08-01 05:59:53'),
+(5, 2, 1, 85, 77, 'aed', 'elmgari', 'aed@aed.com', 1, '/uploads/photos/users/members/2024-08-12/CfIvt29Ep7xjGGSL.png', '$2y$12$hiJB3D.UKi.t55S3.xbRg.1Niv4pA2KTBAwc3NEXJZTS6ti1hHxWK', 0, '595583239', 1, 'ar', 'active', NULL, NULL, '2024-08-12 22:19:12', '2024-08-12 16:42:40');
 
 -- --------------------------------------------------------
 
@@ -1110,6 +1150,13 @@ CREATE TABLE `user_email_verifications` (
   `created_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+--
+-- Dumping data for table `user_email_verifications`
+--
+
+INSERT INTO `user_email_verifications` (`id`, `user_id`, `token`, `token_request_at`, `token_request_count`, `status`, `updated_at`, `created_at`) VALUES
+(4, 5, '6959', '2024-08-12 18:52:00', 1, 'active', '2024-08-12 18:52:00', '2024-08-12 18:52:00');
+
 -- --------------------------------------------------------
 
 --
@@ -1126,6 +1173,13 @@ CREATE TABLE `user_mobile_verifications` (
   `updated_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
   `created_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Dumping data for table `user_mobile_verifications`
+--
+
+INSERT INTO `user_mobile_verifications` (`id`, `user_id`, `token`, `token_request_at`, `token_request_count`, `status`, `updated_at`, `created_at`) VALUES
+(3, 5, '1443', '2024-08-12 18:27:02', 2, 'active', '2024-08-12 18:27:02', '2024-08-12 16:42:40');
 
 -- --------------------------------------------------------
 
@@ -1148,6 +1202,12 @@ CREATE TABLE `walkthroughs` (
 --
 -- Indexes for dumped tables
 --
+
+--
+-- Indexes for table `admin_contacts`
+--
+ALTER TABLE `admin_contacts`
+  ADD PRIMARY KEY (`id`);
 
 --
 -- Indexes for table `categories`
@@ -1357,6 +1417,12 @@ ALTER TABLE `walkthroughs`
 --
 
 --
+-- AUTO_INCREMENT for table `admin_contacts`
+--
+ALTER TABLE `admin_contacts`
+  MODIFY `id` bigint UNSIGNED NOT NULL AUTO_INCREMENT;
+
+--
 -- AUTO_INCREMENT for table `categories`
 --
 ALTER TABLE `categories`
@@ -1426,13 +1492,13 @@ ALTER TABLE `general_settings`
 -- AUTO_INCREMENT for table `jobs`
 --
 ALTER TABLE `jobs`
-  MODIFY `id` bigint UNSIGNED NOT NULL AUTO_INCREMENT;
+  MODIFY `id` bigint UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
 
 --
 -- AUTO_INCREMENT for table `migrations`
 --
 ALTER TABLE `migrations`
-  MODIFY `id` int UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=28;
+  MODIFY `id` int UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=30;
 
 --
 -- AUTO_INCREMENT for table `oauth_clients`
@@ -1492,19 +1558,19 @@ ALTER TABLE `sub_categories`
 -- AUTO_INCREMENT for table `users`
 --
 ALTER TABLE `users`
-  MODIFY `id` bigint UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
+  MODIFY `id` bigint UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
 
 --
 -- AUTO_INCREMENT for table `user_email_verifications`
 --
 ALTER TABLE `user_email_verifications`
-  MODIFY `id` bigint UNSIGNED NOT NULL AUTO_INCREMENT;
+  MODIFY `id` bigint UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
 
 --
 -- AUTO_INCREMENT for table `user_mobile_verifications`
 --
 ALTER TABLE `user_mobile_verifications`
-  MODIFY `id` bigint UNSIGNED NOT NULL AUTO_INCREMENT;
+  MODIFY `id` bigint UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
 
 --
 -- AUTO_INCREMENT for table `walkthroughs`

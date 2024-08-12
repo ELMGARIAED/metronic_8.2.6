@@ -1,0 +1,3455 @@
+{
+	"info": {
+		"_postman_id": "6d3e1deb-a022-4ade-b6b1-c20d0ac9dff8",
+		"name": "metronic8.2",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "8839811",
+		"_collection_link": "https://galactic-star-751283.postman.co/workspace/My-Workspace~b03ab2bd-27b5-40e1-86fc-579e938cf1f1/collection/8839811-6d3e1deb-a022-4ade-b6b1-c20d0ac9dff8?action=share&source=collection_link&creator=8839811"
+	},
+	"item": [
+		{
+			"name": "General",
+			"item": [
+				{
+					"name": "Pages",
+					"item": [
+						{
+							"name": "Pages",
+							"protocolProfileBehavior": {
+								"disableBodyPruning": true
+							},
+							"request": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Accept-Language",
+										"value": "{{Accept-Language}}",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "urlencoded",
+									"urlencoded": []
+								},
+								"url": {
+									"raw": "{{base_url}}/{{base_version}}/pages/terms_with_conditions",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"{{base_version}}",
+										"pages",
+										"terms_with_conditions"
+									],
+									"query": [
+										{
+											"key": "key is about_us privacy_policy terms_with_conditions",
+											"value": "",
+											"disabled": true
+										}
+									]
+								}
+							},
+							"response": [
+								{
+									"name": "about us",
+									"originalRequest": {
+										"method": "GET",
+										"header": [
+											{
+												"key": "Accept-Language",
+												"value": "{{Accept-Language}}",
+												"type": "text"
+											}
+										],
+										"url": {
+											"raw": "{{base_url}}/{{base_version}}/pages/about_us",
+											"host": [
+												"{{base_url}}"
+											],
+											"path": [
+												"{{base_version}}",
+												"pages",
+												"about_us"
+											],
+											"query": [
+												{
+													"key": "key is about_us privacy_policy terms_with_conditions",
+													"value": "",
+													"disabled": true
+												}
+											]
+										}
+									},
+									"status": "OK",
+									"code": 200,
+									"_postman_previewlanguage": "json",
+									"header": [
+										{
+											"key": "Host",
+											"value": "localhost:8000"
+										},
+										{
+											"key": "Connection",
+											"value": "close"
+										},
+										{
+											"key": "X-Powered-By",
+											"value": "PHP/8.3.9"
+										},
+										{
+											"key": "Cache-Control",
+											"value": "no-cache, private"
+										},
+										{
+											"key": "Date",
+											"value": "Sun, 11 Aug 2024 11:55:08 GMT"
+										},
+										{
+											"key": "Content-Type",
+											"value": "application/json"
+										},
+										{
+											"key": "X-RateLimit-Limit",
+											"value": "120"
+										},
+										{
+											"key": "X-RateLimit-Remaining",
+											"value": "116"
+										},
+										{
+											"key": "Access-Control-Allow-Origin",
+											"value": "*"
+										}
+									],
+									"cookie": [],
+									"body": "{\n    \"success\": true,\n    \"data\": {\n        \"name\": \"من نحن\",\n        \"value\": \"<p style=\\\"text-align: center;\\\"><strong>من نحن</strong></p>\"\n    },\n    \"message\": \"Data Returned Successfully\",\n    \"status\": 200\n}"
+								},
+								{
+									"name": "privacy policy",
+									"originalRequest": {
+										"method": "GET",
+										"header": [
+											{
+												"key": "Accept-Language",
+												"value": "{{Accept-Language}}",
+												"type": "text"
+											}
+										],
+										"body": {
+											"mode": "urlencoded",
+											"urlencoded": []
+										},
+										"url": {
+											"raw": "{{base_url}}/{{base_version}}/pages/privacy_policy",
+											"host": [
+												"{{base_url}}"
+											],
+											"path": [
+												"{{base_version}}",
+												"pages",
+												"privacy_policy"
+											],
+											"query": [
+												{
+													"key": "key is about_us privacy_policy terms_with_conditions",
+													"value": "",
+													"disabled": true
+												}
+											]
+										}
+									},
+									"status": "OK",
+									"code": 200,
+									"_postman_previewlanguage": "json",
+									"header": [
+										{
+											"key": "Host",
+											"value": "localhost:8000"
+										},
+										{
+											"key": "Connection",
+											"value": "close"
+										},
+										{
+											"key": "X-Powered-By",
+											"value": "PHP/8.3.9"
+										},
+										{
+											"key": "Cache-Control",
+											"value": "no-cache, private"
+										},
+										{
+											"key": "Date",
+											"value": "Sun, 11 Aug 2024 11:56:49 GMT"
+										},
+										{
+											"key": "Content-Type",
+											"value": "application/json"
+										},
+										{
+											"key": "X-RateLimit-Limit",
+											"value": "120"
+										},
+										{
+											"key": "X-RateLimit-Remaining",
+											"value": "117"
+										},
+										{
+											"key": "Access-Control-Allow-Origin",
+											"value": "*"
+										}
+									],
+									"cookie": [],
+									"body": "{\n    \"success\": true,\n    \"data\": {\n        \"name\": \"سياسة الخصوصية\",\n        \"value\": \"<p class=\\\"MsoNormal\\\" dir=\\\"RTL\\\" style=\\\"margin: 0cm; background-image: initial; background-position: initial; background-size: initial; background-repeat: initial; background-attachment: initial; background-origin: initial; background-clip: initial; font-size: 12pt; font-family: Calibri, sans-serif; color: #000000; direction: rtl; unicode-bidi: embed; text-align: center;\\\"><strong>سياسة الخصوصية</strong></p>\"\n    },\n    \"message\": \"Data Returned Successfully\",\n    \"status\": 200\n}"
+								},
+								{
+									"name": "terms_with_conditions",
+									"originalRequest": {
+										"method": "GET",
+										"header": [
+											{
+												"key": "Accept-Language",
+												"value": "{{Accept-Language}}",
+												"type": "text"
+											}
+										],
+										"body": {
+											"mode": "urlencoded",
+											"urlencoded": []
+										},
+										"url": {
+											"raw": "{{base_url}}/{{base_version}}/pages/terms_with_conditions",
+											"host": [
+												"{{base_url}}"
+											],
+											"path": [
+												"{{base_version}}",
+												"pages",
+												"terms_with_conditions"
+											],
+											"query": [
+												{
+													"key": "key is about_us privacy_policy terms_with_conditions",
+													"value": "",
+													"disabled": true
+												}
+											]
+										}
+									},
+									"status": "OK",
+									"code": 200,
+									"_postman_previewlanguage": "json",
+									"header": [
+										{
+											"key": "Host",
+											"value": "localhost:8000"
+										},
+										{
+											"key": "Connection",
+											"value": "close"
+										},
+										{
+											"key": "X-Powered-By",
+											"value": "PHP/8.3.9"
+										},
+										{
+											"key": "Cache-Control",
+											"value": "no-cache, private"
+										},
+										{
+											"key": "Date",
+											"value": "Sun, 11 Aug 2024 11:57:36 GMT"
+										},
+										{
+											"key": "Content-Type",
+											"value": "application/json"
+										},
+										{
+											"key": "X-RateLimit-Limit",
+											"value": "120"
+										},
+										{
+											"key": "X-RateLimit-Remaining",
+											"value": "119"
+										},
+										{
+											"key": "Access-Control-Allow-Origin",
+											"value": "*"
+										}
+									],
+									"cookie": [],
+									"body": "{\n    \"success\": true,\n    \"data\": {\n        \"name\": \"الشروط و الأحكام\",\n        \"value\": \"<p style=\\\"text-align: center;\\\"><strong>الشروط و الأحكام</strong></p>\"\n    },\n    \"message\": \"Data Returned Successfully\",\n    \"status\": 200\n}"
+								}
+							]
+						}
+					]
+				},
+				{
+					"name": "Settings",
+					"item": [
+						{
+							"name": "Settings",
+							"request": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Accept-Language",
+										"value": "{{Accept-Language}}",
+										"type": "text"
+									}
+								],
+								"url": {
+									"raw": "{{base_url}}/{{base_version}}/settings",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"{{base_version}}",
+										"settings"
+									]
+								}
+							},
+							"response": [
+								{
+									"name": "Settings",
+									"originalRequest": {
+										"method": "GET",
+										"header": [
+											{
+												"key": "Accept-Language",
+												"value": "{{Accept-Language}}",
+												"type": "text"
+											}
+										],
+										"url": {
+											"raw": "{{base_url}}/{{base_version}}/settings",
+											"host": [
+												"{{base_url}}"
+											],
+											"path": [
+												"{{base_version}}",
+												"settings"
+											]
+										}
+									},
+									"status": "OK",
+									"code": 200,
+									"_postman_previewlanguage": "json",
+									"header": [
+										{
+											"key": "Host",
+											"value": "localhost:8000"
+										},
+										{
+											"key": "Connection",
+											"value": "close"
+										},
+										{
+											"key": "X-Powered-By",
+											"value": "PHP/8.3.9"
+										},
+										{
+											"key": "Cache-Control",
+											"value": "no-cache, private"
+										},
+										{
+											"key": "Date",
+											"value": "Sun, 11 Aug 2024 12:05:59 GMT"
+										},
+										{
+											"key": "Content-Type",
+											"value": "application/json"
+										},
+										{
+											"key": "X-RateLimit-Limit",
+											"value": "120"
+										},
+										{
+											"key": "X-RateLimit-Remaining",
+											"value": "119"
+										},
+										{
+											"key": "Access-Control-Allow-Origin",
+											"value": "*"
+										}
+									],
+									"cookie": [],
+									"body": "{\n    \"success\": true,\n    \"data\": {\n        \"name\": \"تيمبليت\",\n        \"description\": null,\n        \"company_name\": null,\n        \"address\": null,\n        \"mobile\": null,\n        \"email\": null,\n        \"app_logo\": \"http://localhost:8000/uploads/photos/setting/app/2024-08-08/lMOIbnuvw2j30xhW.png\"\n    },\n    \"message\": \"تم إرجاع  البيانات بنجاح\",\n    \"status\": 200\n}"
+								}
+							]
+						}
+					]
+				},
+				{
+					"name": "FAQs",
+					"item": [
+						{
+							"name": "FAQs",
+							"request": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Accept-Language",
+										"value": "{{Accept-Language}}",
+										"type": "text"
+									},
+									{
+										"key": "Accept-PageSize",
+										"value": "{{Accept-PageSize}}",
+										"type": "text"
+									}
+								],
+								"url": {
+									"raw": "{{base_url}}/{{base_version}}/faqs",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"{{base_version}}",
+										"faqs"
+									]
+								}
+							},
+							"response": [
+								{
+									"name": "FAQs",
+									"originalRequest": {
+										"method": "GET",
+										"header": [
+											{
+												"key": "Accept-Language",
+												"value": "{{Accept-Language}}",
+												"type": "text"
+											},
+											{
+												"key": "Accept-PageSize",
+												"value": "{{Accept-PageSize}}",
+												"type": "text"
+											}
+										],
+										"url": {
+											"raw": "{{base_url}}/{{base_version}}/faqs",
+											"host": [
+												"{{base_url}}"
+											],
+											"path": [
+												"{{base_version}}",
+												"faqs"
+											]
+										}
+									},
+									"status": "OK",
+									"code": 200,
+									"_postman_previewlanguage": "json",
+									"header": [
+										{
+											"key": "Host",
+											"value": "localhost:8000"
+										},
+										{
+											"key": "Connection",
+											"value": "close"
+										},
+										{
+											"key": "X-Powered-By",
+											"value": "PHP/8.3.9"
+										},
+										{
+											"key": "Cache-Control",
+											"value": "no-cache, private"
+										},
+										{
+											"key": "Date",
+											"value": "Sun, 11 Aug 2024 12:11:20 GMT"
+										},
+										{
+											"key": "Content-Type",
+											"value": "application/json"
+										},
+										{
+											"key": "X-RateLimit-Limit",
+											"value": "120"
+										},
+										{
+											"key": "X-RateLimit-Remaining",
+											"value": "119"
+										},
+										{
+											"key": "Access-Control-Allow-Origin",
+											"value": "*"
+										}
+									],
+									"cookie": [],
+									"body": "{\n    \"success\": true,\n    \"data\": {\n        \"items\": [],\n        \"pagination\": {\n            \"current_page\": 1,\n            \"first_page_url\": \"http://localhost:8000/api/v1/faqs?page=1\",\n            \"from\": null,\n            \"last_page\": 1,\n            \"last_page_url\": \"http://localhost:8000/api/v1/faqs?page=1\",\n            \"next_page_url\": null,\n            \"per_page\": 15,\n            \"prev_page_url\": null,\n            \"to\": null,\n            \"total\": 0\n        }\n    },\n    \"message\": \"success\",\n    \"status\": 200\n}"
+								}
+							]
+						}
+					]
+				},
+				{
+					"name": "Walkthroughs",
+					"item": [
+						{
+							"name": "walkthroughs",
+							"request": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Accept-Language",
+										"value": "{{Accept-Language}}",
+										"type": "text"
+									}
+								],
+								"url": {
+									"raw": "{{base_url}}/{{base_version}}/walkthroughs",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"{{base_version}}",
+										"walkthroughs"
+									]
+								}
+							},
+							"response": [
+								{
+									"name": "walkthroughs",
+									"originalRequest": {
+										"method": "GET",
+										"header": [
+											{
+												"key": "Accept-Language",
+												"value": "{{Accept-Language}}",
+												"type": "text"
+											}
+										],
+										"url": {
+											"raw": "{{base_url}}/{{base_version}}/walkthroughs",
+											"host": [
+												"{{base_url}}"
+											],
+											"path": [
+												"{{base_version}}",
+												"walkthroughs"
+											]
+										}
+									},
+									"status": "OK",
+									"code": 200,
+									"_postman_previewlanguage": "json",
+									"header": [
+										{
+											"key": "Host",
+											"value": "localhost:8000"
+										},
+										{
+											"key": "Connection",
+											"value": "close"
+										},
+										{
+											"key": "X-Powered-By",
+											"value": "PHP/8.3.9"
+										},
+										{
+											"key": "Cache-Control",
+											"value": "no-cache, private"
+										},
+										{
+											"key": "Date",
+											"value": "Sun, 11 Aug 2024 12:15:32 GMT"
+										},
+										{
+											"key": "Content-Type",
+											"value": "application/json"
+										},
+										{
+											"key": "X-RateLimit-Limit",
+											"value": "120"
+										},
+										{
+											"key": "X-RateLimit-Remaining",
+											"value": "119"
+										},
+										{
+											"key": "Access-Control-Allow-Origin",
+											"value": "*"
+										}
+									],
+									"cookie": [],
+									"body": "{\n    \"success\": true,\n    \"data\": [],\n    \"message\": \"تم إرجاع  البيانات بنجاح\",\n    \"status\": 200\n}"
+								}
+							]
+						}
+					]
+				},
+				{
+					"name": "Countries",
+					"item": [
+						{
+							"name": "Countries",
+							"request": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Accept-Language",
+										"value": "{{Accept-Language}}",
+										"type": "text"
+									}
+								],
+								"url": {
+									"raw": "{{base_url}}/{{base_version}}/countries",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"{{base_version}}",
+										"countries"
+									]
+								}
+							},
+							"response": [
+								{
+									"name": "Countries",
+									"originalRequest": {
+										"method": "GET",
+										"header": [
+											{
+												"key": "Accept-Language",
+												"value": "{{Accept-Language}}",
+												"type": "text"
+											}
+										],
+										"url": {
+											"raw": "{{base_url}}/{{base_version}}/countries",
+											"host": [
+												"{{base_url}}"
+											],
+											"path": [
+												"{{base_version}}",
+												"countries"
+											]
+										}
+									},
+									"status": "OK",
+									"code": 200,
+									"_postman_previewlanguage": "json",
+									"header": [
+										{
+											"key": "Host",
+											"value": "localhost:8000"
+										},
+										{
+											"key": "Connection",
+											"value": "close"
+										},
+										{
+											"key": "X-Powered-By",
+											"value": "PHP/8.3.9"
+										},
+										{
+											"key": "Cache-Control",
+											"value": "no-cache, private"
+										},
+										{
+											"key": "Date",
+											"value": "Sun, 11 Aug 2024 12:21:21 GMT"
+										},
+										{
+											"key": "Content-Type",
+											"value": "application/json"
+										},
+										{
+											"key": "X-RateLimit-Limit",
+											"value": "120"
+										},
+										{
+											"key": "X-RateLimit-Remaining",
+											"value": "119"
+										},
+										{
+											"key": "Access-Control-Allow-Origin",
+											"value": "*"
+										}
+									],
+									"cookie": [],
+									"body": "{\n    \"success\": true,\n    \"data\": [\n        {\n            \"id\": 68,\n            \"name\": \"البحرين\",\n            \"flag_image\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-11/RMTazcKZvGMCj4rh.png\",\n            \"code\": \"BH\",\n            \"native_name\": \"البحرين\"\n        },\n        {\n            \"id\": 85,\n            \"name\": \"الكويت\",\n            \"flag_image\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-11/ZVuZLnGO4xt5HXK3.png\",\n            \"code\": \"KW\",\n            \"native_name\": \"الكويت\"\n        },\n        {\n            \"id\": 96,\n            \"name\": \"سلطنة عمان\",\n            \"flag_image\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-11/xIHM3UcCvXuExMal.png\",\n            \"code\": \"OM\",\n            \"native_name\": \"سلطنة عمان\"\n        },\n        {\n            \"id\": 100,\n            \"name\": \"قطر\",\n            \"flag_image\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-11/c9G4rLODzqy60iAs.png\",\n            \"code\": \"QA\",\n            \"native_name\": \"قطر\"\n        },\n        {\n            \"id\": 101,\n            \"name\": \"السعودية\",\n            \"flag_image\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-11/Jgg6wa5iIzoxkXU4.png\",\n            \"code\": \"SA\",\n            \"native_name\": \"السعودية\"\n        },\n        {\n            \"id\": 111,\n            \"name\": \"الإمارات\",\n            \"flag_image\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-11/QhT2rxmto4jTUfzE.png\",\n            \"code\": \"AE\",\n            \"native_name\": \"الإمارات\"\n        }\n    ],\n    \"message\": \"تم إرجاع  البيانات بنجاح\",\n    \"status\": 200\n}"
+								}
+							]
+						},
+						{
+							"name": "phone codes",
+							"request": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Accept-Language",
+										"value": "{{Accept-Language}}",
+										"type": "text"
+									}
+								],
+								"url": {
+									"raw": "{{base_url}}/{{base_version}}/phone_codes",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"{{base_version}}",
+										"phone_codes"
+									]
+								}
+							},
+							"response": [
+								{
+									"name": "phone codes",
+									"originalRequest": {
+										"method": "GET",
+										"header": [
+											{
+												"key": "Accept-Language",
+												"value": "{{Accept-Language}}",
+												"type": "text"
+											}
+										],
+										"url": {
+											"raw": "{{base_url}}/{{base_version}}/phone_codes",
+											"host": [
+												"{{base_url}}"
+											],
+											"path": [
+												"{{base_version}}",
+												"phone_codes"
+											]
+										}
+									},
+									"status": "OK",
+									"code": 200,
+									"_postman_previewlanguage": "json",
+									"header": [
+										{
+											"key": "Host",
+											"value": "localhost:8000"
+										},
+										{
+											"key": "Connection",
+											"value": "close"
+										},
+										{
+											"key": "X-Powered-By",
+											"value": "PHP/8.3.9"
+										},
+										{
+											"key": "Cache-Control",
+											"value": "no-cache, private"
+										},
+										{
+											"key": "Date",
+											"value": "Sun, 11 Aug 2024 12:25:48 GMT"
+										},
+										{
+											"key": "Content-Type",
+											"value": "application/json"
+										},
+										{
+											"key": "X-RateLimit-Limit",
+											"value": "120"
+										},
+										{
+											"key": "X-RateLimit-Remaining",
+											"value": "119"
+										},
+										{
+											"key": "Access-Control-Allow-Origin",
+											"value": "*"
+										}
+									],
+									"cookie": [],
+									"body": "{\n    \"success\": true,\n    \"data\": [\n        {\n            \"id\": 235,\n            \"code\": \"995\",\n            \"country_id\": 1473228,\n            \"country_name\": \"أبخازيا\",\n            \"country_flag\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-11/TpUv8yf4QTKV93S4.png\"\n        },\n        {\n            \"id\": 18,\n            \"code\": \"251\",\n            \"country_id\": 26,\n            \"country_name\": \"أثيوبيا\",\n            \"country_flag\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-09/sFDzygAlDo7h8X2b.png\"\n        },\n        {\n            \"id\": 59,\n            \"code\": \"994\",\n            \"country_id\": 67,\n            \"country_name\": \"أذربيجان\",\n            \"country_flag\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-11/cshU4LpSIaUqun2I.png\"\n        },\n        {\n            \"id\": 231,\n            \"code\": \"262\",\n            \"country_id\": 1416515,\n            \"country_name\": \"أراض فرنسية جنوبية وأنتارتيكية\",\n            \"country_flag\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-11/n30U655WxYxqrC8q.png\"\n        },\n        {\n            \"id\": 58,\n            \"code\": \"374\",\n            \"country_id\": 66,\n            \"country_name\": \"أرمينيا\",\n            \"country_flag\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-11/bJ6h2AnF3xD1F2bx.png\"\n        },\n        {\n            \"id\": 109,\n            \"code\": \"297\",\n            \"country_id\": 117,\n            \"country_name\": \"أروبا\",\n            \"country_flag\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-11/p3CIaJET2mMtSC57.png\"\n        },\n        {\n            \"id\": 190,\n            \"code\": \"61\",\n            \"country_id\": 198,\n            \"country_name\": \"أستراليا\",\n            \"country_flag\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-11/Oznwurk3hcYl8T0J.png\"\n        },\n        {\n            \"id\": 154,\n            \"code\": \"372\",\n            \"country_id\": 162,\n            \"country_name\": \"أستونيا\",\n            \"country_flag\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-11/Fb0gdPmZSmVlewKg.png\"\n        },\n        {\n            \"id\": 57,\n            \"code\": \"93\",\n            \"country_id\": 65,\n            \"country_name\": \"أفغانستان\",\n            \"country_flag\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-11/srNkgkXtCLotC1V2.png\"\n        },\n        {\n            \"id\": 143,\n            \"code\": \"355\",\n            \"country_id\": 151,\n            \"country_name\": \"ألبانيا\",\n            \"country_flag\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-11/utPbGJYZ1we0jdYt.png\"\n        },\n        {\n            \"id\": 108,\n            \"code\": \"1268\",\n            \"country_id\": 116,\n            \"country_name\": \"أنتيغوا وبربودا\",\n            \"country_flag\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-11/4D2ChelXZT0eOOBN.png\"\n        },\n        {\n            \"id\": 2,\n            \"code\": \"244\",\n            \"country_id\": 10,\n            \"country_name\": \"أنغولا\",\n            \"country_flag\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-09/cbKYWAWjylbcmiYN.png\"\n        },\n        {\n            \"id\": 107,\n            \"code\": \"1264\",\n            \"country_id\": 115,\n            \"country_name\": \"أنغويلا\",\n            \"country_flag\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-11/ouhr2065CjL7Ah5U.png\"\n        },\n        {\n            \"id\": 228,\n            \"code\": \"598\",\n            \"country_id\": 236,\n            \"country_name\": \"أوروغواي\",\n            \"country_flag\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-11/7tqn9tr9EaMWxw1B.png\"\n        },\n        {\n            \"id\": 104,\n            \"code\": \"998\",\n            \"country_id\": 112,\n            \"country_name\": \"أوزبكستان\",\n            \"country_flag\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-11/81zE9DK7OW3Fmkv4.png\"\n        },\n        {\n            \"id\": 54,\n            \"code\": \"256\",\n            \"country_id\": 62,\n            \"country_name\": \"أوغندا\",\n            \"country_flag\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-11/851N1kQuKYIB3NlF.png\"\n        },\n        {\n            \"id\": 162,\n            \"code\": \"353\",\n            \"country_id\": 170,\n            \"country_name\": \"أيرلندا\",\n            \"country_flag\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-11/eD0JsXoVayfy6KfR.png\"\n        },\n        {\n            \"id\": 161,\n            \"code\": \"354\",\n            \"country_id\": 169,\n            \"country_name\": \"أيسلندا\",\n            \"country_flag\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-11/KLQzMkRrjMwP7euh.png\"\n        },\n        {\n            \"id\": 17,\n            \"code\": \"291\",\n            \"country_id\": 25,\n            \"country_name\": \"إريتريا\",\n            \"country_flag\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-09/U6wO1l9kjfViqBrj.png\"\n        },\n        {\n            \"id\": 73,\n            \"code\": \"972\",\n            \"country_id\": 81,\n            \"country_name\": \"إسرائيل\",\n            \"country_flag\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-11/7u08q4yahRjogGVT.png\"\n        },\n        {\n            \"id\": 70,\n            \"code\": \"62\",\n            \"country_id\": 78,\n            \"country_name\": \"إندونيسيا\",\n            \"country_flag\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-11/gzfsfxkxmVfMbDYw.png\"\n        },\n        {\n            \"id\": 71,\n            \"code\": \"98\",\n            \"country_id\": 79,\n            \"country_name\": \"إيران\",\n            \"country_flag\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-11/ca89oGWzdQi6187N.png\"\n        },\n        {\n            \"id\": 183,\n            \"code\": \"34\",\n            \"country_id\": 191,\n            \"country_name\": \"اسبانيا\",\n            \"country_flag\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-11/EJVL83hFYb2gB2lB.png\"\n        },\n        {\n            \"id\": 217,\n            \"code\": \"54\",\n            \"country_id\": 225,\n            \"country_name\": \"الأرجنتين\",\n            \"country_flag\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-11/a5pV1CrCWXa2cC3f.png\"\n        },\n        {\n            \"id\": 75,\n            \"code\": \"962\",\n            \"country_id\": 83,\n            \"country_name\": \"الأردن\",\n            \"country_flag\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-11/ov9Pl3fosWXH2vxA.png\"\n        },\n        {\n            \"id\": 103,\n            \"code\": \"971\",\n            \"country_id\": 111,\n            \"country_name\": \"الإمارات\",\n            \"country_flag\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-11/QhT2rxmto4jTUfzE.png\"\n        },\n        {\n            \"id\": 222,\n            \"code\": \"593\",\n            \"country_id\": 230,\n            \"country_name\": \"الاكوادور\",\n            \"country_flag\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-11/2hDuUHl0UcaKttd0.png\"\n        },\n        {\n            \"id\": 60,\n            \"code\": \"973\",\n            \"country_id\": 68,\n            \"country_name\": \"البحرين\",\n            \"country_flag\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-11/RMTazcKZvGMCj4rh.png\"\n        },\n        {\n            \"id\": 219,\n            \"code\": \"55\",\n            \"country_id\": 227,\n            \"country_name\": \"البرازيل\",\n            \"country_flag\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-11/uOM15msjD1jNJsuz.png\"\n        },\n        {\n            \"id\": 175,\n            \"code\": \"351\",\n            \"country_id\": 183,\n            \"country_name\": \"البرتغال\",\n            \"country_flag\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-11/xJMTscQr3D4Kjafr.png\"\n        },\n        {\n            \"id\": 148,\n            \"code\": \"387\",\n            \"country_id\": 156,\n            \"country_name\": \"البوسنة والهرسك\",\n            \"country_flag\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-11/FLwGAguVdX5NOSlg.png\"\n        },\n        {\n            \"id\": 171,\n            \"code\": \"382\",\n            \"country_id\": 179,\n            \"country_name\": \"الجبل الأسود\",\n            \"country_flag\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-11/nikivBd89hdwcTWD.png\"\n        },\n        {\n            \"id\": 1,\n            \"code\": \"213\",\n            \"country_id\": 9,\n            \"country_name\": \"الجزائر\",\n            \"country_flag\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-09/0Y8MWnh8Rvu9R71B.png\"\n        },\n        {\n            \"id\": 153,\n            \"code\": \"45\",\n            \"country_id\": 161,\n            \"country_name\": \"الدنمارك\",\n            \"country_flag\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-11/KsOkJAr0YScpy8BS.png\"\n        },\n        {\n            \"id\": 8,\n            \"code\": \"238\",\n            \"country_id\": 16,\n            \"country_name\": \"الرأس الأخضر\",\n            \"country_flag\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-09/y2Llj1gEmlYSCVQf.png\"\n        },\n        {\n            \"id\": 93,\n            \"code\": \"966\",\n            \"country_id\": 101,\n            \"country_name\": \"السعودية\",\n            \"country_flag\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-11/Jgg6wa5iIzoxkXU4.png\"\n        },\n        {\n            \"id\": 120,\n            \"code\": \"503\",\n            \"country_id\": 128,\n            \"country_name\": \"السلفادور\",\n            \"country_flag\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-11/mjHycWaVo8Iko2u5.png\"\n        },\n        {\n            \"id\": 44,\n            \"code\": \"221\",\n            \"country_id\": 52,\n            \"country_name\": \"السنغال\",\n            \"country_flag\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-09/mABeIMGFO78nFGYQ.png\"\n        },\n        {\n            \"id\": 49,\n            \"code\": \"211\",\n            \"country_id\": 57,\n            \"country_name\": \"السودان\",\n            \"country_flag\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-09/KnViRG8r2YTvARpH.png\"\n        },\n        {\n            \"id\": 184,\n            \"code\": \"46\",\n            \"country_id\": 192,\n            \"country_name\": \"السويد\",\n            \"country_flag\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-11/pJYABk8pCVtk8ARN.png\"\n        },\n        {\n            \"id\": 233,\n            \"code\": \"212\",\n            \"country_id\": 1416517,\n            \"country_name\": \"الصحراء الغربية\",\n            \"country_flag\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-11/iPTg0DYno0ewhFyJ.png\"\n        },\n        {\n            \"id\": 47,\n            \"code\": \"252\",\n            \"country_id\": 55,\n            \"country_name\": \"الصومال\",\n            \"country_flag\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-09/F117PlJXSoaIgBZI.png\"\n        },\n        {\n            \"id\": 65,\n            \"code\": \"86\",\n            \"country_id\": 73,\n            \"country_name\": \"الصين\",\n            \"country_flag\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-11/xy087GCozdBoBBOB.png\"\n        },\n        {\n            \"id\": 72,\n            \"code\": \"964\",\n            \"country_id\": 80,\n            \"country_name\": \"العراق\",\n            \"country_flag\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-11/u1elLKYmygQmFW1m.png\"\n        },\n        {\n            \"id\": 19,\n            \"code\": \"241\",\n            \"country_id\": 27,\n            \"country_name\": \"الغابون\",\n            \"country_flag\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-09/Hpj6dkKv1E5D7SAB.png\"\n        },\n        {\n            \"id\": 188,\n            \"code\": \"379\",\n            \"country_id\": 196,\n            \"country_name\": \"الفاتيكان\",\n            \"country_flag\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-11/1yjK8ovAR8K7xI8M.png\"\n        },\n        {\n            \"id\": 91,\n            \"code\": \"63\",\n            \"country_id\": 99,\n            \"country_name\": \"الفلبين\",\n            \"country_flag\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-11/bgfgcnt47rxpM7Fr.png\"\n        },\n        {\n            \"id\": 7,\n            \"code\": \"237\",\n            \"country_id\": 15,\n            \"country_name\": \"الكاميرون\",\n            \"country_flag\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-09/yqgwVuwxZiUa1tkX.png\"\n        },\n        {\n            \"id\": 14,\n            \"code\": \"242\",\n            \"country_id\": 20,\n            \"country_name\": \"الكونغو\",\n            \"country_flag\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-09/tO4x3qJB6h44RzPE.png\"\n        },\n        {\n            \"id\": 77,\n            \"code\": \"965\",\n            \"country_id\": 85,\n            \"country_name\": \"الكويت\",\n            \"country_flag\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-11/ZVuZLnGO4xt5HXK3.png\"\n        },\n        {\n            \"id\": 83,\n            \"code\": \"960\",\n            \"country_id\": 91,\n            \"country_name\": \"المالديف\",\n            \"country_flag\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-11/hYRg0gsYwtJXSWCf.png\"\n        },\n        {\n            \"id\": 157,\n            \"code\": \"49\",\n            \"country_id\": 165,\n            \"country_name\": \"المانيا\",\n            \"country_flag\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-11/weTlbWXi0fhDBgRc.png\"\n        },\n        {\n            \"id\": 160,\n            \"code\": \"36\",\n            \"country_id\": 168,\n            \"country_name\": \"المجر\",\n            \"country_flag\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-11/aHEh0hDqTfluoEhr.png\"\n        },\n        {\n            \"id\": 35,\n            \"code\": \"212\",\n            \"country_id\": 43,\n            \"country_name\": \"المغرب\",\n            \"country_flag\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-09/bTxvDhQTjxvC4wza.png\"\n        },\n        {\n            \"id\": 129,\n            \"code\": \"52\",\n            \"country_id\": 137,\n            \"country_name\": \"المكسيك\",\n            \"country_flag\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-11/ajMoLI21Ha38lOgt.png\"\n        },\n        {\n            \"id\": 187,\n            \"code\": \"44\",\n            \"country_id\": 195,\n            \"country_name\": \"المملكة المتحدة\",\n            \"country_flag\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-11/b6l8C79U4usUuuyk.png\"\n        },\n        {\n            \"id\": 173,\n            \"code\": \"47\",\n            \"country_id\": 181,\n            \"country_name\": \"النرويج\",\n            \"country_flag\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-11/krAmqCCWOF9uDY9T.png\"\n        },\n        {\n            \"id\": 145,\n            \"code\": \"43\",\n            \"country_id\": 153,\n            \"country_name\": \"النمسا\",\n            \"country_flag\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-11/RgkSY3BReg0eRZbF.png\"\n        },\n        {\n            \"id\": 38,\n            \"code\": \"227\",\n            \"country_id\": 46,\n            \"country_name\": \"النيجر\",\n            \"country_flag\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-09/rV24RELCqwnNOiMU.png\"\n        },\n        {\n            \"id\": 69,\n            \"code\": \"91\",\n            \"country_id\": 77,\n            \"country_name\": \"الهند\",\n            \"country_flag\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-11/BzEbLLuYUF2kUZHo.png\"\n        },\n        {\n            \"id\": 140,\n            \"code\": \"1\",\n            \"country_id\": 148,\n            \"country_name\": \"الولايات المتحدة الأمريكية\",\n            \"country_flag\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-11/oxQpr90olLzx0gkY.png\"\n        },\n        {\n            \"id\": 74,\n            \"code\": \"81\",\n            \"country_id\": 82,\n            \"country_name\": \"اليابان\",\n            \"country_flag\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-11/g00A2cuWCrDhy7o7.png\"\n        },\n        {\n            \"id\": 106,\n            \"code\": \"967\",\n            \"country_id\": 114,\n            \"country_name\": \"اليمن\",\n            \"country_flag\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-11/r4ulQWASb2zbjzyf.png\"\n        },\n        {\n            \"id\": 159,\n            \"code\": \"30\",\n            \"country_id\": 167,\n            \"country_name\": \"اليونان\",\n            \"country_flag\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-11/sUAX4wgP9nVVbkF6.png\"\n        },\n        {\n            \"id\": 144,\n            \"code\": \"376\",\n            \"country_id\": 152,\n            \"country_name\": \"اندورا\",\n            \"country_flag\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-11/2jtDN5F0aMBgqMjO.png\"\n        },\n        {\n            \"id\": 186,\n            \"code\": \"380\",\n            \"country_id\": 194,\n            \"country_name\": \"اوكرانيا\",\n            \"country_flag\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-11/DZQh93K993wKoqVS.png\"\n        },\n        {\n            \"id\": 163,\n            \"code\": \"39\",\n            \"country_id\": 171,\n            \"country_name\": \"ايطاليا\",\n            \"country_flag\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-11/TjbozdBs1DXZPABH.png\"\n        },\n        {\n            \"id\": 208,\n            \"code\": \"675\",\n            \"country_id\": 216,\n            \"country_name\": \"بابوا غينيا الجديدة\",\n            \"country_flag\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-11/G5lgj8oKXZ9Ke365.png\"\n        },\n        {\n            \"id\": 225,\n            \"code\": \"595\",\n            \"country_id\": 233,\n            \"country_name\": \"باراغواي\",\n            \"country_flag\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-11/JBtgK3WYm7kblZuf.png\"\n        },\n        {\n            \"id\": 89,\n            \"code\": \"92\",\n            \"country_id\": 97,\n            \"country_name\": \"باكستان\",\n            \"country_flag\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-11/9KZFeZquAsrnDkam.png\"\n        },\n        {\n            \"id\": 207,\n            \"code\": \"680\",\n            \"country_id\": 215,\n            \"country_name\": \"بالاو\",\n            \"country_flag\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-11/LqXwGp85CSVsbc17.png\"\n        },\n        {\n            \"id\": 111,\n            \"code\": \"1246\",\n            \"country_id\": 119,\n            \"country_name\": \"بربادوس\",\n            \"country_flag\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-11/JRVjmqFm1OQ0398T.png\"\n        },\n        {\n            \"id\": 113,\n            \"code\": \"1441\",\n            \"country_id\": 121,\n            \"country_name\": \"برمودا\",\n            \"country_flag\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-11/6BZXPW2rQVP33bEd.png\"\n        },\n        {\n            \"id\": 63,\n            \"code\": \"673\",\n            \"country_id\": 71,\n            \"country_name\": \"بروناي\",\n            \"country_flag\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-11/4CH37v0P6BeJANCh.png\"\n        },\n        {\n            \"id\": 147,\n            \"code\": \"32\",\n            \"country_id\": 155,\n            \"country_name\": \"بلجيكا\",\n            \"country_flag\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-11/xgfFvS1DPxXofT2r.png\"\n        },\n        {\n            \"id\": 149,\n            \"code\": \"359\",\n            \"country_id\": 157,\n            \"country_name\": \"بلغاريا\",\n            \"country_flag\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-11/I3kSJRMynsUteP78.png\"\n        },\n        {\n            \"id\": 112,\n            \"code\": \"501\",\n            \"country_id\": 120,\n            \"country_name\": \"بليز\",\n            \"country_flag\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-11/MDbQZyrl0G4ujLnl.png\"\n        },\n        {\n            \"id\": 61,\n            \"code\": \"880\",\n            \"country_id\": 69,\n            \"country_name\": \"بنغلاديش\",\n            \"country_flag\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-11/09ffedYzjVyE8RwS.png\"\n        },\n        {\n            \"id\": 133,\n            \"code\": \"507\",\n            \"country_id\": 141,\n            \"country_name\": \"بنما\",\n            \"country_flag\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-11/nr9Hd9ceTzZegM9F.png\"\n        },\n        {\n            \"id\": 3,\n            \"code\": \"229\",\n            \"country_id\": 11,\n            \"country_name\": \"بنين\",\n            \"country_flag\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-09/MIYunYZfAgyIRp8Q.png\"\n        },\n        {\n            \"id\": 62,\n            \"code\": \"975\",\n            \"country_id\": 70,\n            \"country_name\": \"بوتان\",\n            \"country_flag\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-11/8s73zYBeBOq8XIjJ.png\"\n        },\n        {\n            \"id\": 4,\n            \"code\": \"267\",\n            \"country_id\": 12,\n            \"country_name\": \"بوتسوانا\",\n            \"country_flag\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-09/urI9NtO8pCfjMJuX.png\"\n        },\n        {\n            \"id\": 230,\n            \"code\": \"1\",\n            \"country_id\": 305,\n            \"country_name\": \"بورتوريكو\",\n            \"country_flag\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-11/2OD9YUyei2W1h15o.png\"\n        },\n        {\n            \"id\": 5,\n            \"code\": \"226\",\n            \"country_id\": 13,\n            \"country_name\": \"بوركينا فاسو\",\n            \"country_flag\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-09/CSL66Brd1gkU7dRw.png\"\n        },\n        {\n            \"id\": 6,\n            \"code\": \"257\",\n            \"country_id\": 14,\n            \"country_name\": \"بوروندي\",\n            \"country_flag\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-09/2oeVmO8NAM3GkcjF.png\"\n        },\n        {\n            \"id\": 174,\n            \"code\": \"48\",\n            \"country_id\": 182,\n            \"country_name\": \"بولندا\",\n            \"country_flag\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-11/gogipfEGXkpsPdTk.png\"\n        },\n        {\n            \"id\": 218,\n            \"code\": \"591\",\n            \"country_id\": 226,\n            \"country_name\": \"بوليفيا\",\n            \"country_flag\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-11/m9TU8OuAboRahk7B.png\"\n        },\n        {\n            \"id\": 195,\n            \"code\": \"689\",\n            \"country_id\": 203,\n            \"country_name\": \"بولينيزيا الفرنسية\",\n            \"country_flag\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-11/HEVqwsEmBC4AfzjJ.png\"\n        },\n        {\n            \"id\": 226,\n            \"code\": \"51\",\n            \"country_id\": 234,\n            \"country_name\": \"بيرو\",\n            \"country_flag\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-11/OOmn7e7sS7za08YG.png\"\n        },\n        {\n            \"id\": 100,\n            \"code\": \"66\",\n            \"country_id\": 108,\n            \"country_name\": \"تايلاند\",\n            \"country_flag\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-11/pUTGRSDTS4hQfxKf.png\"\n        },\n        {\n            \"id\": 98,\n            \"code\": \"886\",\n            \"country_id\": 106,\n            \"country_name\": \"تايوان\",\n            \"country_flag\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-11/nQ93Cbq1NoiZO2il.png\"\n        },\n        {\n            \"id\": 102,\n            \"code\": \"993\",\n            \"country_id\": 110,\n            \"country_name\": \"تركمانستان\",\n            \"country_flag\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-11/1R4tK1qRtZeIBeCX.png\"\n        },\n        {\n            \"id\": 101,\n            \"code\": \"90\",\n            \"country_id\": 109,\n            \"country_name\": \"تركيا\",\n            \"country_flag\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-11/iVkO5sFtz9ES9w68.png\"\n        },\n        {\n            \"id\": 138,\n            \"code\": \"868\",\n            \"country_id\": 146,\n            \"country_name\": \"ترينيداد وتوباغو\",\n            \"country_flag\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-11/Vrc3RHbyNYqq3BpI.png\"\n        },\n        {\n            \"id\": 10,\n            \"code\": \"235\",\n            \"country_id\": 18,\n            \"country_name\": \"تشاد\",\n            \"country_flag\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-09/3asSIC1gm25y5Xri.png\"\n        },\n        {\n            \"id\": 220,\n            \"code\": \"56\",\n            \"country_id\": 228,\n            \"country_name\": \"تشيلي\",\n            \"country_flag\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-11/cMe0nyb1fHuVzQIE.png\"\n        },\n        {\n            \"id\": 51,\n            \"code\": \"255\",\n            \"country_id\": 59,\n            \"country_name\": \"تنزانيا\",\n            \"country_flag\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-09/W03y4obsv92MxTHn.png\"\n        },\n        {\n            \"id\": 52,\n            \"code\": \"228\",\n            \"country_id\": 60,\n            \"country_name\": \"توجو\",\n            \"country_flag\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-11/3O7wlRrEu8l8UNCx.png\"\n        },\n        {\n            \"id\": 214,\n            \"code\": \"688\",\n            \"country_id\": 222,\n            \"country_name\": \"توفالو\",\n            \"country_flag\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-11/lptUwmiSltqmfrPm.png\"\n        },\n        {\n            \"id\": 212,\n            \"code\": \"690\",\n            \"country_id\": 220,\n            \"country_name\": \"توكلو\",\n            \"country_flag\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-11/xUbZt6OUNyvJGJ2X.png\"\n        },\n        {\n            \"id\": 53,\n            \"code\": \"216\",\n            \"country_id\": 61,\n            \"country_name\": \"تونس\",\n            \"country_flag\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-11/u65Bspu4Du3aD9h8.png\"\n        },\n        {\n            \"id\": 213,\n            \"code\": \"676\",\n            \"country_id\": 221,\n            \"country_name\": \"تونغا\",\n            \"country_flag\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-11/jbBEAKrLdZOCqQNm.png\"\n        },\n        {\n            \"id\": 66,\n            \"code\": \"670\",\n            \"country_id\": 74,\n            \"country_name\": \"تيمور الشرقية\",\n            \"country_flag\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-11/e6TQfdJbrdmhWFy4.png\"\n        },\n        {\n            \"id\": 127,\n            \"code\": \"876\",\n            \"country_id\": 135,\n            \"country_name\": \"جامايكا\",\n            \"country_flag\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-11/Y3mOHrpm6dPAQPLf.png\"\n        },\n        {\n            \"id\": 158,\n            \"code\": \"350\",\n            \"country_id\": 166,\n            \"country_name\": \"جبل طارق\",\n            \"country_flag\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-11/xCagSScpk6AUsWeZ.png\"\n        },\n        {\n            \"id\": 121,\n            \"code\": \"299\",\n            \"country_id\": 129,\n            \"country_name\": \"جرينلاند\",\n            \"country_flag\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-11/O3PwanEoxVsyeXSY.png\"\n        },\n        {\n            \"id\": 131,\n            \"code\": \"599\",\n            \"country_id\": 139,\n            \"country_name\": \"جزر الأنتيل الهولندية\",\n            \"country_flag\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-11/Y1WrL9VM8ndnXtjg.png\"\n        },\n        {\n            \"id\": 110,\n            \"code\": \"1242\",\n            \"country_id\": 118,\n            \"country_name\": \"جزر البهاما\",\n            \"country_flag\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-11/yPxA7p6rVtUdmpqD.png\"\n        },\n        {\n            \"id\": 142,\n            \"code\": \"1\",\n            \"country_id\": 150,\n            \"country_name\": \"جزر العذراء الامريكية\",\n            \"country_flag\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-11/NywwmH8L30UCFp1y.png\"\n        },\n        {\n            \"id\": 11,\n            \"code\": \"269\",\n            \"country_id\": 19,\n            \"country_name\": \"جزر القمر\",\n            \"country_flag\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-09/qajUO5nm4GbGZyQf.png\"\n        },\n        {\n            \"id\": 209,\n            \"code\": \"64\",\n            \"country_id\": 217,\n            \"country_name\": \"جزر بيتكيرن\",\n            \"country_flag\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-11/14OeXtvi2Upud66V.png\"\n        },\n        {\n            \"id\": 139,\n            \"code\": \"1\",\n            \"country_id\": 147,\n            \"country_name\": \"جزر تركس وكايكوس\",\n            \"country_flag\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-11/eBv37i97po7jXQTG.png\"\n        },\n        {\n            \"id\": 211,\n            \"code\": \"677\",\n            \"country_id\": 219,\n            \"country_name\": \"جزر سليمان\",\n            \"country_flag\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-11/oGLGgDMLsqeFzbtN.png\"\n        },\n        {\n            \"id\": 239,\n            \"code\": \"298\",\n            \"country_id\": 1505441,\n            \"country_name\": \"جزر فارو\",\n            \"country_flag\": \"http://localhost:8000/uploads/photos/countries/flags/2020-09-19/PfHwOmlK6yr5QTE6.png\"\n        },\n        {\n            \"id\": 141,\n            \"code\": \"1284\",\n            \"country_id\": 149,\n            \"country_name\": \"جزر فيرجن البريطانية\",\n            \"country_flag\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-11/Vw88JDPu2iXstjr3.png\"\n        },\n        {\n            \"id\": 115,\n            \"code\": \"1345\",\n            \"country_id\": 123,\n            \"country_name\": \"جزر كايمان\",\n            \"country_flag\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-11/lcsd19IpLr7d5ZgA.png\"\n        },\n        {\n            \"id\": 193,\n            \"code\": \"682\",\n            \"country_id\": 201,\n            \"country_name\": \"جزر كوك\",\n            \"country_flag\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-11/DXIoPoIspWfiknie.png\"\n        },\n        {\n            \"id\": 192,\n            \"code\": \"61.\",\n            \"country_id\": 200,\n            \"country_name\": \"جزر كوكس (كيلينغ)\",\n            \"country_flag\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-11/DhOpp5lopeNyg1wq.png\"\n        },\n        {\n            \"id\": 199,\n            \"code\": \"692\",\n            \"country_id\": 207,\n            \"country_name\": \"جزر مارشال\",\n            \"country_flag\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-11/XY0Sa95af5DUCiJE.png\"\n        },\n        {\n            \"id\": 206,\n            \"code\": \".1670\",\n            \"country_id\": 214,\n            \"country_name\": \"جزر ماريانا الشمالية\",\n            \"country_flag\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-11/6DssHYgM5pEhv1Du.png\"\n        },\n        {\n            \"id\": 191,\n            \"code\": \"61\",\n            \"country_id\": 199,\n            \"country_name\": \"جزيرة كريسماس\",\n            \"country_flag\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-11/ZnjkiiAAJmKMexRH.png\"\n        },\n        {\n            \"id\": 205,\n            \"code\": \"672\",\n            \"country_id\": 213,\n            \"country_name\": \"جزيرة نورفولك\",\n            \"country_flag\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-11/Qxo5grdU36lqg78z.png\"\n        },\n        {\n            \"id\": 197,\n            \"code\": \"672\",\n            \"country_id\": 205,\n            \"country_name\": \"جزيرة هيرد وجزر ماكدونالد\",\n            \"country_flag\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-11/3IdKdBfzDZZT0wIP.png\"\n        },\n        {\n            \"id\": 9,\n            \"code\": \"236\",\n            \"country_id\": 17,\n            \"country_name\": \"جمهورية افريقيا الوسطى\",\n            \"country_flag\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-09/sTOKOyKsABDADTHx.png\"\n        },\n        {\n            \"id\": 152,\n            \"code\": \"420\",\n            \"country_id\": 160,\n            \"country_name\": \"جمهورية التشيك\",\n            \"country_flag\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-11/ncb4hleFbGc0a7Fi.png\"\n        },\n        {\n            \"id\": 119,\n            \"code\": \"809\",\n            \"country_id\": 127,\n            \"country_name\": \"جمهورية الدومنيكان\",\n            \"country_flag\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-11/sE3mu8n9D7GzZLQR.png\"\n        },\n        {\n            \"id\": 234,\n            \"code\": \"365\",\n            \"country_id\": 1467199,\n            \"country_name\": \"جمهورية القرم\",\n            \"country_flag\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-11/DXfKj8BAeUqAWijj.png\"\n        },\n        {\n            \"id\": 12,\n            \"code\": \"243\",\n            \"country_id\": 21,\n            \"country_name\": \"جمهورية الكونغو الديمقراطية\",\n            \"country_flag\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-09/kpXgDCYYDyVXrRRo.png\"\n        },\n        {\n            \"id\": 43,\n            \"code\": \"239\",\n            \"country_id\": 51,\n            \"country_name\": \"جمهورية ساو تومي\",\n            \"country_flag\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-09/XTNAhCO9ahdQP5gM.png\"\n        },\n        {\n            \"id\": 48,\n            \"code\": \"27\",\n            \"country_id\": 56,\n            \"country_name\": \"جنوب أفريقيا\",\n            \"country_flag\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-09/Ix4DnWROCSmXKQcM.png\"\n        },\n        {\n            \"id\": 67,\n            \"code\": \"995\",\n            \"country_id\": 75,\n            \"country_name\": \"جورجيا\",\n            \"country_flag\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-11/3LJxqRoF4eSIGjTP.png\"\n        },\n        {\n            \"id\": 232,\n            \"code\": \"500\",\n            \"country_id\": 1416516,\n            \"country_name\": \"جورجيا الجنوبية وجزر ساندويتش الجنوبية\",\n            \"country_flag\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-11/kSnKeCEJel9CIiFz.png\"\n        },\n        {\n            \"id\": 13,\n            \"code\": \"253\",\n            \"country_id\": 22,\n            \"country_name\": \"جيبوتي\",\n            \"country_flag\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-09/64eklPSpbJ6nFTPF.png\"\n        },\n        {\n            \"id\": 118,\n            \"code\": \"767\",\n            \"country_id\": 126,\n            \"country_name\": \"دومينيكا\",\n            \"country_flag\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-11/7Z1qmFPLa37YvxJL.png\"\n        },\n        {\n            \"id\": 41,\n            \"code\": \"250\",\n            \"country_id\": 49,\n            \"country_name\": \"رواندا\",\n            \"country_flag\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-09/cekiaoCjNx6lG037.png\"\n        },\n        {\n            \"id\": 178,\n            \"code\": \"7\",\n            \"country_id\": 186,\n            \"country_name\": \"روسيا\",\n            \"country_flag\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-11/6GNyttz87R8Kc07Z.png\"\n        },\n        {\n            \"id\": 146,\n            \"code\": \"375\",\n            \"country_id\": 154,\n            \"country_name\": \"روسيا البيضاء\",\n            \"country_flag\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-11/eYh0bjtEut7wznu3.png\"\n        },\n        {\n            \"id\": 177,\n            \"code\": \"40\",\n            \"country_id\": 185,\n            \"country_name\": \"رومانيا\",\n            \"country_flag\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-11/SpL9yFDhDZvC4NOJ.png\"\n        },\n        {\n            \"id\": 40,\n            \"code\": \"262\",\n            \"country_id\": 48,\n            \"country_name\": \"ريونيون\",\n            \"country_flag\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-09/pyfF6ikpFNhmHXSe.png\"\n        },\n        {\n            \"id\": 55,\n            \"code\": \"260\",\n            \"country_id\": 63,\n            \"country_name\": \"زامبيا\",\n            \"country_flag\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-11/lYgYEE56cUHcCXzf.png\"\n        },\n        {\n            \"id\": 56,\n            \"code\": \"263\",\n            \"country_id\": 64,\n            \"country_name\": \"زيمبابوي\",\n            \"country_flag\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-11/1fSFjoOiNfjWjRvO.png\"\n        },\n        {\n            \"id\": 24,\n            \"code\": \"225\",\n            \"country_id\": 32,\n            \"country_name\": \"ساحل العاج\",\n            \"country_flag\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-09/OPC0WXJD3NLlXF2z.png\"\n        },\n        {\n            \"id\": 210,\n            \"code\": \"685\",\n            \"country_id\": 218,\n            \"country_name\": \"ساموا\",\n            \"country_flag\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-11/e1ZxVGSyatJnt0nz.png\"\n        },\n        {\n            \"id\": 189,\n            \"code\": \"684\",\n            \"country_id\": 197,\n            \"country_name\": \"ساموا الأمريكية\",\n            \"country_flag\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-11/1Jmz36XI8a2UwSQr.png\"\n        },\n        {\n            \"id\": 136,\n            \"code\": \"508\",\n            \"country_id\": 144,\n            \"country_name\": \"سان بيار وميكلون\",\n            \"country_flag\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-11/GsG71EaMAUpDQ3dH.png\"\n        },\n        {\n            \"id\": 179,\n            \"code\": \"378\",\n            \"country_id\": 187,\n            \"country_name\": \"سان مارينو\",\n            \"country_flag\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-11/le18R3gyycRy65N8.png\"\n        },\n        {\n            \"id\": 241,\n            \"code\": \"590\",\n            \"country_id\": 1505443,\n            \"country_name\": \"سانت بارتيليمي\",\n            \"country_flag\": \"http://localhost:8000/uploads/photos/countries/flags/2020-09-19/grL7Q7b9jUXF1ZhR.png\"\n        },\n        {\n            \"id\": 137,\n            \"code\": \"1784\",\n            \"country_id\": 145,\n            \"country_name\": \"سانت فنسنت والجرينادينز\",\n            \"country_flag\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-11/3ObEtEOlyUUVra9R.png\"\n        },\n        {\n            \"id\": 134,\n            \"code\": \"1869\",\n            \"country_id\": 142,\n            \"country_name\": \"سانت كيتس ونيفيس\",\n            \"country_flag\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-11/X9z2mx5AMcYAeR8V.png\"\n        },\n        {\n            \"id\": 135,\n            \"code\": \"1758\",\n            \"country_id\": 143,\n            \"country_name\": \"سانت لوسيا\",\n            \"country_flag\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-11/YaPX3CqUyDnkPWjH.png\"\n        },\n        {\n            \"id\": 238,\n            \"code\": \"599\",\n            \"country_id\": 1505440,\n            \"country_name\": \"سانت مارتن\",\n            \"country_flag\": \"http://localhost:8000/uploads/photos/countries/flags/2020-09-19/q65ZFzXhWrRxozb2.png\"\n        },\n        {\n            \"id\": 42,\n            \"code\": \"290\",\n            \"country_id\": 50,\n            \"country_name\": \"سانت هيلينا\",\n            \"country_flag\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-09/Ww0b3STFfQk2Oh4A.png\"\n        },\n        {\n            \"id\": 88,\n            \"code\": \"968\",\n            \"country_id\": 96,\n            \"country_name\": \"سلطنة عمان\",\n            \"country_flag\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-11/xIHM3UcCvXuExMal.png\"\n        },\n        {\n            \"id\": 181,\n            \"code\": \"421\",\n            \"country_id\": 189,\n            \"country_name\": \"سلوفاكيا\",\n            \"country_flag\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-11/8XDqOFANDYwpUe1w.png\"\n        },\n        {\n            \"id\": 182,\n            \"code\": \"386\",\n            \"country_id\": 190,\n            \"country_name\": \"سلوفينيا\",\n            \"country_flag\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-11/aRJPxI4StGZQgw8K.png\"\n        },\n        {\n            \"id\": 94,\n            \"code\": \"65\",\n            \"country_id\": 102,\n            \"country_name\": \"سنغافورة\",\n            \"country_flag\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-11/yjyoiTc7LapWY0B5.png\"\n        },\n        {\n            \"id\": 50,\n            \"code\": \"268\",\n            \"country_id\": 58,\n            \"country_name\": \"سوازيلاند\",\n            \"country_flag\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-09/czWPOzKLstgeD2ka.png\"\n        },\n        {\n            \"id\": 97,\n            \"code\": \"963\",\n            \"country_id\": 105,\n            \"country_name\": \"سوريا\",\n            \"country_flag\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-11/7lytovBJXIig2832.png\"\n        },\n        {\n            \"id\": 227,\n            \"code\": \"597\",\n            \"country_id\": 235,\n            \"country_name\": \"سورينام\",\n            \"country_flag\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-11/zQkbp7yLpoEPwy85.png\"\n        },\n        {\n            \"id\": 185,\n            \"code\": \"41\",\n            \"country_id\": 193,\n            \"country_name\": \"سويسرا\",\n            \"country_flag\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-11/atZ0p6bgoviijwHj.png\"\n        },\n        {\n            \"id\": 46,\n            \"code\": \"232\",\n            \"country_id\": 54,\n            \"country_name\": \"سيرا ليون\",\n            \"country_flag\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-09/HYkkUeacNcon5yJE.png\"\n        },\n        {\n            \"id\": 96,\n            \"code\": \"94\",\n            \"country_id\": 104,\n            \"country_name\": \"سيريلانكا\",\n            \"country_flag\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-11/2Ynr1rF6DfwxVjOC.png\"\n        },\n        {\n            \"id\": 45,\n            \"code\": \"248\",\n            \"country_id\": 53,\n            \"country_name\": \"سيشل\",\n            \"country_flag\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-09/ilcwycNE9K3UJcL6.png\"\n        },\n        {\n            \"id\": 237,\n            \"code\": \"90392\",\n            \"country_id\": 1505439,\n            \"country_name\": \"شمال قبرص\",\n            \"country_flag\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-11/lgDVMnBnmFjrLRnV.png\"\n        },\n        {\n            \"id\": 180,\n            \"code\": \"381\",\n            \"country_id\": 188,\n            \"country_name\": \"صربيا\",\n            \"country_flag\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-11/oyxaaeQGSkrFSgBw.png\"\n        },\n        {\n            \"id\": 99,\n            \"code\": \"992\",\n            \"country_id\": 107,\n            \"country_name\": \"طاجيكستان\",\n            \"country_flag\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-11/P0WXJb3nyeUiS2gr.png\"\n        },\n        {\n            \"id\": 20,\n            \"code\": \"220\",\n            \"country_id\": 28,\n            \"country_name\": \"غامبيا\",\n            \"country_flag\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-09/tRyfIoQqJQFJPWZq.png\"\n        },\n        {\n            \"id\": 21,\n            \"code\": \"233\",\n            \"country_id\": 29,\n            \"country_name\": \"غانا\",\n            \"country_flag\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-09/ZalWDrlrllCQgS96.png\"\n        },\n        {\n            \"id\": 122,\n            \"code\": \"1473\",\n            \"country_id\": 130,\n            \"country_name\": \"غرينادا\",\n            \"country_flag\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-11/1rzZmwbaufHqRSZD.png\"\n        },\n        {\n            \"id\": 124,\n            \"code\": \"502\",\n            \"country_id\": 132,\n            \"country_name\": \"غواتيمالا\",\n            \"country_flag\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-11/K9EyrK5NRJ1pPBi6.png\"\n        },\n        {\n            \"id\": 123,\n            \"code\": \"590\",\n            \"country_id\": 131,\n            \"country_name\": \"غوادلوب\",\n            \"country_flag\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-11/XMVjxBPsPEWK2U7w.jpg\"\n        },\n        {\n            \"id\": 196,\n            \"code\": \"1671\",\n            \"country_id\": 204,\n            \"country_name\": \"غوام\",\n            \"country_flag\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-11/vTWjylFQUuP31VYB.png\"\n        },\n        {\n            \"id\": 224,\n            \"code\": \"592\",\n            \"country_id\": 232,\n            \"country_name\": \"غويانا\",\n            \"country_flag\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-11/gD6O6OobWPsPz0nP.png\"\n        },\n        {\n            \"id\": 22,\n            \"code\": \"244\",\n            \"country_id\": 30,\n            \"country_name\": \"غينيا\",\n            \"country_flag\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-09/5TK47JnQXI4aDQtb.png\"\n        },\n        {\n            \"id\": 23,\n            \"code\": \"245\",\n            \"country_id\": 31,\n            \"country_name\": \"غينيا - بيساو\",\n            \"country_flag\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-09/iJCi9CusO9IIzlf5.png\"\n        },\n        {\n            \"id\": 16,\n            \"code\": \"240\",\n            \"country_id\": 24,\n            \"country_name\": \"غينيا الإستوائية\",\n            \"country_flag\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-09/avDWEN4rL9CQ2ho3.png\"\n        },\n        {\n            \"id\": 223,\n            \"code\": \"594\",\n            \"country_id\": 231,\n            \"country_name\": \"غينيا الفرنسية\",\n            \"country_flag\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-11/ddpw8cIQzC9KXE9E.png\"\n        },\n        {\n            \"id\": 215,\n            \"code\": \"678\",\n            \"country_id\": 223,\n            \"country_name\": \"فانواتو\",\n            \"country_flag\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-11/iMbNVfWOrslqO3sa.png\"\n        },\n        {\n            \"id\": 156,\n            \"code\": \"33\",\n            \"country_id\": 164,\n            \"country_name\": \"فرنسا\",\n            \"country_flag\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-11/OMkByq1MDvCXNoJm.png\"\n        },\n        {\n            \"id\": 90,\n            \"code\": \"970\",\n            \"country_id\": 98,\n            \"country_name\": \"فلسطين\",\n            \"country_flag\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-11/PySa7JdrJm4orqmh.png\"\n        },\n        {\n            \"id\": 229,\n            \"code\": \"58\",\n            \"country_id\": 237,\n            \"country_name\": \"فنزويلا\",\n            \"country_flag\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-11/YSTCJciRdLR2oHpH.png\"\n        },\n        {\n            \"id\": 155,\n            \"code\": \"358\",\n            \"country_id\": 163,\n            \"country_name\": \"فنلندا\",\n            \"country_flag\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-11/hiKXEgaS4MhoHxYE.png\"\n        },\n        {\n            \"id\": 105,\n            \"code\": \"84\",\n            \"country_id\": 113,\n            \"country_name\": \"فيتنام\",\n            \"country_flag\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-11/FV4t8N20DHXsaNzl.png\"\n        },\n        {\n            \"id\": 194,\n            \"code\": \"679\",\n            \"country_id\": 202,\n            \"country_name\": \"فيجي\",\n            \"country_flag\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-11/MHIIAnJj20uPykqt.png\"\n        },\n        {\n            \"id\": 151,\n            \"code\": \"357\",\n            \"country_id\": 159,\n            \"country_name\": \"قبرص\",\n            \"country_flag\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-11/1XDg9cHZRLkY9T7h.png\"\n        },\n        {\n            \"id\": 92,\n            \"code\": \"974\",\n            \"country_id\": 100,\n            \"country_name\": \"قطر\",\n            \"country_flag\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-11/c9G4rLODzqy60iAs.png\"\n        },\n        {\n            \"id\": 78,\n            \"code\": \"996\",\n            \"country_id\": 86,\n            \"country_name\": \"قيرغيزستان\",\n            \"country_flag\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-11/uaEyYf0kZCGIFDfQ.png\"\n        },\n        {\n            \"id\": 76,\n            \"code\": \"77\",\n            \"country_id\": 84,\n            \"country_name\": \"كازاخستان\",\n            \"country_flag\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-11/P25lzWSUXZEuYi0S.png\"\n        },\n        {\n            \"id\": 202,\n            \"code\": \"687\",\n            \"country_id\": 210,\n            \"country_name\": \"كاليدونيا الجديدة\",\n            \"country_flag\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-11/tIcQF7VnO99iKJjJ.png\"\n        },\n        {\n            \"id\": 150,\n            \"code\": \"385\",\n            \"country_id\": 158,\n            \"country_name\": \"كرواتيا\",\n            \"country_flag\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-11/EoIurfeN6XT8rAfh.png\"\n        },\n        {\n            \"id\": 64,\n            \"code\": \"855\",\n            \"country_id\": 72,\n            \"country_name\": \"كمبوديا\",\n            \"country_flag\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-11/07oVBfnhZaLdvS1H.png\"\n        },\n        {\n            \"id\": 114,\n            \"code\": \"1\",\n            \"country_id\": 122,\n            \"country_name\": \"كندا\",\n            \"country_flag\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-11/KTvauRxd7XcNniTg.png\"\n        },\n        {\n            \"id\": 117,\n            \"code\": \"53\",\n            \"country_id\": 125,\n            \"country_name\": \"كوبا\",\n            \"country_flag\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-11/filRwLCrMCcCzsiS.png\"\n        },\n        {\n            \"id\": 240,\n            \"code\": \"599\",\n            \"country_id\": 1505442,\n            \"country_name\": \"كوراساو\",\n            \"country_flag\": \"http://localhost:8000/uploads/photos/countries/flags/2020-09-19/iknlAAThkW8W1Ciq.png\"\n        },\n        {\n            \"id\": 95,\n            \"code\": \"82\",\n            \"country_id\": 103,\n            \"country_name\": \"كوريا الجنوبية\",\n            \"country_flag\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-11/Sb9qOAxCcQz9GbKr.png\"\n        },\n        {\n            \"id\": 87,\n            \"code\": \"850\",\n            \"country_id\": 95,\n            \"country_name\": \"كوريا الشمالية\",\n            \"country_flag\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-11/3kIVPPhNXlJ65nBT.png\"\n        },\n        {\n            \"id\": 116,\n            \"code\": \"506\",\n            \"country_id\": 124,\n            \"country_name\": \"كوستاريكا\",\n            \"country_flag\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-11/7Vhe3WqejeFDBdrD.png\"\n        },\n        {\n            \"id\": 236,\n            \"code\": \"383\",\n            \"country_id\": 1495187,\n            \"country_name\": \"كوسوفو\",\n            \"country_flag\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-11/vwxHNhlDfDkiuAg0.png\"\n        },\n        {\n            \"id\": 221,\n            \"code\": \"57\",\n            \"country_id\": 229,\n            \"country_name\": \"كولومبيا\",\n            \"country_flag\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-11/B53TKKXq6X4wTOyi.png\"\n        },\n        {\n            \"id\": 198,\n            \"code\": \"686\",\n            \"country_id\": 206,\n            \"country_name\": \"كيريباس\",\n            \"country_flag\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-11/0Wxdh2i4864moYtk.png\"\n        },\n        {\n            \"id\": 25,\n            \"code\": \"254\",\n            \"country_id\": 33,\n            \"country_name\": \"كينيا\",\n            \"country_flag\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-09/MoerJGaltsRMOIuZ.png\"\n        },\n        {\n            \"id\": 164,\n            \"code\": \"371\",\n            \"country_id\": 172,\n            \"country_name\": \"لاتفيا\",\n            \"country_flag\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-11/XPyYNeFceNG3q4wZ.png\"\n        },\n        {\n            \"id\": 79,\n            \"code\": \"856\",\n            \"country_id\": 87,\n            \"country_name\": \"لاوس\",\n            \"country_flag\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-11/BD6UBbqNYtuCWZZ2.png\"\n        },\n        {\n            \"id\": 80,\n            \"code\": \"961\",\n            \"country_id\": 88,\n            \"country_name\": \"لبنان\",\n            \"country_flag\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-11/IDi96kSRSWA5QfPx.png\"\n        },\n        {\n            \"id\": 167,\n            \"code\": \"352\",\n            \"country_id\": 175,\n            \"country_name\": \"لوكسمبورج\",\n            \"country_flag\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-11/MgMgXMrEkETvKMLh.png\"\n        },\n        {\n            \"id\": 28,\n            \"code\": \"218\",\n            \"country_id\": 36,\n            \"country_name\": \"ليبيا\",\n            \"country_flag\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-09/ljcMfDAepZ5xZJLM.png\"\n        },\n        {\n            \"id\": 27,\n            \"code\": \"231\",\n            \"country_id\": 35,\n            \"country_name\": \"ليبيريا\",\n            \"country_flag\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-09/gafQ97S1I2p0jRsc.png\"\n        },\n        {\n            \"id\": 166,\n            \"code\": \"370\",\n            \"country_id\": 174,\n            \"country_name\": \"ليتوانيا\",\n            \"country_flag\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-11/DsM8lRErKiVz6gKM.png\"\n        },\n        {\n            \"id\": 165,\n            \"code\": \"423\",\n            \"country_id\": 173,\n            \"country_name\": \"ليختنشتاين\",\n            \"country_flag\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-11/2gOXfgQNcDAoStfJ.png\"\n        },\n        {\n            \"id\": 26,\n            \"code\": \"266\",\n            \"country_id\": 34,\n            \"country_name\": \"ليسوتو\",\n            \"country_flag\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-09/Eb6v2fYU6KeMc4NP.png\"\n        },\n        {\n            \"id\": 128,\n            \"code\": \"596\",\n            \"country_id\": 136,\n            \"country_name\": \"مارتينيك\",\n            \"country_flag\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-11/1GAUXnH4dwp7GCbt.png\"\n        },\n        {\n            \"id\": 81,\n            \"code\": \"853\",\n            \"country_id\": 89,\n            \"country_name\": \"ماكاو\",\n            \"country_flag\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-11/0G2dMXDyRzp5wvmR.png\"\n        },\n        {\n            \"id\": 176,\n            \"code\": \"356\",\n            \"country_id\": 184,\n            \"country_name\": \"مالطا\",\n            \"country_flag\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-11/jNHRWZ7vAUXUpLwQ.png\"\n        },\n        {\n            \"id\": 31,\n            \"code\": \"223\",\n            \"country_id\": 39,\n            \"country_name\": \"مالي\",\n            \"country_flag\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-09/ShdxwWvo2lvFsew5.png\"\n        },\n        {\n            \"id\": 82,\n            \"code\": \"60\",\n            \"country_id\": 90,\n            \"country_name\": \"ماليزيا\",\n            \"country_flag\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-11/ezbHD5py5Nii0fCm.png\"\n        },\n        {\n            \"id\": 34,\n            \"code\": \"262\",\n            \"country_id\": 42,\n            \"country_name\": \"مايوت\",\n            \"country_flag\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-09/SKNcC9O8MloAERf9.png\"\n        },\n        {\n            \"id\": 29,\n            \"code\": \"261\",\n            \"country_id\": 37,\n            \"country_name\": \"مدغشقر\",\n            \"country_flag\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-09/cCkEpPp9hZUeQ1Jd.png\"\n        },\n        {\n            \"id\": 15,\n            \"code\": \"20\",\n            \"country_id\": 23,\n            \"country_name\": \"مصر\",\n            \"country_flag\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-09/YVwrM8KWwSyPUHQx.png\"\n        },\n        {\n            \"id\": 168,\n            \"code\": \"389\",\n            \"country_id\": 176,\n            \"country_name\": \"مقدونيا\",\n            \"country_flag\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-11/T63BUP02lOVHNnzH.png\"\n        },\n        {\n            \"id\": 30,\n            \"code\": \"265\",\n            \"country_id\": 38,\n            \"country_name\": \"ملاوي\",\n            \"country_flag\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-09/GUsPQ9BuF1vnai3f.png\"\n        },\n        {\n            \"id\": 84,\n            \"code\": \"976\",\n            \"country_id\": 92,\n            \"country_name\": \"منغوليا\",\n            \"country_flag\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-11/wDP31bIr4oxgcYzR.png\"\n        },\n        {\n            \"id\": 32,\n            \"code\": \"222\",\n            \"country_id\": 40,\n            \"country_name\": \"موريتانيا\",\n            \"country_flag\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-09/LbFRUSrbKhehGZUS.png\"\n        },\n        {\n            \"id\": 33,\n            \"code\": \"230\",\n            \"country_id\": 41,\n            \"country_name\": \"موريشيوس\",\n            \"country_flag\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-09/dHiCEqtQqRHLluiq.png\"\n        },\n        {\n            \"id\": 36,\n            \"code\": \"258\",\n            \"country_id\": 44,\n            \"country_name\": \"موزمبيق\",\n            \"country_flag\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-09/JuBpAuETKqasK31r.png\"\n        },\n        {\n            \"id\": 169,\n            \"code\": \"373\",\n            \"country_id\": 177,\n            \"country_name\": \"مولدوفا\",\n            \"country_flag\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-11/zhTTopBhWE8wAbtx.png\"\n        },\n        {\n            \"id\": 170,\n            \"code\": \"377\",\n            \"country_id\": 178,\n            \"country_name\": \"موناكو\",\n            \"country_flag\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-11/BLfPBzq5v5M9pP87.png\"\n        },\n        {\n            \"id\": 130,\n            \"code\": \"1\",\n            \"country_id\": 138,\n            \"country_name\": \"مونتسرات\",\n            \"country_flag\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-11/VXm54zb8jEpqb30Q.png\"\n        },\n        {\n            \"id\": 85,\n            \"code\": \"95\",\n            \"country_id\": 93,\n            \"country_name\": \"ميانمار\",\n            \"country_flag\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-11/2qvAD2V26WINinIQ.png\"\n        },\n        {\n            \"id\": 37,\n            \"code\": \"264\",\n            \"country_id\": 45,\n            \"country_name\": \"ناميبيا\",\n            \"country_flag\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-09/7Y9kn2SgwfRByrdN.png\"\n        },\n        {\n            \"id\": 201,\n            \"code\": \"674\",\n            \"country_id\": 209,\n            \"country_name\": \"ناورو\",\n            \"country_flag\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-11/HcgKLyQJyZl8Crk9.png\"\n        },\n        {\n            \"id\": 86,\n            \"code\": \"977\",\n            \"country_id\": 94,\n            \"country_name\": \"نيبال\",\n            \"country_flag\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-11/TvtsItAMn0Bmqo5D.png\"\n        },\n        {\n            \"id\": 39,\n            \"code\": \"234\",\n            \"country_id\": 47,\n            \"country_name\": \"نيجيريا\",\n            \"country_flag\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-09/EoqqwWf8iY4fZqt0.png\"\n        },\n        {\n            \"id\": 132,\n            \"code\": \"505\",\n            \"country_id\": 140,\n            \"country_name\": \"نيكاراجوا\",\n            \"country_flag\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-11/wrdW7qSDyby5zzPa.png\"\n        },\n        {\n            \"id\": 203,\n            \"code\": \"64\",\n            \"country_id\": 211,\n            \"country_name\": \"نيوزيلندا\",\n            \"country_flag\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-11/7hZ9PDoDSc4jjfMB.png\"\n        },\n        {\n            \"id\": 204,\n            \"code\": \"683\",\n            \"country_id\": 212,\n            \"country_name\": \"نييوي\",\n            \"country_flag\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-11/GXHCiaaT9yFlnN54.png\"\n        },\n        {\n            \"id\": 125,\n            \"code\": \"509\",\n            \"country_id\": 133,\n            \"country_name\": \"هايتي\",\n            \"country_flag\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-11/W4Ii91ZE9NOmHZ0r.png\"\n        },\n        {\n            \"id\": 126,\n            \"code\": \"504\",\n            \"country_id\": 134,\n            \"country_name\": \"هندوراس\",\n            \"country_flag\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-11/q3DrUHGowaZiVQXG.png\"\n        },\n        {\n            \"id\": 172,\n            \"code\": \"31\",\n            \"country_id\": 180,\n            \"country_name\": \"هولندا\",\n            \"country_flag\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-11/9BAVfqcJoKsY1z15.png\"\n        },\n        {\n            \"id\": 242,\n            \"code\": \"599\",\n            \"country_id\": 1505444,\n            \"country_name\": \"هولندا الكاريبية\",\n            \"country_flag\": \"http://localhost:8000/uploads/photos/countries/flags/2020-09-19/IFtsD93uVSBXSGb2.png\"\n        },\n        {\n            \"id\": 68,\n            \"code\": \"852\",\n            \"country_id\": 76,\n            \"country_name\": \"هونغ كونغ\",\n            \"country_flag\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-11/SF2w0OgarD1onNBN.png\"\n        },\n        {\n            \"id\": 216,\n            \"code\": \"681\",\n            \"country_id\": 224,\n            \"country_name\": \"واليس وفوتونا\",\n            \"country_flag\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-11/e0DPvHpKFsHCor9i.png\"\n        },\n        {\n            \"id\": 200,\n            \"code\": \"691\",\n            \"country_id\": 208,\n            \"country_name\": \"ولايات ميكرونيزيا الموحدة\",\n            \"country_flag\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-11/pvjvHr1aGUB3dJZu.png\"\n        }\n    ],\n    \"message\": \"تم إرجاع  البيانات بنجاح\",\n    \"status\": 200\n}"
+								}
+							]
+						},
+						{
+							"name": "cities",
+							"request": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Accept-Language",
+										"value": "{{Accept-Language}}",
+										"type": "text"
+									},
+									{
+										"key": "Accept-PageSize",
+										"value": "{{Accept-PageSize}}",
+										"type": "text"
+									}
+								],
+								"url": {
+									"raw": "{{base_url}}/{{base_version}}/cities/85",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"{{base_version}}",
+										"cities",
+										"85"
+									]
+								}
+							},
+							"response": [
+								{
+									"name": "cities",
+									"originalRequest": {
+										"method": "GET",
+										"header": [
+											{
+												"key": "Accept-Language",
+												"value": "{{Accept-Language}}",
+												"type": "text"
+											},
+											{
+												"key": "Accept-PageSize",
+												"value": "{{Accept-PageSize}}",
+												"type": "text"
+											}
+										],
+										"url": {
+											"raw": "{{base_url}}/{{base_version}}/cities/85",
+											"host": [
+												"{{base_url}}"
+											],
+											"path": [
+												"{{base_version}}",
+												"cities",
+												"85"
+											]
+										}
+									},
+									"status": "OK",
+									"code": 200,
+									"_postman_previewlanguage": "json",
+									"header": [
+										{
+											"key": "Host",
+											"value": "localhost:8000"
+										},
+										{
+											"key": "Connection",
+											"value": "close"
+										},
+										{
+											"key": "X-Powered-By",
+											"value": "PHP/8.3.9"
+										},
+										{
+											"key": "Cache-Control",
+											"value": "no-cache, private"
+										},
+										{
+											"key": "Date",
+											"value": "Sun, 11 Aug 2024 12:43:28 GMT"
+										},
+										{
+											"key": "Content-Type",
+											"value": "application/json"
+										},
+										{
+											"key": "X-RateLimit-Limit",
+											"value": "120"
+										},
+										{
+											"key": "X-RateLimit-Remaining",
+											"value": "119"
+										},
+										{
+											"key": "Access-Control-Allow-Origin",
+											"value": "*"
+										}
+									],
+									"cookie": [],
+									"body": "{\n    \"success\": true,\n    \"data\": {\n        \"items\": [],\n        \"pagination\": {\n            \"current_page\": 1,\n            \"first_page_url\": \"http://localhost:8000/api/v1/cities/85?page=1\",\n            \"from\": null,\n            \"last_page\": 1,\n            \"last_page_url\": \"http://localhost:8000/api/v1/cities/85?page=1\",\n            \"next_page_url\": null,\n            \"per_page\": 15,\n            \"prev_page_url\": null,\n            \"to\": null,\n            \"total\": 0\n        }\n    },\n    \"message\": \"success\",\n    \"status\": 200\n}"
+								}
+							]
+						}
+					]
+				},
+				{
+					"name": "Currencies",
+					"item": [
+						{
+							"name": "currencies",
+							"request": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Accept-Language",
+										"value": "{{Accept-Language}}",
+										"type": "text"
+									}
+								],
+								"url": {
+									"raw": "{{base_url}}/{{base_version}}/currencies",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"{{base_version}}",
+										"currencies"
+									]
+								}
+							},
+							"response": [
+								{
+									"name": "Countries",
+									"originalRequest": {
+										"method": "GET",
+										"header": [
+											{
+												"key": "Accept-Language",
+												"value": "{{Accept-Language}}",
+												"type": "text"
+											}
+										],
+										"url": {
+											"raw": "{{base_url}}/{{base_version}}/countries",
+											"host": [
+												"{{base_url}}"
+											],
+											"path": [
+												"{{base_version}}",
+												"countries"
+											]
+										}
+									},
+									"status": "OK",
+									"code": 200,
+									"_postman_previewlanguage": "json",
+									"header": [
+										{
+											"key": "Host",
+											"value": "localhost:8000"
+										},
+										{
+											"key": "Connection",
+											"value": "close"
+										},
+										{
+											"key": "X-Powered-By",
+											"value": "PHP/8.3.9"
+										},
+										{
+											"key": "Cache-Control",
+											"value": "no-cache, private"
+										},
+										{
+											"key": "Date",
+											"value": "Sun, 11 Aug 2024 12:21:21 GMT"
+										},
+										{
+											"key": "Content-Type",
+											"value": "application/json"
+										},
+										{
+											"key": "X-RateLimit-Limit",
+											"value": "120"
+										},
+										{
+											"key": "X-RateLimit-Remaining",
+											"value": "119"
+										},
+										{
+											"key": "Access-Control-Allow-Origin",
+											"value": "*"
+										}
+									],
+									"cookie": [],
+									"body": "{\n    \"success\": true,\n    \"data\": [\n        {\n            \"id\": 68,\n            \"name\": \"البحرين\",\n            \"flag_image\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-11/RMTazcKZvGMCj4rh.png\",\n            \"code\": \"BH\",\n            \"native_name\": \"البحرين\"\n        },\n        {\n            \"id\": 85,\n            \"name\": \"الكويت\",\n            \"flag_image\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-11/ZVuZLnGO4xt5HXK3.png\",\n            \"code\": \"KW\",\n            \"native_name\": \"الكويت\"\n        },\n        {\n            \"id\": 96,\n            \"name\": \"سلطنة عمان\",\n            \"flag_image\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-11/xIHM3UcCvXuExMal.png\",\n            \"code\": \"OM\",\n            \"native_name\": \"سلطنة عمان\"\n        },\n        {\n            \"id\": 100,\n            \"name\": \"قطر\",\n            \"flag_image\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-11/c9G4rLODzqy60iAs.png\",\n            \"code\": \"QA\",\n            \"native_name\": \"قطر\"\n        },\n        {\n            \"id\": 101,\n            \"name\": \"السعودية\",\n            \"flag_image\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-11/Jgg6wa5iIzoxkXU4.png\",\n            \"code\": \"SA\",\n            \"native_name\": \"السعودية\"\n        },\n        {\n            \"id\": 111,\n            \"name\": \"الإمارات\",\n            \"flag_image\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-11/QhT2rxmto4jTUfzE.png\",\n            \"code\": \"AE\",\n            \"native_name\": \"الإمارات\"\n        }\n    ],\n    \"message\": \"تم إرجاع  البيانات بنجاح\",\n    \"status\": 200\n}"
+								},
+								{
+									"name": "currencies",
+									"originalRequest": {
+										"method": "GET",
+										"header": [
+											{
+												"key": "Accept-Language",
+												"value": "{{Accept-Language}}",
+												"type": "text"
+											}
+										],
+										"url": {
+											"raw": "{{base_url}}/{{base_version}}/currencies",
+											"host": [
+												"{{base_url}}"
+											],
+											"path": [
+												"{{base_version}}",
+												"currencies"
+											]
+										}
+									},
+									"status": "OK",
+									"code": 200,
+									"_postman_previewlanguage": "json",
+									"header": [
+										{
+											"key": "Host",
+											"value": "localhost:8000"
+										},
+										{
+											"key": "Connection",
+											"value": "close"
+										},
+										{
+											"key": "X-Powered-By",
+											"value": "PHP/8.3.9"
+										},
+										{
+											"key": "Cache-Control",
+											"value": "no-cache, private"
+										},
+										{
+											"key": "Date",
+											"value": "Sun, 11 Aug 2024 12:53:24 GMT"
+										},
+										{
+											"key": "Content-Type",
+											"value": "application/json"
+										},
+										{
+											"key": "X-RateLimit-Limit",
+											"value": "120"
+										},
+										{
+											"key": "X-RateLimit-Remaining",
+											"value": "119"
+										},
+										{
+											"key": "Access-Control-Allow-Origin",
+											"value": "*"
+										}
+									],
+									"cookie": [],
+									"body": "{\n    \"success\": true,\n    \"data\": [\n        {\n            \"id\": 1,\n            \"name\": \"دولار أمريكي\",\n            \"iso\": \"USD\"\n        }\n    ],\n    \"message\": \"تم إرجاع  البيانات بنجاح\",\n    \"status\": 200\n}"
+								}
+							]
+						}
+					]
+				},
+				{
+					"name": "Categories",
+					"item": [
+						{
+							"name": "categories",
+							"request": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Accept-Language",
+										"value": "{{Accept-Language}}",
+										"type": "text"
+									}
+								],
+								"url": {
+									"raw": "{{base_url}}/{{base_version}}/categories",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"{{base_version}}",
+										"categories"
+									]
+								}
+							},
+							"response": [
+								{
+									"name": "categories",
+									"originalRequest": {
+										"method": "GET",
+										"header": [
+											{
+												"key": "Accept-Language",
+												"value": "{{Accept-Language}}",
+												"type": "text"
+											}
+										],
+										"url": {
+											"raw": "{{base_url}}/{{base_version}}/categories",
+											"host": [
+												"{{base_url}}"
+											],
+											"path": [
+												"{{base_version}}",
+												"categories"
+											]
+										}
+									},
+									"status": "OK",
+									"code": 200,
+									"_postman_previewlanguage": "json",
+									"header": [
+										{
+											"key": "Host",
+											"value": "localhost:8000"
+										},
+										{
+											"key": "Connection",
+											"value": "close"
+										},
+										{
+											"key": "X-Powered-By",
+											"value": "PHP/8.3.9"
+										},
+										{
+											"key": "Cache-Control",
+											"value": "no-cache, private"
+										},
+										{
+											"key": "Date",
+											"value": "Sun, 11 Aug 2024 13:02:55 GMT"
+										},
+										{
+											"key": "Content-Type",
+											"value": "application/json"
+										},
+										{
+											"key": "X-RateLimit-Limit",
+											"value": "120"
+										},
+										{
+											"key": "X-RateLimit-Remaining",
+											"value": "119"
+										},
+										{
+											"key": "Access-Control-Allow-Origin",
+											"value": "*"
+										}
+									],
+									"cookie": [],
+									"body": "{\n    \"success\": true,\n    \"data\": [],\n    \"message\": \"تم إرجاع  البيانات بنجاح\",\n    \"status\": 200\n}"
+								}
+							]
+						},
+						{
+							"name": "sub categories",
+							"request": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Accept-Language",
+										"value": "{{Accept-Language}}",
+										"type": "text"
+									}
+								],
+								"url": {
+									"raw": "{{base_url}}/{{base_version}}/sub_categories/1",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"{{base_version}}",
+										"sub_categories",
+										"1"
+									]
+								}
+							},
+							"response": [
+								{
+									"name": "sub categories",
+									"originalRequest": {
+										"method": "GET",
+										"header": [
+											{
+												"key": "Accept-Language",
+												"value": "{{Accept-Language}}",
+												"type": "text"
+											}
+										],
+										"url": {
+											"raw": "{{base_url}}/{{base_version}}/sub_categories/1",
+											"host": [
+												"{{base_url}}"
+											],
+											"path": [
+												"{{base_version}}",
+												"sub_categories",
+												"1"
+											]
+										}
+									},
+									"status": "OK",
+									"code": 200,
+									"_postman_previewlanguage": "json",
+									"header": [
+										{
+											"key": "Host",
+											"value": "localhost:8000"
+										},
+										{
+											"key": "Connection",
+											"value": "close"
+										},
+										{
+											"key": "X-Powered-By",
+											"value": "PHP/8.3.9"
+										},
+										{
+											"key": "Cache-Control",
+											"value": "no-cache, private"
+										},
+										{
+											"key": "Date",
+											"value": "Mon, 12 Aug 2024 10:57:11 GMT"
+										},
+										{
+											"key": "Content-Type",
+											"value": "application/json"
+										},
+										{
+											"key": "X-RateLimit-Limit",
+											"value": "120"
+										},
+										{
+											"key": "X-RateLimit-Remaining",
+											"value": "119"
+										},
+										{
+											"key": "Access-Control-Allow-Origin",
+											"value": "*"
+										}
+									],
+									"cookie": [],
+									"body": "{\n    \"success\": true,\n    \"data\": [],\n    \"message\": \"تم إرجاع  البيانات بنجاح\",\n    \"status\": 200\n}"
+								}
+							]
+						},
+						{
+							"name": "extra sub categories",
+							"request": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Accept-Language",
+										"value": "{{Accept-Language}}",
+										"type": "text"
+									}
+								],
+								"url": {
+									"raw": "{{base_url}}/{{base_version}}/extra_sub_categories/1",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"{{base_version}}",
+										"extra_sub_categories",
+										"1"
+									]
+								}
+							},
+							"response": [
+								{
+									"name": "categories",
+									"originalRequest": {
+										"method": "GET",
+										"header": [
+											{
+												"key": "Accept-Language",
+												"value": "{{Accept-Language}}",
+												"type": "text"
+											}
+										],
+										"url": {
+											"raw": "{{base_url}}/{{base_version}}/categories",
+											"host": [
+												"{{base_url}}"
+											],
+											"path": [
+												"{{base_version}}",
+												"categories"
+											]
+										}
+									},
+									"status": "OK",
+									"code": 200,
+									"_postman_previewlanguage": "json",
+									"header": [
+										{
+											"key": "Host",
+											"value": "localhost:8000"
+										},
+										{
+											"key": "Connection",
+											"value": "close"
+										},
+										{
+											"key": "X-Powered-By",
+											"value": "PHP/8.3.9"
+										},
+										{
+											"key": "Cache-Control",
+											"value": "no-cache, private"
+										},
+										{
+											"key": "Date",
+											"value": "Sun, 11 Aug 2024 13:02:55 GMT"
+										},
+										{
+											"key": "Content-Type",
+											"value": "application/json"
+										},
+										{
+											"key": "X-RateLimit-Limit",
+											"value": "120"
+										},
+										{
+											"key": "X-RateLimit-Remaining",
+											"value": "119"
+										},
+										{
+											"key": "Access-Control-Allow-Origin",
+											"value": "*"
+										}
+									],
+									"cookie": [],
+									"body": "{\n    \"success\": true,\n    \"data\": [],\n    \"message\": \"تم إرجاع  البيانات بنجاح\",\n    \"status\": 200\n}"
+								},
+								{
+									"name": "extra sub categories",
+									"originalRequest": {
+										"method": "GET",
+										"header": [
+											{
+												"key": "Accept-Language",
+												"value": "{{Accept-Language}}",
+												"type": "text"
+											}
+										],
+										"url": {
+											"raw": "{{base_url}}/{{base_version}}/extra_sub_categories/1",
+											"host": [
+												"{{base_url}}"
+											],
+											"path": [
+												"{{base_version}}",
+												"extra_sub_categories",
+												"1"
+											]
+										}
+									},
+									"status": "OK",
+									"code": 200,
+									"_postman_previewlanguage": "json",
+									"header": [
+										{
+											"key": "Host",
+											"value": "localhost:8000"
+										},
+										{
+											"key": "Connection",
+											"value": "close"
+										},
+										{
+											"key": "X-Powered-By",
+											"value": "PHP/8.3.9"
+										},
+										{
+											"key": "Cache-Control",
+											"value": "no-cache, private"
+										},
+										{
+											"key": "Date",
+											"value": "Mon, 12 Aug 2024 11:02:23 GMT"
+										},
+										{
+											"key": "Content-Type",
+											"value": "application/json"
+										},
+										{
+											"key": "X-RateLimit-Limit",
+											"value": "120"
+										},
+										{
+											"key": "X-RateLimit-Remaining",
+											"value": "119"
+										},
+										{
+											"key": "Access-Control-Allow-Origin",
+											"value": "*"
+										}
+									],
+									"cookie": [],
+									"body": "{\n    \"success\": true,\n    \"data\": [],\n    \"message\": \"تم إرجاع  البيانات بنجاح\",\n    \"status\": 200\n}"
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"name": "Contact Us",
+			"item": [
+				{
+					"name": "Contact Us",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept-Language",
+								"value": "{{Accept-Language}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "urlencoded",
+							"urlencoded": [
+								{
+									"key": "email",
+									"value": "aed@gmail.com",
+									"description": "required",
+									"type": "text"
+								},
+								{
+									"key": "subject",
+									"value": "problem",
+									"description": "required",
+									"type": "text"
+								},
+								{
+									"key": "content",
+									"value": "I have some problems in application",
+									"description": "required",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{base_url}}/{{base_version}}/contact_us",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"{{base_version}}",
+								"contact_us"
+							]
+						}
+					},
+					"response": [
+						{
+							"name": "Contact Us",
+							"originalRequest": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Accept-Language",
+										"value": "{{Accept-Language}}",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "urlencoded",
+									"urlencoded": [
+										{
+											"key": "email",
+											"value": "aed@gmail.com",
+											"description": "required",
+											"type": "text"
+										},
+										{
+											"key": "subject",
+											"value": "problem",
+											"description": "required",
+											"type": "text"
+										},
+										{
+											"key": "content",
+											"value": "I have some problems in application",
+											"description": "required",
+											"type": "text"
+										}
+									]
+								},
+								"url": {
+									"raw": "{{base_url}}/{{base_version}}/contact_us",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"{{base_version}}",
+										"contact_us"
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Host",
+									"value": "localhost:8000"
+								},
+								{
+									"key": "Connection",
+									"value": "close"
+								},
+								{
+									"key": "X-Powered-By",
+									"value": "PHP/8.3.9"
+								},
+								{
+									"key": "Cache-Control",
+									"value": "no-cache, private"
+								},
+								{
+									"key": "Date",
+									"value": "Mon, 12 Aug 2024 11:53:12 GMT"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								},
+								{
+									"key": "X-RateLimit-Limit",
+									"value": "120"
+								},
+								{
+									"key": "X-RateLimit-Remaining",
+									"value": "119"
+								},
+								{
+									"key": "Access-Control-Allow-Origin",
+									"value": "*"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"success\": true,\n    \"data\": null,\n    \"message\": \"تم ارسال رسالتك للإدارة بنجاح ، سيتم المراجعة في أقرب فرصة، شكراً لك.\",\n    \"status\": 200\n}"
+						}
+					]
+				}
+			]
+		},
+		{
+			"name": "Authentication",
+			"item": [
+				{
+					"name": "Register",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept-Language",
+								"value": "{{Accept-Language}}",
+								"type": "text"
+							},
+							{
+								"key": "Accept-Currency",
+								"value": "{{Accept-Currency}}",
+								"description": "currency id",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "first_name",
+									"value": "aed",
+									"description": "required",
+									"type": "text"
+								},
+								{
+									"key": "last_name",
+									"value": "elmgari",
+									"description": "required",
+									"type": "text"
+								},
+								{
+									"key": "email",
+									"value": "aed@aed.com",
+									"description": "required",
+									"type": "text"
+								},
+								{
+									"key": "password",
+									"value": "123456",
+									"description": "required",
+									"type": "text"
+								},
+								{
+									"key": "password_confirmation",
+									"value": "123456",
+									"description": "required",
+									"type": "text"
+								},
+								{
+									"key": "phone_code_id",
+									"value": "77",
+									"description": "required",
+									"type": "text"
+								},
+								{
+									"key": "mobile",
+									"value": "595583239",
+									"description": "required",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{base_url}}/{{base_version}}/auth/register",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"{{base_version}}",
+								"auth",
+								"register"
+							]
+						}
+					},
+					"response": [
+						{
+							"name": "Register",
+							"originalRequest": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Accept-Language",
+										"value": "ar",
+										"description": "ar,en",
+										"type": "text"
+									},
+									{
+										"key": "Accept-Currency",
+										"value": "1",
+										"description": "currency id",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "formdata",
+									"formdata": [
+										{
+											"key": "first_name",
+											"value": "aed",
+											"description": "required",
+											"type": "text"
+										},
+										{
+											"key": "last_name",
+											"value": "elmgari",
+											"description": "required",
+											"type": "text"
+										},
+										{
+											"key": "email",
+											"value": "aed@aed.com",
+											"description": "required",
+											"type": "text"
+										},
+										{
+											"key": "password",
+											"value": "123456",
+											"description": "required",
+											"type": "text"
+										},
+										{
+											"key": "password_confirmation",
+											"value": "123456",
+											"description": "required",
+											"type": "text"
+										},
+										{
+											"key": "phone_code_id",
+											"value": "77",
+											"description": "required",
+											"type": "text"
+										},
+										{
+											"key": "mobile",
+											"value": "595583239",
+											"description": "required",
+											"type": "text"
+										}
+									]
+								},
+								"url": {
+									"raw": "{{base_url}}/{{base_version}}/auth/register",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"{{base_version}}",
+										"auth",
+										"register"
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Host",
+									"value": "localhost:8000"
+								},
+								{
+									"key": "Connection",
+									"value": "close"
+								},
+								{
+									"key": "X-Powered-By",
+									"value": "PHP/8.3.9"
+								},
+								{
+									"key": "Cache-Control",
+									"value": "no-cache, private"
+								},
+								{
+									"key": "Date",
+									"value": "Mon, 12 Aug 2024 19:42:40 GMT"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								},
+								{
+									"key": "X-RateLimit-Limit",
+									"value": "120"
+								},
+								{
+									"key": "X-RateLimit-Remaining",
+									"value": "118"
+								},
+								{
+									"key": "Access-Control-Allow-Origin",
+									"value": "*"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"success\": true,\n    \"data\": {\n        \"id\": 5,\n        \"first_name\": \"aed\",\n        \"last_name\": \"elmgari\",\n        \"full_name\": \"aed elmgari\",\n        \"email\": \"aed@aed.com\",\n        \"mobile\": 595583239,\n        \"profile_image\": null,\n        \"phone_code\": {\n            \"id\": 77,\n            \"code\": \"965\",\n            \"country_id\": 85,\n            \"country_name\": \"الكويت\",\n            \"country_flag\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-11/ZVuZLnGO4xt5HXK3.png\"\n        },\n        \"country\": {\n            \"id\": 85,\n            \"name\": \"الكويت\",\n            \"flag_image\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-11/ZVuZLnGO4xt5HXK3.png\",\n            \"code\": \"KW\",\n            \"native_name\": \"الكويت\"\n        },\n        \"currency\": {\n            \"id\": 1,\n            \"name\": \"دولار أمريكي\",\n            \"iso\": \"USD\"\n        },\n        \"main_language\": \"ar\",\n        \"access_token\": \"eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiJ9.eyJhdWQiOiIxIiwianRpIjoiZGNiNzNiMjhkY2FkODEwMjkwMWNiYjE2MTcyMzg2MGUwMzJkYzhlODNkNTllNTA5NzM5YmUyNzMzNzY0Zjc2ZjkxZDJjNjNlYWFhZWQxYzYiLCJpYXQiOjE3MjM0OTE3NjAuNDM2OTgzLCJuYmYiOjE3MjM0OTE3NjAuNDM2OTg5LCJleHAiOjE3NTUwMjc3NjAuNDIzNjExLCJzdWIiOiI1Iiwic2NvcGVzIjpbXX0.kMpnx6ZUBLrW2dYnAmcobQ82AvlDMeI-uKHwlghAgCYfAj-7JFDKHxBkL9Hjjv5d7CEkMVfxgot2ELumoiPjj4gZ_5WJnkrCtTtfVUkGp12InPqh3ZH0EqjU-t8XHC8Pr6fl_-tjOhucTSIfnEOIygB_1bH0hArzRyg6EHzF0FEXTyHubWLq_Pw8GD2qffG9X-Iq7mcsKDzlHtSQHB5b8sSmEkZbWkPh_2S5GrqE9JE-CQ89sJrLtFEXWartmdVCt4eZId_hzbq5H5vrINcng-ei4mk9t05hRJBuxjVc1gzfjpLZEaGaCDr3J8oodc6icw7-ACWRAbE5SNnIFYwo2YWDaBFiFUAcjrOm0QjVQA6OvglCRr_86eHQBohGjqPeoBXdJHGBTSKoBJcdQV9ZAFa7vcfNKydKGNBWb-zxeFJHD7wS1itR_5i1p7E8XueqdUHLho0_xYs5IDYheU32qdbCT1j86a7yF1S2Tq1IWxNGBzetvqae3zQWyEi333IbCbXG5TTiF1Gv7bi61TOa5QohCOjVJ3Z_935d_4-tzTBdUhcMPiVLlbQXVZ0khspZestgoU0mdx6buuWMai99OehaiOkru8MXSuTmub9N8V6nSuVFiQIAA1CZUtjNnA1izMomtad8rVcXZM1Kkbmp_73A_s2wt4XCax7reHCvPjU\"\n    },\n    \"message\": \"تم التسجيل بنجاح\",\n    \"status\": 200\n}"
+						}
+					]
+				},
+				{
+					"name": "Login",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept-Language",
+								"value": "{{Accept-Language}}",
+								"type": "text"
+							},
+							{
+								"key": "Accept-Currency",
+								"value": "{{Accept-Currency}}",
+								"description": "currency id",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "email",
+									"value": "aed@aed.com",
+									"description": "required",
+									"type": "text"
+								},
+								{
+									"key": "password",
+									"value": "123456",
+									"description": "required",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{base_url}}/{{base_version}}/auth/login",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"{{base_version}}",
+								"auth",
+								"login"
+							]
+						}
+					},
+					"response": [
+						{
+							"name": "Login",
+							"originalRequest": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Accept-Language",
+										"value": "ar",
+										"description": "ar,en",
+										"type": "text"
+									},
+									{
+										"key": "Accept-Currency",
+										"value": "1",
+										"description": "currency id",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "formdata",
+									"formdata": [
+										{
+											"key": "email",
+											"value": "aed@aed.com",
+											"description": "required",
+											"type": "text"
+										},
+										{
+											"key": "password",
+											"value": "123456",
+											"description": "required",
+											"type": "text"
+										}
+									]
+								},
+								"url": {
+									"raw": "{{base_url}}/{{base_version}}/auth/login",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"{{base_version}}",
+										"auth",
+										"login"
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Host",
+									"value": "localhost:8000"
+								},
+								{
+									"key": "Connection",
+									"value": "close"
+								},
+								{
+									"key": "X-Powered-By",
+									"value": "PHP/8.3.9"
+								},
+								{
+									"key": "Cache-Control",
+									"value": "no-cache, private"
+								},
+								{
+									"key": "Date",
+									"value": "Mon, 12 Aug 2024 19:59:53 GMT"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								},
+								{
+									"key": "X-RateLimit-Limit",
+									"value": "120"
+								},
+								{
+									"key": "X-RateLimit-Remaining",
+									"value": "118"
+								},
+								{
+									"key": "Access-Control-Allow-Origin",
+									"value": "*"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"success\": true,\n    \"data\": {\n        \"id\": 5,\n        \"first_name\": \"aed\",\n        \"last_name\": \"elmgari\",\n        \"full_name\": \"aed elmgari\",\n        \"email\": \"aed@aed.com\",\n        \"mobile\": \"595583239\",\n        \"profile_image\": \"http://localhost:8000/uploads/placeholder/user_avatar.png\",\n        \"phone_code\": {\n            \"id\": 77,\n            \"code\": \"965\",\n            \"country_id\": 85,\n            \"country_name\": \"الكويت\",\n            \"country_flag\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-11/ZVuZLnGO4xt5HXK3.png\"\n        },\n        \"country\": {\n            \"id\": 85,\n            \"name\": \"الكويت\",\n            \"flag_image\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-11/ZVuZLnGO4xt5HXK3.png\",\n            \"code\": \"KW\",\n            \"native_name\": \"الكويت\"\n        },\n        \"currency\": {\n            \"id\": 1,\n            \"name\": \"دولار أمريكي\",\n            \"iso\": \"USD\"\n        },\n        \"main_language\": \"ar\",\n        \"access_token\": \"eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiJ9.eyJhdWQiOiIxIiwianRpIjoiMWYwZWMxNzViYTg1MTg1YmRhMWIyNzM0ZDlmMDRiNzAxNDY3ZTc2NjNlMTY0OTAzNWJkNTczNjI1ZDk4NTcxMjkzMDUyOWNkMzljYWNmNDIiLCJpYXQiOjE3MjM0OTI3OTMuMTA2ODc3LCJuYmYiOjE3MjM0OTI3OTMuMTA2ODg2LCJleHAiOjE3NTUwMjg3OTMuMDg3NTI4LCJzdWIiOiI1Iiwic2NvcGVzIjpbXX0.YiHPWFIqk3ggCWc9xPFRQau9jyaqgvj8eSrBFTDKleHNdaklReWTZns71f4eledjqj2VQuYboPrgBGzK032FNBA2ip4RUuLYKZ96jX2aokDjaebquNhuApzoFS5ocXDwqqaGaM1T1ket6Jeb999dETC7qfiZUh7rEZJUx6bMmKoJb73W67hULoiHuZ_3THiPxtlkLKcEzY0tCueMossfPAyz6g5HapYAlEgLlJ-j1M_OiURk7QLoi8VhrRzVXTkuQ08c5OopEo9lVxBGZ0740I7E_7Ovi1NjewXNGnOT799TpI-FGbfyO6dPnlNwu3ZISy9g0iUwU3qJ_POLgbn64V34a_26OarCOl_gQWrahtFHLrmOl2sfiuWSFBY2er35_v49JEsOZ8QMl7k8Uayb_LVg8wk1egzbElBerZDtIQoSeErlYxnYVNUWVGU-NGYnDgOu4mFyMO0joIcrnZknWwYNcMeuSCT63aCPAcFi6orcrV9FzvQTnfK7UzSzPRZAmIATHJ4qU5_O8fmrV05FRptnXZecG6mgbjL15lKfPy1JN6y_BNkybkZWQDC5wDtLF_8hmLKEwEnoX9HBP7mwXWKiyo7CTz2ruheyzHeIKSAM_DFvoXGYoF9-GLU0ynpWMm-arXKZOa_m4u3A-JWXe6jBKnoAArU25ZQZTaTEje0\"\n    },\n    \"message\": \"Login Successfully\",\n    \"status\": 200\n}"
+						}
+					]
+				},
+				{
+					"name": "Forget Password",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept-Language",
+								"value": "{{Accept-Language}}",
+								"type": "text"
+							},
+							{
+								"key": "Accept-Currency",
+								"value": "{{Accept-Currency}}",
+								"description": "currency id",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "email",
+									"value": "aed@aed.com",
+									"description": "required",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{base_url}}/{{base_version}}/auth/forget_password",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"{{base_version}}",
+								"auth",
+								"forget_password"
+							]
+						}
+					},
+					"response": [
+						{
+							"name": "Forget Password",
+							"originalRequest": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Accept-Language",
+										"value": "ar",
+										"description": "ar,en",
+										"type": "text"
+									},
+									{
+										"key": "Accept-Currency",
+										"value": "1",
+										"description": "currency id",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "formdata",
+									"formdata": [
+										{
+											"key": "email",
+											"value": "aed@aed.com",
+											"description": "required",
+											"type": "text"
+										}
+									]
+								},
+								"url": {
+									"raw": "{{base_url}}/{{base_version}}/auth/forget_password",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"{{base_version}}",
+										"auth",
+										"forget_password"
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Host",
+									"value": "localhost:8000"
+								},
+								{
+									"key": "Connection",
+									"value": "close"
+								},
+								{
+									"key": "X-Powered-By",
+									"value": "PHP/8.3.9"
+								},
+								{
+									"key": "Cache-Control",
+									"value": "no-cache, private"
+								},
+								{
+									"key": "Date",
+									"value": "Mon, 12 Aug 2024 20:21:07 GMT"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								},
+								{
+									"key": "X-RateLimit-Limit",
+									"value": "120"
+								},
+								{
+									"key": "X-RateLimit-Remaining",
+									"value": "119"
+								},
+								{
+									"key": "Access-Control-Allow-Origin",
+									"value": "*"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"success\": true,\n    \"data\": null,\n    \"message\": \"تم ارسال رمز التحقق إلى بريدك الإلكتروني يرجى ادخاله لنتحقق من هويتك\",\n    \"status\": 200\n}"
+						}
+					]
+				},
+				{
+					"name": "Check Forget Code",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept-Language",
+								"value": "{{Accept-Language}}",
+								"type": "text"
+							},
+							{
+								"key": "Accept-Currency",
+								"value": "{{Accept-Currency}}",
+								"description": "currency id",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "email",
+									"value": "aed@aed.com",
+									"description": "required",
+									"type": "text"
+								},
+								{
+									"key": "code",
+									"value": "3822",
+									"description": "required",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{base_url}}/{{base_version}}/auth/check_forget_code",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"{{base_version}}",
+								"auth",
+								"check_forget_code"
+							]
+						}
+					},
+					"response": [
+						{
+							"name": "Check Forget Code",
+							"originalRequest": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Accept-Language",
+										"value": "ar",
+										"description": "ar,en",
+										"type": "text"
+									},
+									{
+										"key": "Accept-Currency",
+										"value": "1",
+										"description": "currency id",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "formdata",
+									"formdata": [
+										{
+											"key": "email",
+											"value": "aed@aed.com",
+											"description": "required",
+											"type": "text"
+										},
+										{
+											"key": "code",
+											"value": "3822",
+											"description": "required",
+											"type": "text"
+										}
+									]
+								},
+								"url": {
+									"raw": "{{base_url}}/{{base_version}}/auth/check_forget_code",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"{{base_version}}",
+										"auth",
+										"check_forget_code"
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Host",
+									"value": "localhost:8000"
+								},
+								{
+									"key": "Connection",
+									"value": "close"
+								},
+								{
+									"key": "X-Powered-By",
+									"value": "PHP/8.3.9"
+								},
+								{
+									"key": "Cache-Control",
+									"value": "no-cache, private"
+								},
+								{
+									"key": "Date",
+									"value": "Mon, 12 Aug 2024 20:36:44 GMT"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								},
+								{
+									"key": "X-RateLimit-Limit",
+									"value": "120"
+								},
+								{
+									"key": "X-RateLimit-Remaining",
+									"value": "119"
+								},
+								{
+									"key": "Access-Control-Allow-Origin",
+									"value": "*"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"success\": true,\n    \"data\": null,\n    \"message\": \"تم التحقق من الرمز، تستطيع الآن إعادة تعيين كلمة المرور\",\n    \"status\": 200\n}"
+						}
+					]
+				},
+				{
+					"name": "Reset Password",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept-Language",
+								"value": "{{Accept-Language}}",
+								"type": "text"
+							},
+							{
+								"key": "Accept-Currency",
+								"value": "{{Accept-Currency}}",
+								"description": "currency id",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "email",
+									"value": "aed@aed.com",
+									"description": "required",
+									"type": "text"
+								},
+								{
+									"key": "code",
+									"value": "3822",
+									"description": "required",
+									"type": "text"
+								},
+								{
+									"key": "password",
+									"value": "123456",
+									"description": "required",
+									"type": "text"
+								},
+								{
+									"key": "password_confirmation",
+									"value": "123456",
+									"description": "required",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{base_url}}/{{base_version}}/auth/reset_password",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"{{base_version}}",
+								"auth",
+								"reset_password"
+							]
+						}
+					},
+					"response": [
+						{
+							"name": "Reset Password",
+							"originalRequest": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Accept-Language",
+										"value": "ar",
+										"description": "ar,en",
+										"type": "text"
+									},
+									{
+										"key": "Accept-Currency",
+										"value": "1",
+										"description": "currency id",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "formdata",
+									"formdata": [
+										{
+											"key": "email",
+											"value": "aed@aed.com",
+											"description": "required",
+											"type": "text"
+										},
+										{
+											"key": "code",
+											"value": "3822",
+											"description": "required",
+											"type": "text"
+										},
+										{
+											"key": "password",
+											"value": "123456",
+											"description": "required",
+											"type": "text"
+										},
+										{
+											"key": "password_confirmation",
+											"value": "123456",
+											"description": "required",
+											"type": "text"
+										}
+									]
+								},
+								"url": {
+									"raw": "{{base_url}}/{{base_version}}/auth/reset_password",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"{{base_version}}",
+										"auth",
+										"reset_password"
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Host",
+									"value": "localhost:8000"
+								},
+								{
+									"key": "Connection",
+									"value": "close"
+								},
+								{
+									"key": "X-Powered-By",
+									"value": "PHP/8.3.9"
+								},
+								{
+									"key": "Cache-Control",
+									"value": "no-cache, private"
+								},
+								{
+									"key": "Date",
+									"value": "Mon, 12 Aug 2024 20:42:12 GMT"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								},
+								{
+									"key": "X-RateLimit-Limit",
+									"value": "120"
+								},
+								{
+									"key": "X-RateLimit-Remaining",
+									"value": "115"
+								},
+								{
+									"key": "Access-Control-Allow-Origin",
+									"value": "*"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"success\": true,\n    \"data\": null,\n    \"message\": \"Reset Password Successfully\",\n    \"status\": 200\n}"
+						}
+					]
+				}
+			]
+		},
+		{
+			"name": "User",
+			"item": [
+				{
+					"name": "my details",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{authorization}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept-Language",
+								"value": "{{Accept-Language}}",
+								"type": "text"
+							},
+							{
+								"key": "Accept-Currency",
+								"value": "{{Accept-Currency}}",
+								"description": "currency id",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "urlencoded",
+							"urlencoded": []
+						},
+						"url": {
+							"raw": "{{base_url}}/{{base_version}}/user/my_details",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"{{base_version}}",
+								"user",
+								"my_details"
+							]
+						}
+					},
+					"response": [
+						{
+							"name": "my details",
+							"originalRequest": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Accept-Language",
+										"value": "{{Accept-Language}}",
+										"type": "text"
+									},
+									{
+										"key": "Accept-Currency",
+										"value": "{{Accept-Currency}}",
+										"description": "currency id",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "urlencoded",
+									"urlencoded": []
+								},
+								"url": {
+									"raw": "{{base_url}}/{{base_version}}/user/my_details",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"{{base_version}}",
+										"user",
+										"my_details"
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Host",
+									"value": "localhost:8000"
+								},
+								{
+									"key": "Connection",
+									"value": "close"
+								},
+								{
+									"key": "X-Powered-By",
+									"value": "PHP/8.3.9"
+								},
+								{
+									"key": "Cache-Control",
+									"value": "no-cache, private"
+								},
+								{
+									"key": "Date",
+									"value": "Mon, 12 Aug 2024 20:55:51 GMT"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								},
+								{
+									"key": "X-RateLimit-Limit",
+									"value": "120"
+								},
+								{
+									"key": "X-RateLimit-Remaining",
+									"value": "119"
+								},
+								{
+									"key": "Access-Control-Allow-Origin",
+									"value": "*"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"success\": true,\n    \"data\": {\n        \"id\": 5,\n        \"first_name\": \"aed\",\n        \"last_name\": \"elmgari\",\n        \"full_name\": \"aed elmgari\",\n        \"email\": \"aed@aed.com\",\n        \"mobile\": \"595583239\",\n        \"profile_image\": \"http://localhost:8000/uploads/placeholder/user_avatar.png\",\n        \"phone_code\": {\n            \"id\": 77,\n            \"code\": \"965\",\n            \"country_id\": 85,\n            \"country_name\": \"الكويت\",\n            \"country_flag\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-11/ZVuZLnGO4xt5HXK3.png\"\n        },\n        \"country\": {\n            \"id\": 85,\n            \"name\": \"الكويت\",\n            \"flag_image\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-11/ZVuZLnGO4xt5HXK3.png\",\n            \"code\": \"KW\",\n            \"native_name\": \"الكويت\"\n        },\n        \"currency\": {\n            \"id\": 1,\n            \"name\": \"دولار أمريكي\",\n            \"iso\": \"USD\"\n        },\n        \"main_language\": \"ar\"\n    },\n    \"message\": \"تم إرجاع  البيانات بنجاح\",\n    \"status\": 200\n}"
+						}
+					]
+				},
+				{
+					"name": "update information",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{authorization}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept-Language",
+								"value": "{{Accept-Language}}",
+								"type": "text"
+							},
+							{
+								"key": "Accept-Currency",
+								"value": "{{Accept-Currency}}",
+								"description": "currency id",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "profile_image",
+									"description": "nullable",
+									"type": "file",
+									"src": []
+								},
+								{
+									"key": "first_name",
+									"value": "aed",
+									"description": "required",
+									"type": "text"
+								},
+								{
+									"key": "last_name",
+									"value": "elmgari",
+									"description": "required",
+									"type": "text"
+								},
+								{
+									"key": "email",
+									"value": "aed@aed.com",
+									"description": "required",
+									"type": "text"
+								},
+								{
+									"key": "password",
+									"value": "123456",
+									"description": "nullable",
+									"type": "text"
+								},
+								{
+									"key": "phone_code_id",
+									"value": "77",
+									"description": "required",
+									"type": "text"
+								},
+								{
+									"key": "mobile",
+									"value": "595583239",
+									"description": "required",
+									"type": "text"
+								},
+								{
+									"key": "profile_image",
+									"description": "nullable",
+									"type": "file",
+									"src": []
+								}
+							]
+						},
+						"url": {
+							"raw": "{{base_url}}/{{base_version}}/user/update_information",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"{{base_version}}",
+								"user",
+								"update_information"
+							]
+						}
+					},
+					"response": [
+						{
+							"name": "update information",
+							"originalRequest": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Accept-Language",
+										"value": "{{Accept-Language}}",
+										"type": "text"
+									},
+									{
+										"key": "Accept-Currency",
+										"value": "{{Accept-Currency}}",
+										"description": "currency id",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "formdata",
+									"formdata": [
+										{
+											"key": "profile_image",
+											"description": "nullable",
+											"type": "file",
+											"src": []
+										},
+										{
+											"key": "first_name",
+											"value": "aed",
+											"description": "required",
+											"type": "text"
+										},
+										{
+											"key": "last_name",
+											"value": "elmgari",
+											"description": "required",
+											"type": "text"
+										},
+										{
+											"key": "email",
+											"value": "aed@aed.com",
+											"description": "required",
+											"type": "text"
+										},
+										{
+											"key": "password",
+											"value": "123456",
+											"description": "nullable",
+											"type": "text"
+										},
+										{
+											"key": "phone_code_id",
+											"value": "77",
+											"description": "required",
+											"type": "text"
+										},
+										{
+											"key": "mobile",
+											"value": "595583239",
+											"description": "required",
+											"type": "text"
+										},
+										{
+											"key": "profile_image",
+											"description": "nullable",
+											"type": "file",
+											"src": []
+										}
+									]
+								},
+								"url": {
+									"raw": "{{base_url}}/{{base_version}}/user/update_information",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"{{base_version}}",
+										"user",
+										"update_information"
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Host",
+									"value": "localhost:8000"
+								},
+								{
+									"key": "Connection",
+									"value": "close"
+								},
+								{
+									"key": "X-Powered-By",
+									"value": "PHP/8.3.9"
+								},
+								{
+									"key": "Cache-Control",
+									"value": "no-cache, private"
+								},
+								{
+									"key": "Date",
+									"value": "Mon, 12 Aug 2024 21:14:31 GMT"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								},
+								{
+									"key": "X-RateLimit-Limit",
+									"value": "120"
+								},
+								{
+									"key": "X-RateLimit-Remaining",
+									"value": "118"
+								},
+								{
+									"key": "Access-Control-Allow-Origin",
+									"value": "*"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"success\": true,\n    \"data\": {\n        \"id\": 5,\n        \"first_name\": \"aed\",\n        \"last_name\": \"elmgari\",\n        \"full_name\": \"aed elmgari\",\n        \"email\": \"aed@aed.com\",\n        \"mobile\": \"595583239\",\n        \"profile_image\": \"http://localhost:8000/uploads/photos/users/members/2024-08-12/CfIvt29Ep7xjGGSL.png\",\n        \"phone_code\": {\n            \"id\": 77,\n            \"code\": \"965\",\n            \"country_id\": 85,\n            \"country_name\": \"الكويت\",\n            \"country_flag\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-11/ZVuZLnGO4xt5HXK3.png\"\n        },\n        \"country\": {\n            \"id\": 85,\n            \"name\": \"الكويت\",\n            \"flag_image\": \"http://localhost:8000/uploads/photos/countries/flags/2020-04-11/ZVuZLnGO4xt5HXK3.png\",\n            \"code\": \"KW\",\n            \"native_name\": \"الكويت\"\n        },\n        \"currency\": {\n            \"id\": 1,\n            \"name\": \"دولار أمريكي\",\n            \"iso\": \"USD\"\n        },\n        \"main_language\": \"ar\"\n    },\n    \"message\": \"Account Updated Successfully\",\n    \"status\": 200\n}"
+						}
+					]
+				},
+				{
+					"name": "send mobile activation",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{authorization}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept-Language",
+								"value": "{{Accept-Language}}",
+								"type": "text"
+							},
+							{
+								"key": "Accept-Currency",
+								"value": "{{Accept-Currency}}",
+								"description": "currency id",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "urlencoded",
+							"urlencoded": []
+						},
+						"url": {
+							"raw": "{{base_url}}/{{base_version}}/user/send_mobile_activation",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"{{base_version}}",
+								"user",
+								"send_mobile_activation"
+							]
+						}
+					},
+					"response": [
+						{
+							"name": "send mobile activation",
+							"originalRequest": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Accept-Language",
+										"value": "{{Accept-Language}}",
+										"type": "text"
+									},
+									{
+										"key": "Accept-Currency",
+										"value": "{{Accept-Currency}}",
+										"description": "currency id",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "urlencoded",
+									"urlencoded": []
+								},
+								"url": {
+									"raw": "{{base_url}}/{{base_version}}/user/send_mobile_activation",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"{{base_version}}",
+										"user",
+										"send_mobile_activation"
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Host",
+									"value": "localhost:8000"
+								},
+								{
+									"key": "Connection",
+									"value": "close"
+								},
+								{
+									"key": "X-Powered-By",
+									"value": "PHP/8.3.9"
+								},
+								{
+									"key": "Cache-Control",
+									"value": "no-cache, private"
+								},
+								{
+									"key": "Date",
+									"value": "Mon, 12 Aug 2024 21:27:02 GMT"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								},
+								{
+									"key": "X-RateLimit-Limit",
+									"value": "120"
+								},
+								{
+									"key": "X-RateLimit-Remaining",
+									"value": "119"
+								},
+								{
+									"key": "Access-Control-Allow-Origin",
+									"value": "*"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"success\": true,\n    \"data\": null,\n    \"message\": \"Activation Key Information Sent\",\n    \"status\": 200\n}"
+						}
+					]
+				},
+				{
+					"name": "check mobile activation",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{authorization}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept-Language",
+								"value": "{{Accept-Language}}",
+								"type": "text"
+							},
+							{
+								"key": "Accept-Currency",
+								"value": "{{Accept-Currency}}",
+								"description": "currency id",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "urlencoded",
+							"urlencoded": [
+								{
+									"key": "code",
+									"value": "1443",
+									"description": "required",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{base_url}}/{{base_version}}/user/check_mobile_activation",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"{{base_version}}",
+								"user",
+								"check_mobile_activation"
+							]
+						}
+					},
+					"response": [
+						{
+							"name": "check mobile activation",
+							"originalRequest": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Accept-Language",
+										"value": "{{Accept-Language}}",
+										"type": "text"
+									},
+									{
+										"key": "Accept-Currency",
+										"value": "{{Accept-Currency}}",
+										"description": "currency id",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "urlencoded",
+									"urlencoded": [
+										{
+											"key": "code",
+											"value": "1443",
+											"description": "required",
+											"type": "text"
+										}
+									]
+								},
+								"url": {
+									"raw": "{{base_url}}/{{base_version}}/user/check_mobile_activation",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"{{base_version}}",
+										"user",
+										"check_mobile_activation"
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Host",
+									"value": "localhost:8000"
+								},
+								{
+									"key": "Connection",
+									"value": "close"
+								},
+								{
+									"key": "X-Powered-By",
+									"value": "PHP/8.3.9"
+								},
+								{
+									"key": "Cache-Control",
+									"value": "no-cache, private"
+								},
+								{
+									"key": "Date",
+									"value": "Mon, 12 Aug 2024 21:29:30 GMT"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								},
+								{
+									"key": "X-RateLimit-Limit",
+									"value": "120"
+								},
+								{
+									"key": "X-RateLimit-Remaining",
+									"value": "116"
+								},
+								{
+									"key": "Access-Control-Allow-Origin",
+									"value": "*"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"success\": true,\n    \"data\": null,\n    \"message\": \"Mobile activation successfully\",\n    \"status\": 200\n}"
+						}
+					]
+				},
+				{
+					"name": "send email activation",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{authorization}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept-Language",
+								"value": "{{Accept-Language}}",
+								"type": "text"
+							},
+							{
+								"key": "Accept-Currency",
+								"value": "{{Accept-Currency}}",
+								"description": "currency id",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "urlencoded",
+							"urlencoded": []
+						},
+						"url": {
+							"raw": "{{base_url}}/{{base_version}}/user/send_email_activation",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"{{base_version}}",
+								"user",
+								"send_email_activation"
+							]
+						}
+					},
+					"response": [
+						{
+							"name": "send email activation",
+							"originalRequest": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Accept-Language",
+										"value": "{{Accept-Language}}",
+										"type": "text"
+									},
+									{
+										"key": "Accept-Currency",
+										"value": "{{Accept-Currency}}",
+										"description": "currency id",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "urlencoded",
+									"urlencoded": []
+								},
+								"url": {
+									"raw": "{{base_url}}/{{base_version}}/user/send email activation",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"{{base_version}}",
+										"user",
+										"send email activation"
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Host",
+									"value": "localhost:8000"
+								},
+								{
+									"key": "Connection",
+									"value": "close"
+								},
+								{
+									"key": "X-Powered-By",
+									"value": "PHP/8.3.9"
+								},
+								{
+									"key": "Cache-Control",
+									"value": "no-cache, private"
+								},
+								{
+									"key": "Date",
+									"value": "Mon, 12 Aug 2024 21:27:02 GMT"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								},
+								{
+									"key": "X-RateLimit-Limit",
+									"value": "120"
+								},
+								{
+									"key": "X-RateLimit-Remaining",
+									"value": "119"
+								},
+								{
+									"key": "Access-Control-Allow-Origin",
+									"value": "*"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"success\": true,\n    \"data\": null,\n    \"message\": \"Activation Key Information Sent\",\n    \"status\": 200\n}"
+						},
+						{
+							"name": "send email activation",
+							"originalRequest": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Accept-Language",
+										"value": "{{Accept-Language}}",
+										"type": "text"
+									},
+									{
+										"key": "Accept-Currency",
+										"value": "{{Accept-Currency}}",
+										"description": "currency id",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "urlencoded",
+									"urlencoded": []
+								},
+								"url": {
+									"raw": "{{base_url}}/{{base_version}}/user/send_email_activation",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"{{base_version}}",
+										"user",
+										"send_email_activation"
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Host",
+									"value": "localhost:8000"
+								},
+								{
+									"key": "Connection",
+									"value": "close"
+								},
+								{
+									"key": "X-Powered-By",
+									"value": "PHP/8.3.9"
+								},
+								{
+									"key": "Cache-Control",
+									"value": "no-cache, private"
+								},
+								{
+									"key": "Date",
+									"value": "Mon, 12 Aug 2024 21:52:01 GMT"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								},
+								{
+									"key": "X-RateLimit-Limit",
+									"value": "120"
+								},
+								{
+									"key": "X-RateLimit-Remaining",
+									"value": "119"
+								},
+								{
+									"key": "Access-Control-Allow-Origin",
+									"value": "*"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"success\": true,\n    \"data\": null,\n    \"message\": \"Activation Key Information Sent\",\n    \"status\": 200\n}"
+						}
+					]
+				},
+				{
+					"name": "check email activation",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{authorization}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept-Language",
+								"value": "{{Accept-Language}}",
+								"type": "text"
+							},
+							{
+								"key": "Accept-Currency",
+								"value": "{{Accept-Currency}}",
+								"description": "currency id",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "urlencoded",
+							"urlencoded": [
+								{
+									"key": "code",
+									"value": "6959",
+									"description": "required",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{base_url}}/{{base_version}}/user/check_email_activation",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"{{base_version}}",
+								"user",
+								"check_email_activation"
+							]
+						}
+					},
+					"response": [
+						{
+							"name": "check email activation",
+							"originalRequest": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Accept-Language",
+										"value": "{{Accept-Language}}",
+										"type": "text"
+									},
+									{
+										"key": "Accept-Currency",
+										"value": "{{Accept-Currency}}",
+										"description": "currency id",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "urlencoded",
+									"urlencoded": [
+										{
+											"key": "code",
+											"value": "6959",
+											"description": "required",
+											"type": "text"
+										}
+									]
+								},
+								"url": {
+									"raw": "{{base_url}}/{{base_version}}/user/check_email_activation",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"{{base_version}}",
+										"user",
+										"check_email_activation"
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Host",
+									"value": "localhost:8000"
+								},
+								{
+									"key": "Connection",
+									"value": "close"
+								},
+								{
+									"key": "X-Powered-By",
+									"value": "PHP/8.3.9"
+								},
+								{
+									"key": "Cache-Control",
+									"value": "no-cache, private"
+								},
+								{
+									"key": "Date",
+									"value": "Mon, 12 Aug 2024 21:53:19 GMT"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								},
+								{
+									"key": "X-RateLimit-Limit",
+									"value": "120"
+								},
+								{
+									"key": "X-RateLimit-Remaining",
+									"value": "118"
+								},
+								{
+									"key": "Access-Control-Allow-Origin",
+									"value": "*"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"success\": true,\n    \"data\": null,\n    \"message\": \"Email activated previously\",\n    \"status\": 200\n}"
+						}
+					]
+				},
+				{
+					"name": "Logout",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{authorization}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept-Language",
+								"value": "{{Accept-Language}}",
+								"type": "text"
+							},
+							{
+								"key": "Accept-Currency",
+								"value": "{{Accept-Currency}}",
+								"description": "currency id",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "urlencoded",
+							"urlencoded": []
+						},
+						"url": {
+							"raw": "{{base_url}}/{{base_version}}/user/logout",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"{{base_version}}",
+								"user",
+								"logout"
+							]
+						}
+					},
+					"response": [
+						{
+							"name": "logout",
+							"originalRequest": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Accept-Language",
+										"value": "{{Accept-Language}}",
+										"type": "text"
+									},
+									{
+										"key": "Accept-Currency",
+										"value": "{{Accept-Currency}}",
+										"description": "currency id",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "urlencoded",
+									"urlencoded": []
+								},
+								"url": {
+									"raw": "{{base_url}}/{{base_version}}/user/logout",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"{{base_version}}",
+										"user",
+										"logout"
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Host",
+									"value": "localhost:8000"
+								},
+								{
+									"key": "Connection",
+									"value": "close"
+								},
+								{
+									"key": "X-Powered-By",
+									"value": "PHP/8.3.9"
+								},
+								{
+									"key": "Cache-Control",
+									"value": "no-cache, private"
+								},
+								{
+									"key": "Date",
+									"value": "Mon, 12 Aug 2024 22:01:14 GMT"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								},
+								{
+									"key": "X-RateLimit-Limit",
+									"value": "120"
+								},
+								{
+									"key": "X-RateLimit-Remaining",
+									"value": "119"
+								},
+								{
+									"key": "Access-Control-Allow-Origin",
+									"value": "*"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"success\": true,\n    \"data\": null,\n    \"message\": \"Logout Successfully\",\n    \"status\": 200\n}"
+						}
+					]
+				}
+			]
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "http://localhost:8000/api"
+		},
+		{
+			"key": "base_version",
+			"value": "v1"
+		},
+		{
+			"key": "Accept-Language",
+			"value": "ar"
+		},
+		{
+			"key": "Accept Language is ar ,en",
+			"value": ""
+		},
+		{
+			"key": "Accept-PageSize",
+			"value": "15"
+		},
+		{
+			"key": "Accept-PageSize is limit of page data",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "Accept-Currency",
+			"value": "1",
+			"type": "string"
+		},
+		{
+			"key": "authorization",
+			"value": "eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiJ9.eyJhdWQiOiIxIiwianRpIjoiYTQ1YThiZWY2YzQ1OGNiZDExNDhjNjBmZTQxNDRjZDc3NTI2NDY5NzY5NWEwYmMzODRiZDVlMDM5ZmY3ZmU4OTk1NzdmY2FmYWM4YWZjNjUiLCJpYXQiOjE3MjM0OTUzMzguOTE1NTY2LCJuYmYiOjE3MjM0OTUzMzguOTE1NTcxLCJleHAiOjE3NTUwMzEzMzguOTAwOTU3LCJzdWIiOiI1Iiwic2NvcGVzIjpbXX0.bSvqieKewGQvfRIfJtnSNyZjR5wdLQxjikSE7S-8DHCndRRrw7qzz1uXfp8BernWQa3sTgYix_1S_LeeYDerDODwaL7Vwaa_XGONngYHly5INx0g5KVfEqSPWNEIdPYOrIUf-Y1p8WUQ8bw1RP3XvaiBsjrCT4YEuoSmWqpoz1_p8iJAG5vPVFwzgyoukd7IDdLXDRfYxYGkyXXRn06ffqILFZkMMoHhuxPSEsrF7ki0sdh09XlhXZ6uz7SHA2BGbVtfJfcmtgxPYKd8BDQdtMgVrDL4HHxyacTlbqAs393U2Z07PB-J8Y-bzFLnTh67U1rYTNEDHPjJqdSs9eeUY4tulp2DekrFTVMZzbIvXurk_d1Y79Dw7Dzm3l3UqhHs2PNV7-M8MPGnPRrsiklelZMg8hsrY4Uj-_BSBFQtKPMTZ8-Af97N5EEPOk6CnAzZowq6mcTf3QVHymnMPPn3NfbD8dDHMDSX1ls_npgw8oftLvRYgHXVciF7PB2-C09Ndu041OHEjolkv35PIRxKgiZe3XR8ySac6SNQojcWLYfMtYO0ovYFzFAHpIzlGK76YTpTuoL9hvz0iVqfCfBK-Vs0CUjctJehJqXUx6O1E2aYgmGrrzbD8GCl_JDcQ9jILhs0hO3vpqiDjtzftK-0irJgkprAcUY9a3pUg5dzYWQ",
+			"type": "default"
+		}
+	]
+}

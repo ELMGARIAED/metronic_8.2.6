@@ -1,6 +1,8 @@
 <?php
 
 use App\Http\Middleware\Admin;
+use App\Http\Middleware\IsEmailActivation;
+use App\Http\Middleware\IsMobileActivation;
 use App\Http\Middleware\Localization;
 use App\Http\Middleware\SetLocalLanguage;
 use Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse;
@@ -46,6 +48,8 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->alias([
             'admin'            => Admin::class,
             'setLocalLanguage' => SetLocalLanguage::class,
+            'IsEmailActivation' => IsEmailActivation::class,
+            'IsMobileActivation' => IsMobileActivation::class,
         ]);
         $middleware->group('web', [
             EncryptCookies::class,
