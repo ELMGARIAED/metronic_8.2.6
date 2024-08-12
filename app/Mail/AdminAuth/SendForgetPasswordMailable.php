@@ -5,8 +5,6 @@ namespace App\Mail\AdminAuth;
 use App\Models\GeneralSetting;
 use Illuminate\Bus\Queueable;
 use Illuminate\Mail\Mailable;
-use Illuminate\Mail\Mailables\Content;
-use Illuminate\Mail\Mailables\Envelope;
 use Illuminate\Queue\SerializesModels;
 
 class SendForgetPasswordMailable extends Mailable
@@ -20,16 +18,6 @@ class SendForgetPasswordMailable extends Mailable
     public function __construct($data)
     {
         $this->data = $data;
-    }
-
-    /**
-     * Get the message envelope.
-     */
-    public function envelope(): Envelope
-    {
-        return new Envelope(
-            subject: 'Send Forget Password Mailable',
-        );
     }
 
     /**

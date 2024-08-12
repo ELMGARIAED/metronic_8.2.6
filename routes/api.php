@@ -32,4 +32,13 @@ Route::group(['namespace' => 'API\V1', 'prefix' => '/v1/'], static function () {
 
     //contact_us
     Route::post('/contact_us', 'ContactUsController@contact_us');
+
+    // Authentication APIs
+    Route::prefix('auth')->group(function () {
+        Route::post('/register', 'AuthController@register');
+        Route::post('/login', 'AuthController@login');
+        Route::post('/forget_password', 'AuthController@forget_password');
+        Route::post('/check_forget_code', 'AuthController@check_forget_code');
+        Route::post('/reset_password', 'AuthController@reset_password');
+    });
 });

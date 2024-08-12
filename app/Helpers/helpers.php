@@ -5,6 +5,7 @@ use Carbon\Carbon;
 use Illuminate\Contracts\Translation\Translator;
 use Illuminate\Foundation\Application;
 use Illuminate\Support\Facades\App;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Lang;
 use Illuminate\Support\Facades\Request;
 use Illuminate\Support\Facades\Storage;
@@ -142,6 +143,7 @@ function direction(string|null $dot = null): string
     }
     return '';
 }
+
 /**
  * Helper function to find  translator words
  * @param $group
@@ -234,6 +236,32 @@ function currentApiPageSize(): int|array|string
 }
 
 /**
+ * Helper function to return language api
+ * @return int|array|string
+ */
+function currentApiLanguage(): int|array|string
+{
+    return (string)Request::header('Accept-Language', 'en');
+}
+
+/**
+ * Helper function to return currency api
+ * @return int|array|string
+ */
+function currentApiCurrency(): int|array|string
+{
+    if (Auth::guard('api')->check()) {
+        $currency_id = request()->header('Accept-Currency') ?? Auth::guard('api')->user()->currency_id;
+        \App\Models\User::query()->where('id', Auth::guard('api')->user()->id)->update([
+            'currency_id' => $currency_id,
+        ]);
+    } else {
+        $currency_id = (int)Request::header('Accept-Currency', 1) ?? 1;
+    }
+    return $currency_id;
+}
+
+/**
  * upload images function
  * @param $name
  * @param $path
@@ -259,6 +287,7 @@ function extracted_image($name, $path, $file, $ImageName): false|string
         return false;
     }
 }
+
 /**
  * upload image from file
  * @param $file

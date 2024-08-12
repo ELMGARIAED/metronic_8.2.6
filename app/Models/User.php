@@ -13,6 +13,7 @@ use Laravel\Passport\HasApiTokens;
 
 /**
  * @property mixed $main_language
+ * @property mixed $status
  */
 class User extends Authenticatable
 {
@@ -71,10 +72,10 @@ class User extends Authenticatable
     {
         if ($this->mobile == null || $this->mobile == 0 || trim($this->mobile) == '') {
             $this->mobile = '-';
-        } else if ($this->phoneCode == null) {
+        } else if ($this->phone_code == null) {
             return $this->mobile;
         } else {
-            return $this->phoneCode->code . '' . $this->mobile;
+            return $this->phone_code->code . '' . $this->mobile;
         }
         return '-';
     }
@@ -133,7 +134,7 @@ class User extends Authenticatable
      * Phone code related to user
      * @return BelongsTo
      */
-    public function phoneCode(): belongsTo
+    public function phone_code(): belongsTo
     {
         return $this->belongsTo(CountryPhoneCode::class);
     }
