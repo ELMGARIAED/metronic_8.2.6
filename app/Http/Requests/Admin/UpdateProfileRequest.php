@@ -30,7 +30,7 @@ use Illuminate\Validation\Rule;
     {
         $data = $this->all();
         $this->email_validation = ['required', 'email', Rule::unique('users', 'email')->where(function ($query) use ($data) {
-            return $query->where('role_id','!=', 2)->where('id', '!=', $data['id']);
+            return $query->whereNotIn('role_id', [2,3])->where('id', '!=', $data['id']);
         })];
 
         $this->getInputSource()->replace($data);

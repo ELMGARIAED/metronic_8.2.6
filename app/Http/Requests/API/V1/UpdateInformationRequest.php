@@ -35,10 +35,10 @@ use Illuminate\Validation\Rule;
         $data['mobile'] = (integer)convert_numbers_to_english(@$data['mobile']);
         $data['email'] = strtolower(@$data['email']);
         $this->email_validation = ['required', 'email', Rule::unique('users', 'email')->where(function ($query) use ($data) {
-            return $query->where('role_id', '=', 2)->where('id', '!=', Auth::guard('api')->user()->id);
+            return $query->whereIn('role_id', [2,3])->where('id', '!=', Auth::guard('api')->user()->id);
         })];
         $this->mobile_validation = ['required', 'numeric', 'digits_between:7,12', Rule::unique('users')->where(function ($query) {
-            return $query->where('phone_code_id', $this['phone_code_id'])->where('role_id', '=', 2)->where('id', '!=', Auth::guard('api')->user()->id);
+            return $query->where('phone_code_id', $this['phone_code_id'])->whereIn('role_id', [2,3])->where('id', '!=', Auth::guard('api')->user()->id);
         })];
         $this->getInputSource()->replace($data);
         return parent::getValidatorInstance();

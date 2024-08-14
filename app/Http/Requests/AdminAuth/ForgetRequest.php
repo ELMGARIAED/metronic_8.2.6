@@ -25,7 +25,7 @@ class ForgetRequest extends FormRequest
     {
         return [
             'email' => ['required', 'email', Rule::exists('users', 'email')->where(function ($query) {
-                return $query->where('role_id', '!=', 2);
+                return $query->whereNotIn('role_id', [2,3]);
             })],
         ];
     }

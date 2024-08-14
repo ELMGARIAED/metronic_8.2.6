@@ -171,4 +171,22 @@ Route::group(['namespace' => 'Admin'], function () {
         Route::post('/activate', 'AdminContactsController@activate')->name('admin_contacts.activate');
     });
 
+    // users
+    Route::group(['prefix' => 'users'], function () {
+
+        // permissions
+        Route::group(['prefix' => 'permissions'], function () {
+            Route::get('/', 'PermissionsController@index')->name('users.permissions.index');
+            Route::get('/load', 'PermissionsController@load')->name('users.permissions.load');
+            Route::post('/delete', 'PermissionsController@destroy')->name('users.permissions.destroy');
+            Route::post('/disable', 'PermissionsController@disable')->name('users.permissions.disable');
+            Route::post('/activate', 'PermissionsController@activate')->name('users.permissions.activate');
+            Route::get('/create', 'PermissionsController@create')->name('users.permissions.create');
+            Route::post('/store', 'PermissionsController@store')->name('users.permissions.store');
+            Route::get('/edit/{id}', 'PermissionsController@edit')->name('users.permissions.edit');
+            Route::post('/update', 'PermissionsController@update')->name('users.permissions.update');
+        });
+
+    });
+
 });

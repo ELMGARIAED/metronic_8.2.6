@@ -41,7 +41,7 @@ class ProfileController extends Controller
             $request['mobile'] = (string)$request['mobile'];
             $request->validate([
                 'mobile' => ['required', 'numeric', Rule::unique('users', 'mobile')->where(function ($query) use ($request) {
-                    return $query->where('role_id','!=', 2)->where('id', '!=', $request->get('id'));
+                    return $query->whereNotIn('role_id', [2,3])->where('id', '!=', $request->get('id'));
                 })],
             ], [
                 'mobile.unique' => admin('Mobile is exist'),
