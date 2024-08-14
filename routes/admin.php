@@ -187,6 +187,19 @@ Route::group(['namespace' => 'Admin'], function () {
             Route::post('/update', 'PermissionsController@update')->name('users.permissions.update');
         });
 
+        // roles
+        Route::group(['prefix' => 'roles'], function () {
+            Route::get('/', 'RolesController@index')->name('users.roles.index');
+            Route::get('/load', 'RolesController@load')->name('users.roles.load');
+            Route::post('/delete', 'RolesController@destroy')->name('users.roles.destroy');
+            Route::post('/disable', 'RolesController@disable')->name('users.roles.disable');
+            Route::post('/activate', 'RolesController@activate')->name('users.roles.activate');
+            Route::get('/create', 'RolesController@create')->name('users.roles.create');
+            Route::post('/store', 'RolesController@store')->name('users.roles.store');
+            Route::get('/edit/{id}', 'RolesController@edit')->name('users.roles.edit');
+            Route::post('/update', 'RolesController@update')->name('users.roles.update');
+        });
+
     });
 
 });
