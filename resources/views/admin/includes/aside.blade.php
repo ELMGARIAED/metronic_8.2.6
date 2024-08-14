@@ -68,26 +68,29 @@
                     </div>
                     <!--end:Menu item-->
                     <!--begin:Menu item-->
-                    <div data-kt-menu-trigger="click" class="menu-item menu-accordion">
-                        <!--begin:Menu link-->
-                        <a class="menu-link {{ Request::segment(2) === 'countries' || Request::segment(2) === 'cities' ? 'active' : '' }}"
-                           href="{{route('admin.countries.index')}}">
+                    @if (auth()->user()->hasPermission('show_countries'))
+                        <div data-kt-menu-trigger="click" class="menu-item menu-accordion">
+                            <!--begin:Menu link-->
+                            <a class="menu-link {{ Request::segment(2) === 'countries' || Request::segment(2) === 'cities' ? 'active' : '' }}"
+                               href="{{route('admin.countries.index')}}">
 															<span class="menu-icon">
 													<i class="ki-duotone ki-flag fs-2">
 														<span class="path1"></span>
 														<span class="path2"></span>
 													</i>
 												</span>
-                            <span class="menu-title">{{admin('Countries Management')}}</span>
-                        </a>
-                        <!--end:Menu link-->
-                    </div>
+                                <span class="menu-title">{{admin('Countries Management')}}</span>
+                            </a>
+                            <!--end:Menu link-->
+                        </div>
+                    @endif
                     <!--end:Menu item-->
                     <!--begin:Menu item-->
-                    <div data-kt-menu-trigger="click" class="menu-item menu-accordion">
-                        <!--begin:Menu link-->
-                        <a class="menu-link {{ Request::segment(2) === 'categories' || Request::segment(2) === 'sub_categories'|| Request::segment(2) === 'extra_sub_categories' ? 'active' : '' }}"
-                           href="{{route('admin.categories.index')}}">
+                    @if (auth()->user()->hasPermission('show_categories'))
+                        <div data-kt-menu-trigger="click" class="menu-item menu-accordion">
+                            <!--begin:Menu link-->
+                            <a class="menu-link {{ Request::segment(2) === 'categories' || Request::segment(2) === 'sub_categories'|| Request::segment(2) === 'extra_sub_categories' ? 'active' : '' }}"
+                               href="{{route('admin.categories.index')}}">
 															<span class="menu-icon">
 													<i class="ki-duotone ki-tag fs-2">
 														<span class="path1"></span>
@@ -95,31 +98,36 @@
 														<span class="path3"></span>
 													</i>
 												</span>
-                            <span class="menu-title">{{admin('Categories Management')}}</span>
-                        </a>
-                        <!--end:Menu link-->
-                    </div>
+                                <span class="menu-title">{{admin('Categories Management')}}</span>
+                            </a>
+                            <!--end:Menu link-->
+                        </div>
+                    @endif
                     <!--end:Menu item-->
                     <!--begin:Menu item-->
-                    <div data-kt-menu-trigger="click" class="menu-item menu-accordion">
-                        <!--begin:Menu link-->
-                        <a class="menu-link {{ Request::segment(2) === 'admin_contacts' ? 'active' : '' }}"
-                           href="{{route('admin.admin_contacts.index')}}">
+                    @if (auth()->user()->hasPermission('show_admin_contacts'))
+                        <div data-kt-menu-trigger="click" class="menu-item menu-accordion">
+                            <!--begin:Menu link-->
+                            <a class="menu-link {{ Request::segment(2) === 'admin_contacts' ? 'active' : '' }}"
+                               href="{{route('admin.admin_contacts.index')}}">
 															<span class="menu-icon">
 													<i class="ki-duotone ki-phone fs-2">
 														<span class="path1"></span>
 														<span class="path2"></span>
 													</i>
 												</span>
-                            <span class="menu-title">{{admin('Admin Contacts Management')}}</span>
-                        </a>
-                        <!--end:Menu link-->
-                    </div>
+                                <span class="menu-title">{{admin('Admin Contacts Management')}}</span>
+                            </a>
+                            <!--end:Menu link-->
+                        </div>
+                    @endif
                     <!--end:Menu item-->
                     <!--begin:Menu item-->
-                    <div data-kt-menu-trigger="click" class="menu-item menu-accordion {{ Request::segment(3) === 'pages' ? 'hover show' : '' }}">
-                        <!--begin:Menu link-->
-                        <span class="menu-link {{ Request::segment(3) === 'pages' ? 'active' : '' }}">
+                    @if (auth()->user()->hasPermission('show_pages'))
+                        <div data-kt-menu-trigger="click"
+                             class="menu-item menu-accordion {{ Request::segment(3) === 'pages' ? 'hover show' : '' }}">
+                            <!--begin:Menu link-->
+                            <span class="menu-link {{ Request::segment(3) === 'pages' ? 'active' : '' }}">
 												<span class="menu-icon">
                                                     <i class="ki-duotone ki-triangle fs-2">
                                                         <span class="path1"></span>
@@ -130,34 +138,37 @@
 												<span class="menu-title">{{admin('Static Pages')}}</span>
 												<span class="menu-arrow"></span>
 											</span>
-                        <!--end:Menu link-->
-                        <!--begin:Menu sub-->
-                        <div class="menu-sub menu-sub-accordion">
-                            @php  $pages = \App\Models\Page::query()->get();@endphp
-                            @forelse($pages as $page)
-                                <!--begin:Menu item-->
-                                <div class="menu-item">
-                                    <!--begin:Menu link-->
-                                    <a class="menu-link" href="{{route('admin.settings.pages.edit',$page->id)}}">
+                            <!--end:Menu link-->
+                            <!--begin:Menu sub-->
+                            <div class="menu-sub menu-sub-accordion">
+                                @php  $pages = \App\Models\Page::query()->get();@endphp
+                                @forelse($pages as $page)
+                                    <!--begin:Menu item-->
+                                    <div class="menu-item">
+                                        <!--begin:Menu link-->
+                                        <a class="menu-link" href="{{route('admin.settings.pages.edit',$page->id)}}">
 														<span class="menu-bullet">
 															<span class="bullet bullet-dot"></span>
 														</span>
-                                        <span class="menu-title">{{$page->name}}</span>
-                                    </a>
-                                    <!--end:Menu link-->
-                                </div>
-                                <!--end:Menu item-->
-                            @empty
-                            @endforelse
+                                            <span class="menu-title">{{$page->name}}</span>
+                                        </a>
+                                        <!--end:Menu link-->
+                                    </div>
+                                    <!--end:Menu item-->
+                                @empty
+                                @endforelse
 
+                            </div>
+                            <!--end:Menu sub-->
                         </div>
-                        <!--end:Menu sub-->
-                    </div>
+                    @endif
                     <!--end:Menu item-->
                     <!--begin:Menu item-->
-                    <div data-kt-menu-trigger="click" class="menu-item menu-accordion {{ Request::segment(2) === 'users' ? 'hover show' : '' }}">
-                        <!--begin:Menu link-->
-                        <span class="menu-link {{ Request::segment(2) === 'users' ? 'active' : '' }}">
+                    @if (auth()->user()->hasPermission('show_permissions') || auth()->user()->hasPermission('show_roles') || auth()->user()->hasPermission('show_admin_users') || auth()->user()->hasPermission('show_members'))
+                        <div data-kt-menu-trigger="click"
+                             class="menu-item menu-accordion {{ Request::segment(2) === 'users' ? 'hover show' : '' }}">
+                            <!--begin:Menu link-->
+                            <span class="menu-link {{ Request::segment(2) === 'users' ? 'active' : '' }}">
 												<span class="menu-icon">
                                                     <i class="ki-duotone ki-address-book fs-2">
                                                         <span class="path1"></span>
@@ -168,60 +179,69 @@
 												<span class="menu-title">{{admin('Users Management')}}</span>
 												<span class="menu-arrow"></span>
 											</span>
-                        <!--end:Menu link-->
-                        <!--begin:Menu sub-->
-                        <div class="menu-sub menu-sub-accordion">
-                            <!--begin:Menu item-->
-                            <div class="menu-item">
-                                <!--begin:Menu link-->
-                                <a class="menu-link" href="{{route('admin.users.permissions.index')}}">
-														<span class="menu-bullet">
-															<span class="bullet bullet-dot"></span>
-														</span>
-                                    <span class="menu-title">{{admin('Permissions')}}</span>
-                                </a>
-                                <!--end:Menu link-->
+                            <!--end:Menu link-->
+                            <!--begin:Menu sub-->
+                            <div class="menu-sub menu-sub-accordion">
+                                <!--begin:Menu item-->
+                                @if (auth()->user()->hasPermission('show_permissions'))
+                                    <div class="menu-item">
+                                        <!--begin:Menu link-->
+                                        <a class="menu-link" href="{{route('admin.users.permissions.index')}}">
+                            <span class="menu-bullet">
+                                <span class="bullet bullet-dot"></span>
+                            </span>
+                                            <span class="menu-title">{{admin('Permissions')}}</span>
+                                        </a>
+                                        <!--end:Menu link-->
+                                    </div>
+                                @endif
+                                <!--end:Menu item-->
+                                <!--begin:Menu item-->
+                                @if (auth()->user()->hasPermission('show_roles'))
+                                <div class="menu-item">
+                                    <!--begin:Menu link-->
+                                    <a class="menu-link" href="{{route('admin.users.roles.index')}}">
+                            <span class="menu-bullet">
+                                <span class="bullet bullet-dot"></span>
+                            </span>
+                                        <span class="menu-title">{{admin('Roles')}}</span>
+                                    </a>
+                                    <!--end:Menu link-->
+                                </div>
+                                @endif
+                                <!--end:Menu item-->
+                                <!--begin:Menu item-->
+                                @if (auth()->user()->hasPermission('show_admin_users'))
+                                <div class="menu-item">
+                                    <!--begin:Menu link-->
+                                    <a class="menu-link" href="{{route('admin.users.admins.index')}}">
+                            <span class="menu-bullet">
+                                <span class="bullet bullet-dot"></span>
+                            </span>
+                                        <span class="menu-title">{{admin('Admin Users')}}</span>
+                                    </a>
+                                    <!--end:Menu link-->
+                                </div>
+                                @endif
+                                <!--end:Menu item-->
+                                <!--begin:Menu item-->
+                                @if (auth()->user()->hasPermission('show_members'))
+                                <div class="menu-item">
+                                    <!--begin:Menu link-->
+                                    <a class="menu-link" href="{{route('admin.users.members.index')}}">
+                            <span class="menu-bullet">
+                                <span class="bullet bullet-dot"></span>
+                            </span>
+                                        <span class="menu-title">{{admin('Members')}}</span>
+                                    </a>
+                                    <!--end:Menu link-->
+                                </div>
+                                @endif
+                                <!--end:Menu item-->
                             </div>
-                            <!--end:Menu item-->
-                            <!--begin:Menu item-->
-                            <div class="menu-item">
-                                <!--begin:Menu link-->
-                                <a class="menu-link" href="{{route('admin.users.roles.index')}}">
-														<span class="menu-bullet">
-															<span class="bullet bullet-dot"></span>
-														</span>
-                                    <span class="menu-title">{{admin('Roles')}}</span>
-                                </a>
-                                <!--end:Menu link-->
-                            </div>
-                            <!--end:Menu item-->
-                            <!--begin:Menu item-->
-                            <div class="menu-item">
-                                <!--begin:Menu link-->
-                                <a class="menu-link" href="{{route('admin.users.admins.index')}}">
-														<span class="menu-bullet">
-															<span class="bullet bullet-dot"></span>
-														</span>
-                                    <span class="menu-title">{{admin('Admin Users')}}</span>
-                                </a>
-                                <!--end:Menu link-->
-                            </div>
-                            <!--end:Menu item-->
-                            <!--begin:Menu item-->
-                            <div class="menu-item">
-                                <!--begin:Menu link-->
-                                <a class="menu-link" href="{{route('admin.users.members.index')}}">
-														<span class="menu-bullet">
-															<span class="bullet bullet-dot"></span>
-														</span>
-                                    <span class="menu-title">{{admin('Members')}}</span>
-                                </a>
-                                <!--end:Menu link-->
-                            </div>
-                            <!--end:Menu item-->
+                            <!--end:Menu sub-->
                         </div>
-                        <!--end:Menu sub-->
-                    </div>
+                    @endif
                     <!--end:Menu item-->
                 </div>
                 <!--end::Menu-->

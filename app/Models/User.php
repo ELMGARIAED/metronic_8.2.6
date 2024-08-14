@@ -44,6 +44,16 @@ class User extends Authenticatable
         'full_name', 'full_mobile_number', 'status_name',
     ];
 
+    public function hasPermission($permissionKey): bool
+    {
+        if ($this->role_id === 1) return true;
+        return $this->role()
+            ->whereHas('permissions', function ($query) use ($permissionKey) {
+                $query->where('key', $permissionKey);
+            })
+            ->exists();
+    }
+
     /**
      * set language function
      * @return void

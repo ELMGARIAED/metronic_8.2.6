@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Middleware\Admin;
+use App\Http\Middleware\CheckPermission;
 use App\Http\Middleware\IsEmailActivation;
 use App\Http\Middleware\IsMobileActivation;
 use App\Http\Middleware\Localization;
@@ -50,6 +51,7 @@ return Application::configure(basePath: dirname(__DIR__))
             'setLocalLanguage' => SetLocalLanguage::class,
             'IsEmailActivation' => IsEmailActivation::class,
             'IsMobileActivation' => IsMobileActivation::class,
+            'permission' => CheckPermission::class,
         ]);
         $middleware->group('web', [
             EncryptCookies::class,

@@ -25,8 +25,8 @@ Route::group(['namespace' => 'Admin'], function () {
     })->name('404');
 
     //profile
-    Route::get('/profile/{user_id}', 'ProfileController@edit')->name('profile.edit');
-    Route::post('/profile/update', 'ProfileController@update')->name('profile.update');
+    Route::get('/profile/{user_id}', 'ProfileController@edit')->name('profile.edit')->middleware('permission:show_profile');
+    Route::post('/profile/update', 'ProfileController@update')->name('profile.update')->middleware('permission:edit_profile');;
 
     //common
     Route::group(['prefix' => 'common'], function () {

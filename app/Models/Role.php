@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Support\Facades\App;
 
@@ -57,11 +58,11 @@ class Role extends Model
 
     /**
      * All permissions related to Role
-     * @return HasMany
+     * @return belongsToMany
      */
-    public function permissions(): HasMany
+    public function permissions(): belongsToMany
     {
-        return $this->hasMany(RolePermission::class, 'role_id', 'id');
+        return $this->belongsToMany(Permission::class, 'role_permissions');
     }
 
     /**
