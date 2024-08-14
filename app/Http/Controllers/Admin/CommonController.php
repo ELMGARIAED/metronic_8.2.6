@@ -7,6 +7,7 @@ use App\Models\Continent;
 use App\Models\Country;
 use App\Models\CountryPhoneCode;
 use App\Models\Currency;
+use App\Models\Role;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 
@@ -133,6 +134,26 @@ class CommonController extends Controller
         if ($search) {
             $query = $query->where(function ($query) use ($search) {
                 return $query->whereRaw('lower(code) like (?)', ["%{$search}%"])
+                    ->orwhereRaw('lower(id) like (?)', ["%{$search}%"]);
+            });
+        }
+        $data = $query->paginate(25);
+        return response()->json(['items' => $data->toArray()['data'], 'pagination' => $data->nextPageUrl() ? true : false]);
+    }
+
+    /**
+     * load all admin roles
+     * @param Request $request
+     * @return JsonResponse
+     */
+    public function loadAdminRoles(Request $request)
+    {
+        $query = Role::query()->where('id','>',3)->where('status', 'active');
+        $search = strtolower($request->get('search', false));
+        if ($search) {
+            $query = $query->where(function ($query) use ($search) {
+                return $query->whereRaw('lower(en_name) like (?)', ["%{$search}%"])
+                    ->orwhereRaw('lower(ar_name) like (?)', ["%{$search}%"])
                     ->orwhereRaw('lower(id) like (?)', ["%{$search}%"]);
             });
         }

@@ -240,4 +240,12 @@ return [
     'roles' => 'الأدوار',
     'admin_users' => 'مستخدمي لوحة التحكم',
     'members' => 'مستخدمي التطبيق',
+    'Admin Users' => 'مستخدمي لوحة التحكم',
+    'Members' => 'مستخدمي التطبيق',
+    'Admin Users Management' => 'إدارة مستخدمي لوحة التحكم',
+    'Role' => 'الدور',
+    'Start Date' => 'تاريخ البداية',
+    'End Date' => 'تاريخ النهاية',
+    'Members Management' => 'إدارة مستخدمي التطبيق',
+    'Role is required' => 'الدور مطلوب',
 ];

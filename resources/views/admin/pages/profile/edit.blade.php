@@ -209,7 +209,7 @@
                                         <select name="phone_code_id" id="phone_code_id" aria-label="{{admin('Choose')}}" data-control="select2" data-placeholder="{{admin('Choose')}}" class="form-select form-select-solid form-select-lg">
                                             <option value="{{$data->phone_code_id}}"
                                                     selected="selected">{{$data->phone_code_id}}
-                                                - {{$data->phoneCode->code}}</option>
+                                                - {{$data->phone_code->code}}</option>
                                         </select>
                                         <!--end::Input-->
                                     </div>

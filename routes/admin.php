@@ -36,6 +36,7 @@ Route::group(['namespace' => 'Admin'], function () {
         Route::get('/loadCountriesAll', 'CommonController@loadCountriesAll')->name('loadCountriesAll');
         Route::get('/loadPhoneCodes', 'CommonController@loadPhoneCodes')->name('loadPhoneCodes');
         Route::get('/loadPhoneCodesAll', 'CommonController@loadPhoneCodes')->name('loadPhoneCodesAll');
+        Route::get('/loadAdminRoles', 'CommonController@loadAdminRoles')->name('loadAdminRoles');
     });
 
     // settings
@@ -198,6 +199,32 @@ Route::group(['namespace' => 'Admin'], function () {
             Route::post('/store', 'RolesController@store')->name('users.roles.store');
             Route::get('/edit/{id}', 'RolesController@edit')->name('users.roles.edit');
             Route::post('/update', 'RolesController@update')->name('users.roles.update');
+        });
+
+        // admins
+        Route::group(['prefix' => 'admins'], function () {
+            Route::get('/', 'AdminUsersController@index')->name('users.admins.index');
+            Route::get('/load', 'AdminUsersController@load')->name('users.admins.load');
+            Route::post('/delete', 'AdminUsersController@destroy')->name('users.admins.destroy');
+            Route::post('/disable', 'AdminUsersController@disable')->name('users.admins.disable');
+            Route::post('/activate', 'AdminUsersController@activate')->name('users.admins.activate');
+            Route::get('/create', 'AdminUsersController@create')->name('users.admins.create');
+            Route::post('/store', 'AdminUsersController@store')->name('users.admins.store');
+            Route::get('/edit/{id}', 'AdminUsersController@edit')->name('users.admins.edit');
+            Route::post('/update', 'AdminUsersController@update')->name('users.admins.update');
+        });
+
+        // members
+        Route::group(['prefix' => 'members'], function () {
+            Route::get('/', 'MemberController@index')->name('users.members.index');
+            Route::get('/load', 'MemberController@load')->name('users.members.load');
+            Route::post('/delete', 'MemberController@destroy')->name('users.members.destroy');
+            Route::post('/disable', 'MemberController@disable')->name('users.members.disable');
+            Route::post('/activate', 'MemberController@activate')->name('users.members.activate');
+            Route::get('/create', 'MemberController@create')->name('users.members.create');
+            Route::post('/store', 'MemberController@store')->name('users.members.store');
+            Route::get('/edit/{id}', 'MemberController@edit')->name('users.members.edit');
+            Route::post('/update', 'MemberController@update')->name('users.members.update');
         });
 
     });
