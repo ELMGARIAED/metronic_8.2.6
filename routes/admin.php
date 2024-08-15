@@ -97,16 +97,16 @@ Route::group(['namespace' => 'Admin'], function () {
 
     // countries
     Route::group(['prefix' => 'countries'], function () {
-        Route::get('/', 'CountriesController@index')->name('countries.index');
-        Route::get('/load', 'CountriesController@load')->name('countries.load');
-        Route::post('/delete', 'CountriesController@destroy')->name('countries.destroy');
+        Route::get('/', 'CountriesController@index')->name('countries.index')->middleware('permission:show_countries');
+        Route::get('/load', 'CountriesController@load')->name('countries.load')->middleware('permission:show_countries');
+        Route::post('/delete', 'CountriesController@destroy')->name('countries.destroy')->middleware('permission:delete_countries');
         Route::post('/phoneCode/delete', 'CountriesController@destroyPhoneCode')->name('countries.destroyPhoneCode');
-        Route::post('/disable', 'CountriesController@disable')->name('countries.disable');
-        Route::post('/activate', 'CountriesController@activate')->name('countries.activate');
-        Route::get('/create', 'CountriesController@create')->name('countries.create');
-        Route::post('/store', 'CountriesController@store')->name('countries.store');
-        Route::get('/edit/{id}', 'CountriesController@edit')->name('countries.edit');
-        Route::post('/update', 'CountriesController@update')->name('countries.update');
+        Route::post('/disable', 'CountriesController@disable')->name('countries.disable')->middleware('permission:disable_countries');
+        Route::post('/activate', 'CountriesController@activate')->name('countries.activate')->middleware('permission:activate_countries');
+        Route::get('/create', 'CountriesController@create')->name('countries.create')->middleware('permission:add_countries');
+        Route::post('/store', 'CountriesController@store')->name('countries.store')->middleware('permission:add_countries');
+        Route::get('/edit/{id}', 'CountriesController@edit')->name('countries.edit')->middleware('permission:edit_countries');
+        Route::post('/update', 'CountriesController@update')->name('countries.update')->middleware('permission:edit_countries');
     });
 
     // cities
