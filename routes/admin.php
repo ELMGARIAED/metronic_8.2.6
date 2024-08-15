@@ -176,15 +176,15 @@ Route::group(['namespace' => 'Admin'], function () {
 
         // permissions
         Route::group(['prefix' => 'permissions'], function () {
-            Route::get('/', 'PermissionsController@index')->name('users.permissions.index');
-            Route::get('/load', 'PermissionsController@load')->name('users.permissions.load');
-            Route::post('/delete', 'PermissionsController@destroy')->name('users.permissions.destroy');
-            Route::post('/disable', 'PermissionsController@disable')->name('users.permissions.disable');
-            Route::post('/activate', 'PermissionsController@activate')->name('users.permissions.activate');
-            Route::get('/create', 'PermissionsController@create')->name('users.permissions.create');
-            Route::post('/store', 'PermissionsController@store')->name('users.permissions.store');
-            Route::get('/edit/{id}', 'PermissionsController@edit')->name('users.permissions.edit');
-            Route::post('/update', 'PermissionsController@update')->name('users.permissions.update');
+            Route::get('/', 'PermissionsController@index')->name('users.permissions.index')->middleware('permission:show_permissions');
+            Route::get('/load', 'PermissionsController@load')->name('users.permissions.load')->middleware('permission:show_permissions');
+            Route::post('/delete', 'PermissionsController@destroy')->name('users.permissions.destroy')->middleware('permission:delete_permissions');
+            Route::post('/disable', 'PermissionsController@disable')->name('users.permissions.disable')->middleware('permission:disable_permissions');
+            Route::post('/activate', 'PermissionsController@activate')->name('users.permissions.activate')->middleware('permission:activate_permissions');
+            Route::get('/create', 'PermissionsController@create')->name('users.permissions.create')->middleware('permission:add_permissions');
+            Route::post('/store', 'PermissionsController@store')->name('users.permissions.store')->middleware('permission:add_permissions');
+            Route::get('/edit/{id}', 'PermissionsController@edit')->name('users.permissions.edit')->middleware('permission:edit_permissions');
+            Route::post('/update', 'PermissionsController@update')->name('users.permissions.update')->middleware('permission:edit_permissions');
         });
 
         // roles
