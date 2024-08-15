@@ -111,16 +111,15 @@ Route::group(['namespace' => 'Admin'], function () {
 
     // cities
     Route::group(['prefix' => 'cities'], function () {
-        Route::get('/{country_id}', 'CitiesController@index')->name('cities.index');
-        Route::get('/{country_id}/load', 'CitiesController@load')->name('cities.load');
-        Route::post('/{country_id}/delete', 'CitiesController@destroy')->name('cities.destroy');
-        Route::post('/{country_id}/disable', 'CitiesController@disable')->name('cities.disable');
-        Route::post('/{country_id}/activate', 'CitiesController@activate')->name('cities.activate');
-        Route::get('/{country_id}/create', 'CitiesController@create')->name('cities.create');
-        Route::post('/{country_id}/store', 'CitiesController@store')->name('cities.store');
-        Route::get('/{country_id}/edit/{id}', 'CitiesController@edit')->name('cities.edit');
-        Route::post('/{country_id}/update', 'CitiesController@update')->name('cities.update');
-        Route::post('/{country_id}/delete_image', 'CitiesController@delete_image')->name('cities.delete_image');
+        Route::get('/{country_id}', 'CitiesController@index')->name('cities.index')->middleware('permission:show_cities');
+        Route::get('/{country_id}/load', 'CitiesController@load')->name('cities.load')->middleware('permission:show_cities');
+        Route::post('/{country_id}/delete', 'CitiesController@destroy')->name('cities.destroy')->middleware('permission:delete_cities');
+        Route::post('/{country_id}/disable', 'CitiesController@disable')->name('cities.disable')->middleware('permission:disable_cities');
+        Route::post('/{country_id}/activate', 'CitiesController@activate')->name('cities.activate')->middleware('permission:activate_cities');
+        Route::get('/{country_id}/create', 'CitiesController@create')->name('cities.create')->middleware('permission:add_cities');
+        Route::post('/{country_id}/store', 'CitiesController@store')->name('cities.store')->middleware('permission:add_cities');
+        Route::get('/{country_id}/edit/{id}', 'CitiesController@edit')->name('cities.edit')->middleware('permission:edit_cities');
+        Route::post('/{country_id}/update', 'CitiesController@update')->name('cities.update')->middleware('permission:edit_cities');
     });
 
    // categories
