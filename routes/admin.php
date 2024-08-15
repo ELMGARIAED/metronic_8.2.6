@@ -69,15 +69,15 @@ Route::group(['namespace' => 'Admin'], function () {
 
         // faqs
         Route::group(['prefix' => 'faqs'], function () {
-            Route::get('/', 'FaqsController@index')->name('settings.faqs.index');
-            Route::get('/load', 'FaqsController@load')->name('settings.faqs.load');
-            Route::post('/delete', 'FaqsController@destroy')->name('settings.faqs.destroy');
-            Route::post('/disable', 'FaqsController@disable')->name('settings.faqs.disable');
-            Route::post('/activate', 'FaqsController@activate')->name('settings.faqs.activate');
-            Route::get('/create', 'FaqsController@create')->name('settings.faqs.create');
-            Route::post('/store', 'FaqsController@store')->name('settings.faqs.store');
-            Route::get('/edit/{id}', 'FaqsController@edit')->name('settings.faqs.edit');
-            Route::post('/update', 'FaqsController@update')->name('settings.faqs.update');
+            Route::get('/', 'FaqsController@index')->name('settings.faqs.index')->middleware('permission:show_faqs');
+            Route::get('/load', 'FaqsController@load')->name('settings.faqs.load')->middleware('permission:show_faqs');
+            Route::post('/delete', 'FaqsController@destroy')->name('settings.faqs.destroy')->middleware('permission:delete_faqs');
+            Route::post('/disable', 'FaqsController@disable')->name('settings.faqs.disable')->middleware('permission:disable_faqs');
+            Route::post('/activate', 'FaqsController@activate')->name('settings.faqs.activate')->middleware('permission:activate_faqs');
+            Route::get('/create', 'FaqsController@create')->name('settings.faqs.create')->middleware('permission:add_faqs');
+            Route::post('/store', 'FaqsController@store')->name('settings.faqs.store')->middleware('permission:add_faqs');
+            Route::get('/edit/{id}', 'FaqsController@edit')->name('settings.faqs.edit')->middleware('permission:edit_faqs');
+            Route::post('/update', 'FaqsController@update')->name('settings.faqs.update')->middleware('permission:edit_faqs');
         });
 
         // walkthroughs
