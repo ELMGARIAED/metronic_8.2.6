@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: localhost:3306
--- Generation Time: Aug 12, 2024 at 10:20 PM
+-- Generation Time: Aug 15, 2024 at 10:03 AM
 -- Server version: 8.0.30
 -- PHP Version: 8.3.9
 
@@ -781,15 +781,6 @@ CREATE TABLE `jobs` (
   `created_at` int UNSIGNED NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
---
--- Dumping data for table `jobs`
---
-
-INSERT INTO `jobs` (`id`, `queue`, `payload`, `attempts`, `reserved_at`, `available_at`, `created_at`) VALUES
-(1, 'default', '{\"uuid\":\"def48717-14d1-4276-bd26-917b0e4a9efc\",\"displayName\":\"App\\\\Listeners\\\\API\\\\UserMobileVerifiedListener\",\"job\":\"Illuminate\\\\Queue\\\\CallQueuedHandler@call\",\"maxTries\":null,\"maxExceptions\":null,\"failOnTimeout\":false,\"backoff\":null,\"timeout\":null,\"retryUntil\":null,\"data\":{\"commandName\":\"Illuminate\\\\Events\\\\CallQueuedListener\",\"command\":\"O:36:\\\"Illuminate\\\\Events\\\\CallQueuedListener\\\":20:{s:5:\\\"class\\\";s:44:\\\"App\\\\Listeners\\\\API\\\\UserMobileVerifiedListener\\\";s:6:\\\"method\\\";s:6:\\\"handle\\\";s:4:\\\"data\\\";a:1:{i:0;O:38:\\\"App\\\\Events\\\\API\\\\UserMobileVerifiedEvent\\\":1:{s:4:\\\"data\\\";O:45:\\\"Illuminate\\\\Contracts\\\\Database\\\\ModelIdentifier\\\":5:{s:5:\\\"class\\\";s:15:\\\"App\\\\Models\\\\User\\\";s:2:\\\"id\\\";i:5;s:9:\\\"relations\\\";a:0:{}s:10:\\\"connection\\\";s:5:\\\"mysql\\\";s:15:\\\"collectionClass\\\";N;}}}s:5:\\\"tries\\\";N;s:13:\\\"maxExceptions\\\";N;s:7:\\\"backoff\\\";N;s:10:\\\"retryUntil\\\";N;s:7:\\\"timeout\\\";N;s:13:\\\"failOnTimeout\\\";b:0;s:17:\\\"shouldBeEncrypted\\\";b:0;s:3:\\\"job\\\";N;s:10:\\\"connection\\\";N;s:5:\\\"queue\\\";N;s:5:\\\"delay\\\";N;s:11:\\\"afterCommit\\\";N;s:10:\\\"middleware\\\";a:0:{}s:7:\\\"chained\\\";a:0:{}s:15:\\\"chainConnection\\\";N;s:10:\\\"chainQueue\\\";N;s:19:\\\"chainCatchCallbacks\\\";N;}\"}}', 0, NULL, 1723498022, 1723498022),
-(2, 'default', '{\"uuid\":\"cdc49edf-f7d4-4257-ae15-7cc57b371aee\",\"displayName\":\"App\\\\Listeners\\\\API\\\\UserEmailVerifiedListener\",\"job\":\"Illuminate\\\\Queue\\\\CallQueuedHandler@call\",\"maxTries\":null,\"maxExceptions\":null,\"failOnTimeout\":false,\"backoff\":null,\"timeout\":null,\"retryUntil\":null,\"data\":{\"commandName\":\"Illuminate\\\\Events\\\\CallQueuedListener\",\"command\":\"O:36:\\\"Illuminate\\\\Events\\\\CallQueuedListener\\\":20:{s:5:\\\"class\\\";s:43:\\\"App\\\\Listeners\\\\API\\\\UserEmailVerifiedListener\\\";s:6:\\\"method\\\";s:6:\\\"handle\\\";s:4:\\\"data\\\";a:1:{i:0;O:37:\\\"App\\\\Events\\\\API\\\\UserEmailVerifiedEvent\\\":1:{s:4:\\\"data\\\";O:45:\\\"Illuminate\\\\Contracts\\\\Database\\\\ModelIdentifier\\\":5:{s:5:\\\"class\\\";s:15:\\\"App\\\\Models\\\\User\\\";s:2:\\\"id\\\";i:5;s:9:\\\"relations\\\";a:0:{}s:10:\\\"connection\\\";s:5:\\\"mysql\\\";s:15:\\\"collectionClass\\\";N;}}}s:5:\\\"tries\\\";N;s:13:\\\"maxExceptions\\\";N;s:7:\\\"backoff\\\";N;s:10:\\\"retryUntil\\\";N;s:7:\\\"timeout\\\";N;s:13:\\\"failOnTimeout\\\";b:0;s:17:\\\"shouldBeEncrypted\\\";b:0;s:3:\\\"job\\\";N;s:10:\\\"connection\\\";N;s:5:\\\"queue\\\";N;s:5:\\\"delay\\\";N;s:11:\\\"afterCommit\\\";N;s:10:\\\"middleware\\\";a:0:{}s:7:\\\"chained\\\";a:0:{}s:15:\\\"chainConnection\\\";N;s:10:\\\"chainQueue\\\";N;s:19:\\\"chainCatchCallbacks\\\";N;}\"}}', 0, NULL, 1723499432, 1723499432),
-(3, 'default', '{\"uuid\":\"5134c825-e5cd-44c3-b0f0-6cbbb35d4f75\",\"displayName\":\"App\\\\Listeners\\\\API\\\\UserEmailVerifiedListener\",\"job\":\"Illuminate\\\\Queue\\\\CallQueuedHandler@call\",\"maxTries\":null,\"maxExceptions\":null,\"failOnTimeout\":false,\"backoff\":null,\"timeout\":null,\"retryUntil\":null,\"data\":{\"commandName\":\"Illuminate\\\\Events\\\\CallQueuedListener\",\"command\":\"O:36:\\\"Illuminate\\\\Events\\\\CallQueuedListener\\\":20:{s:5:\\\"class\\\";s:43:\\\"App\\\\Listeners\\\\API\\\\UserEmailVerifiedListener\\\";s:6:\\\"method\\\";s:6:\\\"handle\\\";s:4:\\\"data\\\";a:1:{i:0;O:37:\\\"App\\\\Events\\\\API\\\\UserEmailVerifiedEvent\\\":1:{s:4:\\\"data\\\";O:45:\\\"Illuminate\\\\Contracts\\\\Database\\\\ModelIdentifier\\\":5:{s:5:\\\"class\\\";s:15:\\\"App\\\\Models\\\\User\\\";s:2:\\\"id\\\";i:5;s:9:\\\"relations\\\";a:0:{}s:10:\\\"connection\\\";s:5:\\\"mysql\\\";s:15:\\\"collectionClass\\\";N;}}}s:5:\\\"tries\\\";N;s:13:\\\"maxExceptions\\\";N;s:7:\\\"backoff\\\";N;s:10:\\\"retryUntil\\\";N;s:7:\\\"timeout\\\";N;s:13:\\\"failOnTimeout\\\";b:0;s:17:\\\"shouldBeEncrypted\\\";b:0;s:3:\\\"job\\\";N;s:10:\\\"connection\\\";N;s:5:\\\"queue\\\";N;s:5:\\\"delay\\\";N;s:11:\\\"afterCommit\\\";N;s:10:\\\"middleware\\\";a:0:{}s:7:\\\"chained\\\";a:0:{}s:15:\\\"chainConnection\\\";N;s:10:\\\"chainQueue\\\";N;s:19:\\\"chainCatchCallbacks\\\";N;}\"}}', 0, NULL, 1723499521, 1723499521);
-
 -- --------------------------------------------------------
 
 --
@@ -872,18 +863,6 @@ CREATE TABLE `oauth_access_tokens` (
   `updated_at` timestamp NULL DEFAULT NULL,
   `expires_at` datetime DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
-
---
--- Dumping data for table `oauth_access_tokens`
---
-
-INSERT INTO `oauth_access_tokens` (`id`, `user_id`, `client_id`, `name`, `scopes`, `revoked`, `created_at`, `updated_at`, `expires_at`) VALUES
-('1f0ec175ba85185bda1b2734d9f04b701467e7663e1649035bd573625d985712930529cd39cacf42', 5, 1, 'application', '[]', 0, '2024-08-12 16:59:53', '2024-08-12 16:59:53', '2025-08-12 19:59:53'),
-('21908744c0c46148ec350593852be091e88204b05516bcd8953e80872f671bfe82f0120a4806bdad', 3, 1, 'application', '[]', 0, '2024-08-12 16:38:49', '2024-08-12 16:38:49', '2025-08-12 19:38:49'),
-('28988f3d2a89a7383bf9bb8e29d4676702feff352d19a8cb0dcc566df8fef514425591ca03ba45fe', 4, 1, 'application', '[]', 0, '2024-08-12 16:40:50', '2024-08-12 16:40:50', '2025-08-12 19:40:50'),
-('69ae5e1c92673d035a863ac5786f5f0d4ae3a2b2070819a0f02281651e42ac8a45d1805e36f84a62', 5, 1, 'application', '[]', 0, '2024-08-12 19:09:59', '2024-08-12 19:09:59', '2025-08-12 22:09:59'),
-('a45a8bef6c458cbd1148c60fe4144cd775264697695a0bc384bd5e039ff7fe899577fcafac8afc65', 5, 1, 'application', '[]', 1, '2024-08-12 17:42:18', '2024-08-12 19:01:14', '2025-08-12 20:42:18'),
-('dcb73b28dcad8102901cbb161723860e032dc8e83d59e509739be2733764f76f91d2c63eaaaed1c6', 5, 1, 'application', '[]', 0, '2024-08-12 16:42:40', '2024-08-12 16:42:40', '2025-08-12 19:42:40');
 
 -- --------------------------------------------------------
 
@@ -1022,6 +1001,121 @@ CREATE TABLE `permissions` (
   `created_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+--
+-- Dumping data for table `permissions`
+--
+
+INSERT INTO `permissions` (`id`, `tag`, `key`, `ar_name`, `en_name`, `status`, `updated_at`, `created_at`) VALUES
+(1, 'countries', 'show_countries', 'مشاهدة الدول', 'show countries', 'active', '2024-08-14 09:54:34', '2024-08-14 09:54:34'),
+(2, 'countries', 'filter_countries', 'فلترة الدول', 'filter countries', 'active', '2024-08-14 14:40:10', '2024-08-14 14:40:10'),
+(3, 'countries', 'export_countries', 'تصدير الدول', 'export countries', 'active', '2024-08-14 14:40:50', '2024-08-14 14:40:50'),
+(4, 'countries', 'add_countries', 'إضافة الدول', 'add countries', 'active', '2024-08-14 14:44:38', '2024-08-14 14:41:26'),
+(5, 'countries', 'edit_countries', 'تعديل الدول', 'edit countries', 'active', '2024-08-14 14:42:10', '2024-08-14 14:41:54'),
+(6, 'countries', 'delete_countries', 'حذف الدول', 'delete countries', 'active', '2024-08-14 14:42:41', '2024-08-14 14:42:41'),
+(7, 'countries', 'activate_countries', 'تفعيل الدول', 'activate countries', 'active', '2024-08-14 14:43:28', '2024-08-14 14:43:28'),
+(8, 'countries', 'disable_countries', 'تعطيل الدول', 'disable countries', 'active', '2024-08-14 14:44:08', '2024-08-14 14:44:08'),
+(9, 'cities', 'show_cities', 'مشاهدة المدن', 'show cities', 'active', '2024-08-14 17:47:06', '2024-08-14 17:47:06'),
+(10, 'cities', 'filter_cities', 'فلترة المدن', 'filter cities', 'active', '2024-08-14 17:47:06', '2024-08-14 17:47:06'),
+(11, 'cities', 'export_cities', 'تصدير المدن', 'export cities', 'active', '2024-08-14 17:47:06', '2024-08-14 17:47:06'),
+(12, 'cities', 'add_cities', 'إضافة المدن', 'add cities', 'active', '2024-08-14 17:47:06', '2024-08-14 17:47:06'),
+(13, 'cities', 'edit_cities', 'تعديل المدن', 'edit cities', 'active', '2024-08-14 17:47:06', '2024-08-14 17:47:06'),
+(14, 'cities', 'delete_cities', 'حذف المدن', 'delete cities', 'active', '2024-08-14 17:47:06', '2024-08-14 17:47:06'),
+(15, 'cities', 'activate_cities', 'تفعيل المدن', 'activate cities', 'active', '2024-08-14 17:47:06', '2024-08-14 17:47:06'),
+(16, 'cities', 'disable_cities', 'تعطيل المدن', 'disable cities', 'active', '2024-08-14 17:47:06', '2024-08-14 17:47:06'),
+(17, 'categories', 'show_categories', 'مشاهدة التصنيفات', 'show categories', 'active', '2024-08-14 17:48:03', '2024-08-14 17:48:03'),
+(18, 'categories', 'filter_categories', 'فلترة التصنيفات', 'filter categories', 'active', '2024-08-14 17:48:03', '2024-08-14 17:48:03'),
+(19, 'categories', 'export_categories', 'تصدير التصنيفات', 'export categories', 'active', '2024-08-14 17:48:03', '2024-08-14 17:48:03'),
+(20, 'categories', 'add_categories', 'إضافة التصنيفات', 'add categories', 'active', '2024-08-14 17:48:03', '2024-08-14 17:48:03'),
+(21, 'categories', 'edit_categories', 'تعديل التصنيفات', 'edit categories', 'active', '2024-08-14 17:48:03', '2024-08-14 17:48:03'),
+(22, 'categories', 'delete_categories', 'حذف التصنيفات', 'delete categories', 'active', '2024-08-14 17:48:03', '2024-08-14 17:48:03'),
+(23, 'categories', 'activate_categories', 'تفعيل التصنيفات', 'activate categories', 'active', '2024-08-14 17:48:03', '2024-08-14 17:48:03'),
+(24, 'categories', 'disable_categories', 'تعطيل التصنيفات', 'disable categories', 'active', '2024-08-14 17:48:03', '2024-08-14 17:48:03'),
+(25, 'sub_categories', 'show_sub_categories', 'مشاهدة التصنيفات الفرعية', 'show sub categories', 'active', '2024-08-14 17:51:41', '2024-08-14 17:48:43'),
+(26, 'sub_categories', 'filter_sub_categories', 'فلترة التصنيفات الفرعية', 'filter sub categories', 'active', '2024-08-14 17:51:48', '2024-08-14 17:48:43'),
+(27, 'sub_categories', 'export_sub_categories', 'تصدير التصنيفات الفرعية', 'export sub categories', 'active', '2024-08-14 17:51:53', '2024-08-14 17:48:43'),
+(28, 'sub_categories', 'add_sub_categories', 'إضافة التصنيفات الفرعية', 'add sub categories', 'active', '2024-08-14 17:51:57', '2024-08-14 17:48:43'),
+(29, 'sub_categories', 'edit_sub_categories', 'تعديل التصنيفات الفرعية', 'edit sub categories', 'active', '2024-08-14 17:52:00', '2024-08-14 17:48:43'),
+(30, 'sub_categories', 'delete_sub_categories', 'حذف التصنيفات الفرعية', 'delete sub categories', 'active', '2024-08-14 17:52:05', '2024-08-14 17:48:43'),
+(31, 'sub_categories', 'activate_sub_categories', 'تفعيل التصنيفات الفرعية', 'activate sub categories', 'active', '2024-08-14 17:52:09', '2024-08-14 17:48:43'),
+(32, 'sub_categories', 'disable_sub_categories', 'تعطيل التصنيفات الفرعية', 'disable sub categories', 'active', '2024-08-14 17:52:13', '2024-08-14 17:48:43'),
+(33, 'extra_sub_categories', 'show_extra_sub_categories', 'مشاهدة التصنيفات الفرعية الإضافية', 'show extra sub categories', 'active', '2024-08-14 17:52:23', '2024-08-14 17:50:04'),
+(34, 'extra_sub_categories', 'filter_extra_sub_categories', 'فلترة التصنيفات الفرعية الإضافية', 'filter extra sub categories', 'active', '2024-08-14 17:52:31', '2024-08-14 17:50:04'),
+(35, 'extra_sub_categories', 'export_extra_sub_categories', 'تصدير التصنيفات الفرعية الإضافية', 'export extra sub categories', 'active', '2024-08-14 17:52:44', '2024-08-14 17:50:04'),
+(36, 'extra_sub_categories', 'add_extra_sub_categories', 'إضافة التصنيفات الفرعية الإضافية', 'add extra sub categories', 'active', '2024-08-14 17:52:52', '2024-08-14 17:50:04'),
+(37, 'extra_sub_categories', 'edit_extra_sub_categories', 'تعديل التصنيفات الفرعية الإضافية', 'edit extra sub categories', 'active', '2024-08-14 17:53:01', '2024-08-14 17:50:04'),
+(38, 'extra_sub_categories', 'delete_extra_sub_categories', 'حذف التصنيفات الفرعية الإضافية', 'delete extra sub categories', 'active', '2024-08-14 17:53:11', '2024-08-14 17:50:04'),
+(39, 'extra_sub_categories', 'activate_extra_sub_categories', 'تفعيل التصنيفات الفرعية الإضافية', 'activate extra sub categories', 'active', '2024-08-14 17:53:21', '2024-08-14 17:50:04'),
+(40, 'extra_sub_categories', 'disable_extra_sub_categories', 'تعطيل التصنيفات الفرعية الإضافية', 'disable extra sub categories', 'active', '2024-08-14 17:53:30', '2024-08-14 17:50:04'),
+(41, 'admin_contacts', 'show_admin_contacts', 'مشاهدة تواصلات الأعضاء', 'show admin contacts', 'active', '2024-08-14 17:56:05', '2024-08-14 17:56:05'),
+(42, 'admin_contacts', 'filter_admin_contacts', 'فلترة تواصلات الأعضاء', 'filter admin contacts', 'active', '2024-08-14 17:56:05', '2024-08-14 17:56:05'),
+(43, 'admin_contacts', 'export_admin_contacts', 'تصدير تواصلات الأعضاء', 'export admin contacts', 'active', '2024-08-14 17:56:05', '2024-08-14 17:56:05'),
+(44, 'admin_contacts', 'reply_admin_contacts', 'الرد على تواصلات الأعضاء', 'reply admin_contacts', 'active', '2024-08-14 17:56:05', '2024-08-14 17:56:05'),
+(45, 'admin_contacts', 'delete_admin_contacts', 'حذف تواصلات الأعضاء', 'delete admin contacts', 'active', '2024-08-14 17:56:05', '2024-08-14 17:56:05'),
+(46, 'admin_contacts', 'activate_admin_contacts', 'تفعيل تواصلات الأعضاء', 'activate admin contacts', 'active', '2024-08-14 17:56:05', '2024-08-14 17:56:05'),
+(47, 'admin_contacts', 'disable_admin_contacts', 'تعطيل تواصلات الأعضاء', 'disable admin contacts', 'active', '2024-08-14 17:56:05', '2024-08-14 17:56:05'),
+(48, 'pages', 'show_pages', 'مشاهدة الصفحات الثابتة', 'show pages', 'active', '2024-08-14 18:01:23', '2024-08-14 18:01:23'),
+(49, 'pages', 'edit_pages', 'تعديل الصفحات الثابتة', 'edit pages', 'active', '2024-08-14 18:01:23', '2024-08-14 18:01:23'),
+(50, 'profile', 'show_profile', 'مشاهدة البروفايل', 'show profile', 'active', '2024-08-14 18:02:14', '2024-08-14 18:02:14'),
+(51, 'profile', 'edit_profile', 'تعديل البروفايل', 'edit profile', 'active', '2024-08-14 18:02:14', '2024-08-14 18:02:14'),
+(52, 'general_settings', 'show_general_settings', 'مشاهدة الإعدادات العامة', 'show general settings', 'active', '2024-08-14 18:03:40', '2024-08-14 18:03:40'),
+(53, 'general_settings', 'edit_general_settings', 'تعديل الإعدادات العامة', 'edit general settings', 'active', '2024-08-14 18:03:40', '2024-08-14 18:03:40'),
+(54, 'currencies', 'show_currencies', 'مشاهدة العملات', 'show currencies', 'active', '2024-08-14 18:04:36', '2024-08-14 18:04:36'),
+(55, 'currencies', 'filter_currencies', 'فلترة العملات', 'filter currencies', 'active', '2024-08-14 18:04:36', '2024-08-14 18:04:36'),
+(56, 'currencies', 'export_currencies', 'تصدير العملات', 'export currencies', 'active', '2024-08-14 18:04:36', '2024-08-14 18:04:36'),
+(57, 'currencies', 'add_currencies', 'إضافة العملات', 'add currencies', 'active', '2024-08-14 18:04:36', '2024-08-14 18:04:36'),
+(58, 'currencies', 'edit_currencies', 'تعديل العملات', 'edit currencies', 'active', '2024-08-14 18:04:36', '2024-08-14 18:04:36'),
+(59, 'currencies', 'delete_currencies', 'حذف العملات', 'delete currencies', 'active', '2024-08-14 18:04:36', '2024-08-14 18:04:36'),
+(60, 'currencies', 'activate_currencies', 'تفعيل العملات', 'activate currencies', 'active', '2024-08-14 18:04:36', '2024-08-14 18:04:36'),
+(61, 'currencies', 'disable_currencies', 'تعطيل العملات', 'disable currencies', 'active', '2024-08-14 18:04:36', '2024-08-14 18:04:36'),
+(62, 'faqs', 'show_faqs', 'مشاهدة الأسئلة الشائعة', 'show faqs', 'active', '2024-08-14 18:05:25', '2024-08-14 18:05:25'),
+(63, 'faqs', 'filter_faqs', 'فلترة الأسئلة الشائعة', 'filter faqs', 'active', '2024-08-14 18:05:25', '2024-08-14 18:05:25'),
+(64, 'faqs', 'export_faqs', 'تصدير الأسئلة الشائعة', 'export faqs', 'active', '2024-08-14 18:05:25', '2024-08-14 18:05:25'),
+(65, 'faqs', 'add_faqs', 'إضافة الأسئلة الشائعة', 'add faqs', 'active', '2024-08-14 18:05:25', '2024-08-14 18:05:25'),
+(66, 'faqs', 'edit_faqs', 'تعديل الأسئلة الشائعة', 'edit faqs', 'active', '2024-08-14 18:05:25', '2024-08-14 18:05:25'),
+(67, 'faqs', 'delete_faqs', 'حذف الأسئلة الشائعة', 'delete faqs', 'active', '2024-08-14 18:05:25', '2024-08-14 18:05:25'),
+(68, 'faqs', 'activate_faqs', 'تفعيل الأسئلة الشائعة', 'activate faqs', 'active', '2024-08-14 18:05:25', '2024-08-14 18:05:25'),
+(69, 'faqs', 'disable_faqs', 'تعطيل الأسئلة الشائعة', 'disable faqs', 'active', '2024-08-14 18:05:25', '2024-08-14 18:05:25'),
+(70, 'walkthroughs', 'show_walkthroughs', 'مشاهدة الشاشات التعريفية', 'show walkthroughs', 'active', '2024-08-14 18:06:44', '2024-08-14 18:06:44'),
+(71, 'walkthroughs', 'filter_walkthroughs', 'فلترة الشاشات التعريفية', 'filter walkthroughs', 'active', '2024-08-14 18:06:44', '2024-08-14 18:06:44'),
+(72, 'walkthroughs', 'export_walkthroughs', 'تصدير الشاشات التعريفية', 'export walkthroughs', 'active', '2024-08-14 18:06:44', '2024-08-14 18:06:44'),
+(73, 'walkthroughs', 'add_walkthroughs', 'إضافة الشاشات التعريفية', 'add walkthroughs', 'active', '2024-08-14 18:06:44', '2024-08-14 18:06:44'),
+(74, 'walkthroughs', 'edit_walkthroughs', 'تعديل الشاشات التعريفية', 'edit walkthroughs', 'active', '2024-08-14 18:06:44', '2024-08-14 18:06:44'),
+(75, 'walkthroughs', 'delete_walkthroughs', 'حذف الشاشات التعريفية', 'delete walkthroughs', 'active', '2024-08-14 18:06:44', '2024-08-14 18:06:44'),
+(76, 'walkthroughs', 'activate_walkthroughs', 'تفعيل الشاشات التعريفية', 'activate walkthroughs', 'active', '2024-08-14 18:06:44', '2024-08-14 18:06:44'),
+(77, 'walkthroughs', 'disable_walkthroughs', 'تعطيل الشاشات التعريفية', 'disable walkthroughs', 'active', '2024-08-14 18:06:44', '2024-08-14 18:06:44'),
+(78, 'permissions', 'show_permissions', 'مشاهدة الصلاحيات', 'show permissions', 'active', '2024-08-14 19:26:57', '2024-08-14 19:26:57'),
+(79, 'permissions', 'filter_permissions', 'فلترة الصلاحيات', 'filter permissions', 'active', '2024-08-14 19:26:57', '2024-08-14 19:26:57'),
+(80, 'permissions', 'export_permissions', 'تصدير الصلاحيات', 'export permissions', 'active', '2024-08-14 19:26:57', '2024-08-14 19:26:57'),
+(81, 'permissions', 'add_permissions', 'إضافة الصلاحيات', 'add permissions', 'active', '2024-08-14 19:26:57', '2024-08-14 19:26:57'),
+(82, 'permissions', 'edit_permissions', 'تعديل الصلاحيات', 'edit permissions', 'active', '2024-08-14 19:26:57', '2024-08-14 19:26:57'),
+(83, 'permissions', 'delete_permissions', 'حذف الصلاحيات', 'delete permissions', 'active', '2024-08-14 19:26:57', '2024-08-14 19:26:57'),
+(84, 'permissions', 'activate_permissions', 'تفعيل الصلاحيات', 'activate permissions', 'active', '2024-08-14 19:26:57', '2024-08-14 19:26:57'),
+(85, 'permissions', 'disable_permissions', 'تعطيل الصلاحيات', 'disable permissions', 'active', '2024-08-14 19:26:57', '2024-08-14 19:26:57'),
+(86, 'roles', 'show_roles', 'مشاهدة الأدوار', 'show roles', 'active', '2024-08-14 19:28:44', '2024-08-14 19:28:44'),
+(87, 'roles', 'filter_roles', 'فلترة الأدوار', 'filter roles', 'active', '2024-08-14 19:28:44', '2024-08-14 19:28:44'),
+(88, 'roles', 'export_roles', 'تصدير الأدوار', 'export roles', 'active', '2024-08-14 19:28:44', '2024-08-14 19:28:44'),
+(89, 'roles', 'add_roles', 'إضافة الأدوار', 'add roles', 'active', '2024-08-14 19:28:44', '2024-08-14 19:28:44'),
+(90, 'roles', 'edit_roles', 'تعديل الأدوار', 'edit roles', 'active', '2024-08-14 19:28:44', '2024-08-14 19:28:44'),
+(91, 'roles', 'delete_roles', 'حذف الأدوار', 'delete roles', 'active', '2024-08-14 19:28:44', '2024-08-14 19:28:44'),
+(92, 'roles', 'activate_roles', 'تفعيل الأدوار', 'activate roles', 'active', '2024-08-14 19:28:44', '2024-08-14 19:28:44'),
+(93, 'roles', 'disable_roles', 'تعطيل الأدوار', 'disable roles', 'active', '2024-08-14 19:28:44', '2024-08-14 19:28:44'),
+(94, 'admin_users', 'show_admin_users', 'مشاهدة مستخدمي لوحة التحكم', 'show admin users', 'active', '2024-08-14 19:30:51', '2024-08-14 19:30:51'),
+(95, 'admin_users', 'filter_admin_users', 'فلترة مستخدمي لوحة التحكم', 'filter admin users', 'active', '2024-08-14 19:30:51', '2024-08-14 19:30:51'),
+(96, 'admin_users', 'export_admin_users', 'تصدير مستخدمي لوحة التحكم', 'export admin users', 'active', '2024-08-14 19:30:51', '2024-08-14 19:30:51'),
+(97, 'admin_users', 'add_admin_users', 'إضافة مستخدمي لوحة التحكم', 'add admin users', 'active', '2024-08-14 19:30:51', '2024-08-14 19:30:51'),
+(98, 'admin_users', 'edit_admin_users', 'تعديل مستخدمي لوحة التحكم', 'edit admin users', 'active', '2024-08-14 19:30:51', '2024-08-14 19:30:51'),
+(99, 'admin_users', 'delete_admin_users', 'حذف مستخدمي لوحة التحكم', 'delete admin users', 'active', '2024-08-14 19:30:51', '2024-08-14 19:30:51'),
+(100, 'admin_users', 'activate_admin_users', 'تفعيل مستخدمي لوحة التحكم', 'activate admin users', 'active', '2024-08-14 19:30:51', '2024-08-14 19:30:51'),
+(101, 'admin_users', 'disable_admin_users', 'تعطيل مستخدمي لوحة التحكم', 'disable admin users', 'active', '2024-08-14 19:30:51', '2024-08-14 19:30:51'),
+(102, 'members', 'show_members', 'مشاهدة مستخدمي التطبيق', 'show members', 'active', '2024-08-14 19:31:41', '2024-08-14 19:31:41'),
+(103, 'members', 'filter_members', 'فلترة مستخدمي التطبيق', 'filter members', 'active', '2024-08-14 19:31:41', '2024-08-14 19:31:41'),
+(104, 'members', 'export_members', 'تصدير مستخدمي التطبيق', 'export members', 'active', '2024-08-14 19:31:41', '2024-08-14 19:31:41'),
+(105, 'members', 'add_members', 'إضافة مستخدمي التطبيق', 'add members', 'active', '2024-08-14 19:31:41', '2024-08-14 19:31:41'),
+(106, 'members', 'edit_members', 'تعديل مستخدمي التطبيق', 'edit members', 'active', '2024-08-14 19:31:41', '2024-08-14 19:31:41'),
+(107, 'members', 'delete_members', 'حذف مستخدمي التطبيق', 'delete members', 'active', '2024-08-14 19:31:41', '2024-08-14 19:31:41'),
+(108, 'members', 'activate_members', 'تفعيل مستخدمي التطبيق', 'activate members', 'active', '2024-08-14 19:31:41', '2024-08-14 19:31:41'),
+(109, 'members', 'disable_members', 'تعطيل مستخدمي التطبيق', 'disable members', 'active', '2024-08-14 19:31:41', '2024-08-14 19:31:41');
+
 -- --------------------------------------------------------
 
 --
@@ -1061,8 +1155,11 @@ CREATE TABLE `roles` (
 --
 
 INSERT INTO `roles` (`id`, `ar_name`, `en_name`, `status`, `updated_at`, `created_at`) VALUES
-(1, 'آدمن', 'admin', 'active', '2024-07-31 20:10:33', '2024-07-31 20:10:33'),
-(2, 'مستخدم التطبيق', 'member', 'active', '2024-07-31 20:10:33', '2024-07-31 20:10:33');
+(1, 'سوبر آدمن', 'admin', 'active', '2024-08-14 12:05:50', '2024-07-31 20:10:33'),
+(2, 'مستخدم التطبيق', 'member', 'active', '2024-07-31 20:10:33', '2024-07-31 20:10:33'),
+(3, 'مستخدم التطبيق 2', 'member 2', 'active', '2024-07-31 20:10:33', '2024-07-31 20:10:33'),
+(4, 'آدمن', 'admin', 'active', '2024-08-14 12:06:08', '2024-07-31 20:10:33'),
+(5, 'محرر', 'editor', 'active', '2024-08-14 16:22:15', '2024-08-14 16:22:15');
 
 -- --------------------------------------------------------
 
@@ -1130,8 +1227,7 @@ CREATE TABLE `users` (
 --
 
 INSERT INTO `users` (`id`, `role_id`, `currency_id`, `country_id`, `phone_code_id`, `first_name`, `last_name`, `email`, `email_verified`, `profile_image`, `password`, `is_admin`, `mobile`, `mobile_verified`, `main_language`, `status`, `time_zone`, `remember_token`, `updated_at`, `created_at`) VALUES
-(1, 1, 1, 85, 77, 'super', 'admin', 'admin@gmail.com', 0, '/uploads/photos/users/admin/2024-08-06/ON7j6aIgY27ncwh1.png', '$2y$12$Qfzp2Vy8CQw/9JCeG2YDHuGYby41ytuXE6yDdMH/UcuIrn7R1Rlkq', 1, '595583239', 0, 'ar', 'active', NULL, NULL, '2024-08-09 18:13:33', '2024-08-01 05:59:53'),
-(5, 2, 1, 85, 77, 'aed', 'elmgari', 'aed@aed.com', 1, '/uploads/photos/users/members/2024-08-12/CfIvt29Ep7xjGGSL.png', '$2y$12$hiJB3D.UKi.t55S3.xbRg.1Niv4pA2KTBAwc3NEXJZTS6ti1hHxWK', 0, '595583239', 1, 'ar', 'active', NULL, NULL, '2024-08-12 22:19:12', '2024-08-12 16:42:40');
+(1, 1, 1, 85, 77, 'super', 'admin', 'admin@gmail.com', 0, '/uploads/photos/users/admin/2024-08-06/ON7j6aIgY27ncwh1.png', '$2y$12$Qfzp2Vy8CQw/9JCeG2YDHuGYby41ytuXE6yDdMH/UcuIrn7R1Rlkq', 1, '595583239', 0, 'en', 'active', NULL, NULL, '2024-08-15 07:00:54', '2024-08-01 05:59:53');
 
 -- --------------------------------------------------------
 
@@ -1150,13 +1246,6 @@ CREATE TABLE `user_email_verifications` (
   `created_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
---
--- Dumping data for table `user_email_verifications`
---
-
-INSERT INTO `user_email_verifications` (`id`, `user_id`, `token`, `token_request_at`, `token_request_count`, `status`, `updated_at`, `created_at`) VALUES
-(4, 5, '6959', '2024-08-12 18:52:00', 1, 'active', '2024-08-12 18:52:00', '2024-08-12 18:52:00');
-
 -- --------------------------------------------------------
 
 --
@@ -1173,13 +1262,6 @@ CREATE TABLE `user_mobile_verifications` (
   `updated_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
   `created_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
-
---
--- Dumping data for table `user_mobile_verifications`
---
-
-INSERT INTO `user_mobile_verifications` (`id`, `user_id`, `token`, `token_request_at`, `token_request_count`, `status`, `updated_at`, `created_at`) VALUES
-(3, 5, '1443', '2024-08-12 18:27:02', 2, 'active', '2024-08-12 18:27:02', '2024-08-12 16:42:40');
 
 -- --------------------------------------------------------
 
@@ -1468,7 +1550,7 @@ ALTER TABLE `currency_rates`
 -- AUTO_INCREMENT for table `extra_sub_categories`
 --
 ALTER TABLE `extra_sub_categories`
-  MODIFY `id` bigint UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+  MODIFY `id` bigint UNSIGNED NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT for table `failed_jobs`
@@ -1492,7 +1574,7 @@ ALTER TABLE `general_settings`
 -- AUTO_INCREMENT for table `jobs`
 --
 ALTER TABLE `jobs`
-  MODIFY `id` bigint UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
+  MODIFY `id` bigint UNSIGNED NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT for table `migrations`
@@ -1528,7 +1610,7 @@ ALTER TABLE `password_reset_tokens`
 -- AUTO_INCREMENT for table `permissions`
 --
 ALTER TABLE `permissions`
-  MODIFY `id` bigint UNSIGNED NOT NULL AUTO_INCREMENT;
+  MODIFY `id` bigint UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=110;
 
 --
 -- AUTO_INCREMENT for table `personal_access_tokens`
@@ -1540,7 +1622,7 @@ ALTER TABLE `personal_access_tokens`
 -- AUTO_INCREMENT for table `roles`
 --
 ALTER TABLE `roles`
-  MODIFY `id` bigint UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
+  MODIFY `id` bigint UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
 
 --
 -- AUTO_INCREMENT for table `role_permissions`
@@ -1552,25 +1634,25 @@ ALTER TABLE `role_permissions`
 -- AUTO_INCREMENT for table `sub_categories`
 --
 ALTER TABLE `sub_categories`
-  MODIFY `id` bigint UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+  MODIFY `id` bigint UNSIGNED NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT for table `users`
 --
 ALTER TABLE `users`
-  MODIFY `id` bigint UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
+  MODIFY `id` bigint UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
 
 --
 -- AUTO_INCREMENT for table `user_email_verifications`
 --
 ALTER TABLE `user_email_verifications`
-  MODIFY `id` bigint UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
+  MODIFY `id` bigint UNSIGNED NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT for table `user_mobile_verifications`
 --
 ALTER TABLE `user_mobile_verifications`
-  MODIFY `id` bigint UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
+  MODIFY `id` bigint UNSIGNED NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT for table `walkthroughs`
