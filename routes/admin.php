@@ -44,14 +44,14 @@ Route::group(['namespace' => 'Admin'], function () {
 
         // general
         Route::group(['prefix' => 'general'], function () {
-            Route::get('/', 'GeneralSettingsController@edit')->name('settings.general.edit');
-            Route::post('/update', 'GeneralSettingsController@update')->name('settings.general.update');
+            Route::get('/', 'GeneralSettingsController@edit')->name('settings.general.edit')->middleware('permission:show_general_settings');
+            Route::post('/update', 'GeneralSettingsController@update')->name('settings.general.update')->middleware('permission:edit_general_settings');
         });
 
         //pages
         Route::group(['prefix' => 'pages'], function () {
-            Route::get('/edit/{id}', 'PagesController@edit')->name('settings.pages.edit');
-            Route::post('/pages/update', 'PagesController@update')->name('settings.pages.update');
+            Route::get('/edit/{id}', 'PagesController@edit')->name('settings.pages.edit')->middleware('permission:show_pages');
+            Route::post('/pages/update', 'PagesController@update')->name('settings.pages.update')->middleware('permission:edit_pages');
         });
 
         // currencies
