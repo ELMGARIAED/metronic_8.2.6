@@ -189,15 +189,15 @@ Route::group(['namespace' => 'Admin'], function () {
 
         // roles
         Route::group(['prefix' => 'roles'], function () {
-            Route::get('/', 'RolesController@index')->name('users.roles.index');
-            Route::get('/load', 'RolesController@load')->name('users.roles.load');
-            Route::post('/delete', 'RolesController@destroy')->name('users.roles.destroy');
-            Route::post('/disable', 'RolesController@disable')->name('users.roles.disable');
-            Route::post('/activate', 'RolesController@activate')->name('users.roles.activate');
-            Route::get('/create', 'RolesController@create')->name('users.roles.create');
-            Route::post('/store', 'RolesController@store')->name('users.roles.store');
-            Route::get('/edit/{id}', 'RolesController@edit')->name('users.roles.edit');
-            Route::post('/update', 'RolesController@update')->name('users.roles.update');
+            Route::get('/', 'RolesController@index')->name('users.roles.index')->middleware('permission:show_roles');
+            Route::get('/load', 'RolesController@load')->name('users.roles.load')->middleware('permission:show_roles');
+            Route::post('/delete', 'RolesController@destroy')->name('users.roles.destroy')->middleware('permission:delete_roles');
+            Route::post('/disable', 'RolesController@disable')->name('users.roles.disable')->middleware('permission:disable_roles');
+            Route::post('/activate', 'RolesController@activate')->name('users.roles.activate')->middleware('permission:activate_roles');
+            Route::get('/create', 'RolesController@create')->name('users.roles.create')->middleware('permission:add_roles');
+            Route::post('/store', 'RolesController@store')->name('users.roles.store')->middleware('permission:add_roles');
+            Route::get('/edit/{id}', 'RolesController@edit')->name('users.roles.edit')->middleware('permission:edit_roles');
+            Route::post('/update', 'RolesController@update')->name('users.roles.update')->middleware('permission:edit_roles');
         });
 
         // admins
