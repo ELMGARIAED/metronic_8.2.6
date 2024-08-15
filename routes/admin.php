@@ -202,15 +202,15 @@ Route::group(['namespace' => 'Admin'], function () {
 
         // admins
         Route::group(['prefix' => 'admins'], function () {
-            Route::get('/', 'AdminUsersController@index')->name('users.admins.index');
-            Route::get('/load', 'AdminUsersController@load')->name('users.admins.load');
-            Route::post('/delete', 'AdminUsersController@destroy')->name('users.admins.destroy');
-            Route::post('/disable', 'AdminUsersController@disable')->name('users.admins.disable');
-            Route::post('/activate', 'AdminUsersController@activate')->name('users.admins.activate');
-            Route::get('/create', 'AdminUsersController@create')->name('users.admins.create');
-            Route::post('/store', 'AdminUsersController@store')->name('users.admins.store');
-            Route::get('/edit/{id}', 'AdminUsersController@edit')->name('users.admins.edit');
-            Route::post('/update', 'AdminUsersController@update')->name('users.admins.update');
+            Route::get('/', 'AdminUsersController@index')->name('users.admins.index')->middleware('permission:show_admin_users');
+            Route::get('/load', 'AdminUsersController@load')->name('users.admins.load')->middleware('permission:show_admin_users');
+            Route::post('/delete', 'AdminUsersController@destroy')->name('users.admins.destroy')->middleware('permission:delete_admin_users');
+            Route::post('/disable', 'AdminUsersController@disable')->name('users.admins.disable')->middleware('permission:disable_admin_users');
+            Route::post('/activate', 'AdminUsersController@activate')->name('users.admins.activate')->middleware('permission:activate_admin_users');
+            Route::get('/create', 'AdminUsersController@create')->name('users.admins.create')->middleware('permission:add_admin_users');
+            Route::post('/store', 'AdminUsersController@store')->name('users.admins.store')->middleware('permission:add_admin_users');
+            Route::get('/edit/{id}', 'AdminUsersController@edit')->name('users.admins.edit')->middleware('permission:edit_admin_users');
+            Route::post('/update', 'AdminUsersController@update')->name('users.admins.update')->middleware('permission:edit_admin_users');
         });
 
         // members
