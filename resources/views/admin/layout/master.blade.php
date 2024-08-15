@@ -20,6 +20,14 @@
     <link href="{{ asset('/adminAssets/css/style.bundle.'.direction('.').'css') }}" rel="stylesheet"
           type="text/css"/>
     <!--end::Global Stylesheets Bundle-->
+    @if(\Illuminate\Support\Facades\App::getLocale() === 'ar')
+        <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+        <style>
+            body {
+                font-family: 'Cairo';
+            }
+        </style>
+    @endif
 </head>
 <!--end::Head-->
 <!--begin::Body-->

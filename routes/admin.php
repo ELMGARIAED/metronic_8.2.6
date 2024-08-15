@@ -122,7 +122,7 @@ Route::group(['namespace' => 'Admin'], function () {
         Route::post('/{country_id}/update', 'CitiesController@update')->name('cities.update')->middleware('permission:edit_cities');
     });
 
-   // categories
+    // categories
     Route::group(['prefix' => 'categories'], function () {
         Route::get('/', 'CategoriesController@index')->name('categories.index')->middleware('permission:show_categories');
         Route::get('/load', 'CategoriesController@load')->name('categories.load')->middleware('permission:show_categories');
@@ -215,15 +215,15 @@ Route::group(['namespace' => 'Admin'], function () {
 
         // members
         Route::group(['prefix' => 'members'], function () {
-            Route::get('/', 'MemberController@index')->name('users.members.index');
-            Route::get('/load', 'MemberController@load')->name('users.members.load');
-            Route::post('/delete', 'MemberController@destroy')->name('users.members.destroy');
-            Route::post('/disable', 'MemberController@disable')->name('users.members.disable');
-            Route::post('/activate', 'MemberController@activate')->name('users.members.activate');
-            Route::get('/create', 'MemberController@create')->name('users.members.create');
-            Route::post('/store', 'MemberController@store')->name('users.members.store');
-            Route::get('/edit/{id}', 'MemberController@edit')->name('users.members.edit');
-            Route::post('/update', 'MemberController@update')->name('users.members.update');
+            Route::get('/', 'MemberController@index')->name('users.members.index')->middleware('permission:show_members');
+            Route::get('/load', 'MemberController@load')->name('users.members.load')->middleware('permission:show_members');
+            Route::post('/delete', 'MemberController@destroy')->name('users.members.destroy')->middleware('permission:delete_members');
+            Route::post('/disable', 'MemberController@disable')->name('users.members.disable')->middleware('permission:disable_members');
+            Route::post('/activate', 'MemberController@activate')->name('users.members.activate')->middleware('permission:activate_members');
+            Route::get('/create', 'MemberController@create')->name('users.members.create')->middleware('permission:add_members');
+            Route::post('/store', 'MemberController@store')->name('users.members.store')->middleware('permission:add_members');
+            Route::get('/edit/{id}', 'MemberController@edit')->name('users.members.edit')->middleware('permission:edit_members');
+            Route::post('/update', 'MemberController@update')->name('users.members.update')->middleware('permission:edit_members');
         });
 
     });
