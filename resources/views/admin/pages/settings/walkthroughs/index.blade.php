@@ -66,134 +66,141 @@
                             <!--begin::Toolbar-->
                             <div class="d-flex justify-content-end" data-kt-table-toolbar="base">
                                 <!--begin::Filter-->
-                                <button type="button" class="btn btn-light-primary me-3" data-kt-menu-trigger="click"
-                                        data-kt-menu-placement="bottom-end">
-                                    <i class="ki-duotone ki-filter fs-2">
-                                        <span class="path1"></span>
-                                        <span class="path2"></span>
-                                    </i>{{admin('Filter')}}</button>
-                                <!--begin::Menu 1-->
-                                <div class="menu menu-sub menu-sub-dropdown w-300px w-md-325px" data-kt-menu="true">
-                                    <!--begin::Header-->
-                                    <div class="px-7 py-5">
-                                        <div class="fs-5 text-gray-900 fw-bold">{{admin('Filter Options')}}</div>
-                                    </div>
-                                    <!--end::Header-->
-                                    <!--begin::Separator-->
-                                    <div class="separator border-gray-200"></div>
-                                    <!--end::Separator-->
-                                    <!--begin::Content-->
-                                    <div class="px-7 py-5" data-kt-table-filter="form">
-                                        <!--begin::Input group-->
-                                        <div class="mb-10">
-                                            <label class="form-label fs-6 fw-semibold">{{admin('ID')}}</label>
-                                            <input type="text" class="form-control form-control-solid w-250px ps-12"
-                                                   placeholder="{{admin('ID')}}"
-                                                   data-kt-table-filter="id" name="id" id="id">
+                                @if (auth()->user()->hasPermission('filter_walkthroughs'))
+                                    <button type="button" class="btn btn-light-primary me-3"
+                                            data-kt-menu-trigger="click"
+                                            data-kt-menu-placement="bottom-end">
+                                        <i class="ki-duotone ki-filter fs-2">
+                                            <span class="path1"></span>
+                                            <span class="path2"></span>
+                                        </i>{{admin('Filter')}}</button>
+                                    <!--begin::Menu 1-->
+                                    <div class="menu menu-sub menu-sub-dropdown w-300px w-md-325px" data-kt-menu="true">
+                                        <!--begin::Header-->
+                                        <div class="px-7 py-5">
+                                            <div class="fs-5 text-gray-900 fw-bold">{{admin('Filter Options')}}</div>
                                         </div>
-                                        <!--end::Input group-->
-                                        <!--begin::Input group-->
-                                        <div class="mb-10">
-                                            <label class="form-label fs-6 fw-semibold">{{admin('Title')}}</label>
-                                            <input type="text" class="form-control form-control-solid w-250px ps-12"
-                                                   placeholder="{{admin('Title')}}"
-                                                   data-kt-table-filter="title" name="title" id="title">
-                                        </div>
-                                        <!--end::Input group-->
+                                        <!--end::Header-->
+                                        <!--begin::Separator-->
+                                        <div class="separator border-gray-200"></div>
+                                        <!--end::Separator-->
+                                        <!--begin::Content-->
+                                        <div class="px-7 py-5" data-kt-table-filter="form">
+                                            <!--begin::Input group-->
+                                            <div class="mb-10">
+                                                <label class="form-label fs-6 fw-semibold">{{admin('ID')}}</label>
+                                                <input type="text" class="form-control form-control-solid w-250px ps-12"
+                                                       placeholder="{{admin('ID')}}"
+                                                       data-kt-table-filter="id" name="id" id="id">
+                                            </div>
+                                            <!--end::Input group-->
+                                            <!--begin::Input group-->
+                                            <div class="mb-10">
+                                                <label class="form-label fs-6 fw-semibold">{{admin('Title')}}</label>
+                                                <input type="text" class="form-control form-control-solid w-250px ps-12"
+                                                       placeholder="{{admin('Title')}}"
+                                                       data-kt-table-filter="title" name="title" id="title">
+                                            </div>
+                                            <!--end::Input group-->
 
-                                        <!--begin::Input group-->
-                                        <div class="mb-10">
-                                            <label class="form-label fs-6 fw-semibold">{{admin('Status')}}</label>
-                                            <select name="status" id="status" aria-label="{{admin('Choose')}}"
-                                                    data-control="select2" data-placeholder="{{admin('Choose')}}"
-                                                    class="form-select form-select-solid fw-bold form-select-lg"
-                                                    data-kt-select2="true" data-placeholder="Select option"
-                                                    data-allow-clear="true" data-kt-table-filter="status"
-                                                    data-hide-search="true">
-                                                <option></option>
-                                                <option value="active">{{admin('active')}}</option>
-                                                <option value="inactive">{{admin('inactive')}}</option>
-                                            </select>
-                                        </div>
-                                        <!--end::Input group-->
+                                            <!--begin::Input group-->
+                                            <div class="mb-10">
+                                                <label class="form-label fs-6 fw-semibold">{{admin('Status')}}</label>
+                                                <select name="status" id="status" aria-label="{{admin('Choose')}}"
+                                                        data-control="select2" data-placeholder="{{admin('Choose')}}"
+                                                        class="form-select form-select-solid fw-bold form-select-lg"
+                                                        data-kt-select2="true" data-placeholder="Select option"
+                                                        data-allow-clear="true" data-kt-table-filter="status"
+                                                        data-hide-search="true">
+                                                    <option></option>
+                                                    <option value="active">{{admin('active')}}</option>
+                                                    <option value="inactive">{{admin('inactive')}}</option>
+                                                </select>
+                                            </div>
+                                            <!--end::Input group-->
 
-                                        <!--begin::Actions-->
-                                        <div class="d-flex justify-content-end">
-                                            <button type="reset"
-                                                    class="btn btn-light btn-active-light-primary fw-semibold me-2 px-6"
-                                                    data-kt-menu-dismiss="true"
-                                                    data-kt-table-filter="reset">{{admin('Reset')}}
-                                            </button>
-                                            <button type="submit" class="btn btn-primary fw-semibold px-6"
-                                                    data-kt-menu-dismiss="true"
-                                                    data-kt-table-filter="filter">{{admin('Apply')}}
-                                            </button>
+                                            <!--begin::Actions-->
+                                            <div class="d-flex justify-content-end">
+                                                <button type="reset"
+                                                        class="btn btn-light btn-active-light-primary fw-semibold me-2 px-6"
+                                                        data-kt-menu-dismiss="true"
+                                                        data-kt-table-filter="reset">{{admin('Reset')}}
+                                                </button>
+                                                <button type="submit" class="btn btn-primary fw-semibold px-6"
+                                                        data-kt-menu-dismiss="true"
+                                                        data-kt-table-filter="filter">{{admin('Apply')}}
+                                                </button>
+                                            </div>
+                                            <!--end::Actions-->
                                         </div>
-                                        <!--end::Actions-->
+                                        <!--end::Content-->
                                     </div>
-                                    <!--end::Content-->
-                                </div>
-                                <!--end::Menu 1-->
+                                    <!--end::Menu 1-->
+                                @endif
                                 <!--end::Filter-->
                                 <!--begin::Export-->
                                 <!--begin::Menu wrapper-->
-                                <div id="kt_datatable_export">
-                                    <!--begin::Export dropdown-->
-                                    <button type="button" class="btn btn-light-primary me-3"
-                                            data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end"
-                                            data-bs-target="#kt_datatable_export_menu">
-                                        <i class="ki-duotone ki-exit-down fs-2"><span class="path1"></span><span
-                                                class="path2"></span></i>
-                                        {{admin('Export')}}
-                                    </button>
-                                    <!--begin::Menu-->
-                                    <div id="kt_datatable_export_menu"
-                                         class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
-                                         data-kt-menu="true">
-                                        <!--begin::Menu item-->
-                                        <div class="menu-item px-3">
-                                            <a href="#" class="menu-link px-3" data-kt-export="print">
-                                                {{admin('Print')}}
-                                            </a>
+                                @if (auth()->user()->hasPermission('export_walkthroughs'))
+                                    <div id="kt_datatable_export">
+                                        <!--begin::Export dropdown-->
+                                        <button type="button" class="btn btn-light-primary me-3"
+                                                data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end"
+                                                data-bs-target="#kt_datatable_export_menu">
+                                            <i class="ki-duotone ki-exit-down fs-2"><span class="path1"></span><span
+                                                    class="path2"></span></i>
+                                            {{admin('Export')}}
+                                        </button>
+                                        <!--begin::Menu-->
+                                        <div id="kt_datatable_export_menu"
+                                             class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
+                                             data-kt-menu="true">
+                                            <!--begin::Menu item-->
+                                            <div class="menu-item px-3">
+                                                <a href="#" class="menu-link px-3" data-kt-export="print">
+                                                    {{admin('Print')}}
+                                                </a>
+                                            </div>
+                                            <!--end::Menu item-->
+                                            <!--begin::Menu item-->
+                                            <div class="menu-item px-3">
+                                                <a href="#" class="menu-link px-3" data-kt-export="copy">
+                                                    {{admin('Copy')}}
+                                                </a>
+                                            </div>
+                                            <!--end::Menu item-->
+                                            <!--begin::Menu item-->
+                                            <div class="menu-item px-3">
+                                                <a href="#" class="menu-link px-3" data-kt-export="excel">
+                                                    {{admin('Excel')}}
+                                                </a>
+                                            </div>
+                                            <!--end::Menu item-->
+                                            <!--begin::Menu item-->
+                                            {{--                                        <div class="menu-item px-3">--}}
+                                            {{--                                            <a href="#" class="menu-link px-3" data-kt-export="csv">--}}
+                                            {{--                                                {{admin('CSV')}}--}}
+                                            {{--                                            </a>--}}
+                                            {{--                                        </div>--}}
+                                            <!--end::Menu item-->
+                                            <!--begin::Menu item-->
+                                            {{--                                        <div class="menu-item px-3">--}}
+                                            {{--                                            <a href="#" class="menu-link px-3" data-kt-export="pdf">--}}
+                                            {{--                                                {{admin('PDF')}}--}}
+                                            {{--                                            </a>--}}
+                                            {{--                                        </div>--}}
+                                            <!--end::Menu item-->
                                         </div>
-                                        <!--end::Menu item-->
-                                        <!--begin::Menu item-->
-                                        <div class="menu-item px-3">
-                                            <a href="#" class="menu-link px-3" data-kt-export="copy">
-                                                {{admin('Copy')}}
-                                            </a>
-                                        </div>
-                                        <!--end::Menu item-->
-                                        <!--begin::Menu item-->
-                                        <div class="menu-item px-3">
-                                            <a href="#" class="menu-link px-3" data-kt-export="excel">
-                                                {{admin('Excel')}}
-                                            </a>
-                                        </div>
-                                        <!--end::Menu item-->
-                                        <!--begin::Menu item-->
-                                        {{--                                        <div class="menu-item px-3">--}}
-                                        {{--                                            <a href="#" class="menu-link px-3" data-kt-export="csv">--}}
-                                        {{--                                                {{admin('CSV')}}--}}
-                                        {{--                                            </a>--}}
-                                        {{--                                        </div>--}}
-                                        <!--end::Menu item-->
-                                        <!--begin::Menu item-->
-                                        {{--                                        <div class="menu-item px-3">--}}
-                                        {{--                                            <a href="#" class="menu-link px-3" data-kt-export="pdf">--}}
-                                        {{--                                                {{admin('PDF')}}--}}
-                                        {{--                                            </a>--}}
-                                        {{--                                        </div>--}}
-                                        <!--end::Menu item-->
+                                        <!--end::Menu-->
+                                        <!--end::Export dropdown-->
                                     </div>
-                                    <!--end::Menu-->
-                                    <!--end::Export dropdown-->
-                                </div>
-                                <div id="kt_datatable_buttons" class="d-none"></div>
+                                    <div id="kt_datatable_buttons" class="d-none"></div>
+                                @endif
                                 <!--end::Dropdown wrapper-->
                                 <!--begin::Add Record-->
-                                <a href="{{route('admin.settings.walkthroughs.create')}}" class="btn btn-primary">
-                                    <i class="ki-duotone ki-plus fs-2"></i>{{admin('New Record')}}</a>
+                                @if (auth()->user()->hasPermission('add_walkthroughs'))
+                                    <a href="{{route('admin.settings.walkthroughs.create')}}" class="btn btn-primary">
+                                        <i class="ki-duotone ki-plus fs-2"></i>{{admin('New Record')}}</a>
+                                @endif
                                 <!--end::Add Record-->
                                 <!--end::Toolbar-->
                             </div>
@@ -282,23 +289,31 @@
                                         x = x + '<i class="ki-duotone ki-down fs-5 m-0"></i></a>';
                                         x = x + '<div class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-125px py-4" data-kt-menu="true">';
                                         // edit
-                                        x = x + '<div class="menu-item px-3">';
+                                        @if (auth()->user()->hasPermission('edit_walkthroughs'))
+                                            x = x + '<div class="menu-item px-3">';
                                         x = x + '<a href="/admin/settings/walkthroughs/edit/' + full.id + '" class="menu-link px-3">{{admin('Edit')}}</a>';
                                         x = x + '</div>';
+                                        @endif
                                         // delete
-                                        x = x + '<div class="menu-item px-3">';
+                                        @if (auth()->user()->hasPermission('delete_walkthroughs'))
+                                            x = x + '<div class="menu-item px-3">';
                                         x = x + '<a href="#" data-kt-table-filter="delete_row" class="menu-link px-3">{{admin('Delete')}}</a>';
                                         x = x + '</div>';
+                                        @endif
                                         if (full.status === 'active') {
                                             // disable
-                                            x = x + '<div class="menu-item px-3">';
+                                            @if (auth()->user()->hasPermission('disable_walkthroughs'))
+                                                x = x + '<div class="menu-item px-3">';
                                             x = x + '<a href="#" data-kt-table-filter="disable_row" class="menu-link px-3">{{admin('Disable')}}</a>';
                                             x = x + '</div>';
+                                            @endif
                                         } else {
                                             // active
-                                            x = x + '<div class="menu-item px-3">';
+                                            @if (auth()->user()->hasPermission('activate_walkthroughs'))
+                                                x = x + '<div class="menu-item px-3">';
                                             x = x + '<a href="#" data-kt-table-filter="active_row" class="menu-link px-3">{{admin('Activate')}}</a>';
                                             x = x + '</div>';
+                                            @endif
                                         }
                                         x = x + '</div>';
                                         return x;

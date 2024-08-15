@@ -82,15 +82,15 @@ Route::group(['namespace' => 'Admin'], function () {
 
         // walkthroughs
         Route::group(['prefix' => 'walkthroughs'], function () {
-            Route::get('/', 'WalkthroughsController@index')->name('settings.walkthroughs.index');
-            Route::get('/load', 'WalkthroughsController@load')->name('settings.walkthroughs.load');
-            Route::post('/delete', 'WalkthroughsController@destroy')->name('settings.walkthroughs.destroy');
-            Route::post('/disable', 'WalkthroughsController@disable')->name('settings.walkthroughs.disable');
-            Route::post('/activate', 'WalkthroughsController@activate')->name('settings.walkthroughs.activate');
-            Route::get('/create', 'WalkthroughsController@create')->name('settings.walkthroughs.create');
-            Route::post('/store', 'WalkthroughsController@store')->name('settings.walkthroughs.store');
-            Route::get('/edit/{id}', 'WalkthroughsController@edit')->name('settings.walkthroughs.edit');
-            Route::post('/update', 'WalkthroughsController@update')->name('settings.walkthroughs.update');
+            Route::get('/', 'WalkthroughsController@index')->name('settings.walkthroughs.index')->middleware('permission:show_walkthroughs');
+            Route::get('/load', 'WalkthroughsController@load')->name('settings.walkthroughs.load')->middleware('permission:show_walkthroughs');
+            Route::post('/delete', 'WalkthroughsController@destroy')->name('settings.walkthroughs.destroy')->middleware('permission:delete_walkthroughs');
+            Route::post('/disable', 'WalkthroughsController@disable')->name('settings.walkthroughs.disable')->middleware('permission:disable_walkthroughs');
+            Route::post('/activate', 'WalkthroughsController@activate')->name('settings.walkthroughs.activate')->middleware('permission:activate_walkthroughs');
+            Route::get('/create', 'WalkthroughsController@create')->name('settings.walkthroughs.create')->middleware('permission:add_walkthroughs');
+            Route::post('/store', 'WalkthroughsController@store')->name('settings.walkthroughs.store')->middleware('permission:add_walkthroughs');
+            Route::get('/edit/{id}', 'WalkthroughsController@edit')->name('settings.walkthroughs.edit')->middleware('permission:edit_walkthroughs');
+            Route::post('/update', 'WalkthroughsController@update')->name('settings.walkthroughs.update')->middleware('permission:edit_walkthroughs');
         });
 
     });
