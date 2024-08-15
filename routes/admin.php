@@ -124,15 +124,15 @@ Route::group(['namespace' => 'Admin'], function () {
 
    // categories
     Route::group(['prefix' => 'categories'], function () {
-        Route::get('/', 'CategoriesController@index')->name('categories.index');
-        Route::get('/load', 'CategoriesController@load')->name('categories.load');
-        Route::post('/delete', 'CategoriesController@destroy')->name('categories.destroy');
-        Route::post('/disable', 'CategoriesController@disable')->name('categories.disable');
-        Route::post('/activate', 'CategoriesController@activate')->name('categories.activate');
-        Route::get('/create', 'CategoriesController@create')->name('categories.create');
-        Route::post('/store', 'CategoriesController@store')->name('categories.store');
-        Route::get('/edit/{id}', 'CategoriesController@edit')->name('categories.edit');
-        Route::post('/update', 'CategoriesController@update')->name('categories.update');
+        Route::get('/', 'CategoriesController@index')->name('categories.index')->middleware('permission:show_categories');
+        Route::get('/load', 'CategoriesController@load')->name('categories.load')->middleware('permission:show_categories');
+        Route::post('/delete', 'CategoriesController@destroy')->name('categories.destroy')->middleware('permission:delete_categories');
+        Route::post('/disable', 'CategoriesController@disable')->name('categories.disable')->middleware('permission:disable_categories');
+        Route::post('/activate', 'CategoriesController@activate')->name('categories.activate')->middleware('permission:activate_categories');
+        Route::get('/create', 'CategoriesController@create')->name('categories.create')->middleware('permission:add_categories');
+        Route::post('/store', 'CategoriesController@store')->name('categories.store')->middleware('permission:add_categories');
+        Route::get('/edit/{id}', 'CategoriesController@edit')->name('categories.edit')->middleware('permission:edit_categories');
+        Route::post('/update', 'CategoriesController@update')->name('categories.update')->middleware('permission:edit_categories');
     });
 
     // sub_categories
