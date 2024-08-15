@@ -137,15 +137,15 @@ Route::group(['namespace' => 'Admin'], function () {
 
     // sub_categories
     Route::group(['prefix' => 'sub_categories'], function () {
-        Route::get('/{category_id}', 'SubCategoriesController@index')->name('sub_categories.index');
-        Route::get('/{category_id}/load', 'SubCategoriesController@load')->name('sub_categories.load');
-        Route::post('/{category_id}/delete', 'SubCategoriesController@destroy')->name('sub_categories.destroy');
-        Route::post('/{category_id}/disable', 'SubCategoriesController@disable')->name('sub_categories.disable');
-        Route::post('/{category_id}/activate', 'SubCategoriesController@activate')->name('sub_categories.activate');
-        Route::get('/{category_id}/create', 'SubCategoriesController@create')->name('sub_categories.create');
-        Route::post('/{category_id}/store', 'SubCategoriesController@store')->name('sub_categories.store');
-        Route::get('/{category_id}/edit/{id}', 'SubCategoriesController@edit')->name('sub_categories.edit');
-        Route::post('/{category_id}/update', 'SubCategoriesController@update')->name('sub_categories.update');
+        Route::get('/{category_id}', 'SubCategoriesController@index')->name('sub_categories.index')->middleware('permission:show_sub_categories');
+        Route::get('/{category_id}/load', 'SubCategoriesController@load')->name('sub_categories.load')->middleware('permission:show_sub_categories');
+        Route::post('/{category_id}/delete', 'SubCategoriesController@destroy')->name('sub_categories.destroy')->middleware('permission:delete_sub_categories');
+        Route::post('/{category_id}/disable', 'SubCategoriesController@disable')->name('sub_categories.disable')->middleware('permission:disable_sub_categories');
+        Route::post('/{category_id}/activate', 'SubCategoriesController@activate')->name('sub_categories.activate')->middleware('permission:activate_sub_categories');
+        Route::get('/{category_id}/create', 'SubCategoriesController@create')->name('sub_categories.create')->middleware('permission:add_sub_categories');
+        Route::post('/{category_id}/store', 'SubCategoriesController@store')->name('sub_categories.store')->middleware('permission:add_sub_categories');
+        Route::get('/{category_id}/edit/{id}', 'SubCategoriesController@edit')->name('sub_categories.edit')->middleware('permission:edit_sub_categories');
+        Route::post('/{category_id}/update', 'SubCategoriesController@update')->name('sub_categories.update')->middleware('permission:edit_sub_categories');
     });
 
     // extra_sub_categories
