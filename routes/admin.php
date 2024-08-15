@@ -163,12 +163,12 @@ Route::group(['namespace' => 'Admin'], function () {
 
     // admin_contacts
     Route::group(['prefix' => 'admin_contacts'], function () {
-        Route::get('/', 'AdminContactsController@index')->name('admin_contacts.index');
-        Route::get('/load', 'AdminContactsController@load')->name('admin_contacts.load');
-        Route::get('/details/{id}', 'AdminContactsController@show')->name('admin_contacts.show');
-        Route::post('/delete', 'AdminContactsController@destroy')->name('admin_contacts.destroy');
-        Route::post('/disable', 'AdminContactsController@disable')->name('admin_contacts.disable');
-        Route::post('/activate', 'AdminContactsController@activate')->name('admin_contacts.activate');
+        Route::get('/', 'AdminContactsController@index')->name('admin_contacts.index')->middleware('permission:show_admin_contacts');
+        Route::get('/load', 'AdminContactsController@load')->name('admin_contacts.load')->middleware('permission:show_admin_contacts');
+        Route::get('/details/{id}', 'AdminContactsController@show')->name('admin_contacts.show')->middleware('permission:show_extra_sub_categories');
+        Route::post('/delete', 'AdminContactsController@destroy')->name('admin_contacts.destroy')->middleware('permission:delete_admin_contacts');
+        Route::post('/disable', 'AdminContactsController@disable')->name('admin_contacts.disable')->middleware('permission:disable_admin_contacts');
+        Route::post('/activate', 'AdminContactsController@activate')->name('admin_contacts.activate')->middleware('permission:activate_admin_contacts');
     });
 
     // users
