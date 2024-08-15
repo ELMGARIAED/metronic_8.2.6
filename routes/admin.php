@@ -150,15 +150,15 @@ Route::group(['namespace' => 'Admin'], function () {
 
     // extra_sub_categories
     Route::group(['prefix' => 'extra_sub_categories'], function () {
-        Route::get('/{category_id}/{sub_category_id}', 'ExtraSubCategoriesController@index')->name('extra_sub_categories.index');
-        Route::get('/{category_id}/{sub_category_id}/load', 'ExtraSubCategoriesController@load')->name('extra_sub_categories.load');
-        Route::post('/{category_id}/{sub_category_id}/delete', 'ExtraSubCategoriesController@destroy')->name('extra_sub_categories.destroy');
-        Route::post('/{category_id}/{sub_category_id}/disable', 'ExtraSubCategoriesController@disable')->name('extra_sub_categories.disable');
-        Route::post('/{category_id}/{sub_category_id}/activate', 'ExtraSubCategoriesController@activate')->name('extra_sub_categories.activate');
-        Route::get('/{category_id}/{sub_category_id}/create', 'ExtraSubCategoriesController@create')->name('extra_sub_categories.create');
-        Route::post('/{category_id}/{sub_category_id}/store', 'ExtraSubCategoriesController@store')->name('extra_sub_categories.store');
-        Route::get('/{category_id}/{sub_category_id}/edit/{id}', 'ExtraSubCategoriesController@edit')->name('extra_sub_categories.edit');
-        Route::post('/{category_id}/{sub_category_id}/update', 'ExtraSubCategoriesController@update')->name('extra_sub_categories.update');
+        Route::get('/{category_id}/{sub_category_id}', 'ExtraSubCategoriesController@index')->name('extra_sub_categories.index')->middleware('permission:show_extra_sub_categories');
+        Route::get('/{category_id}/{sub_category_id}/load', 'ExtraSubCategoriesController@load')->name('extra_sub_categories.load')->middleware('permission:show_extra_sub_categories');
+        Route::post('/{category_id}/{sub_category_id}/delete', 'ExtraSubCategoriesController@destroy')->name('extra_sub_categories.destroy')->middleware('permission:delete_extra_sub_categories');
+        Route::post('/{category_id}/{sub_category_id}/disable', 'ExtraSubCategoriesController@disable')->name('extra_sub_categories.disable')->middleware('permission:disable_extra_sub_categories');
+        Route::post('/{category_id}/{sub_category_id}/activate', 'ExtraSubCategoriesController@activate')->name('extra_sub_categories.activate')->middleware('permission:activate_extra_sub_categories');
+        Route::get('/{category_id}/{sub_category_id}/create', 'ExtraSubCategoriesController@create')->name('extra_sub_categories.create')->middleware('permission:add_extra_sub_categories');
+        Route::post('/{category_id}/{sub_category_id}/store', 'ExtraSubCategoriesController@store')->name('extra_sub_categories.store')->middleware('permission:add_extra_sub_categories');
+        Route::get('/{category_id}/{sub_category_id}/edit/{id}', 'ExtraSubCategoriesController@edit')->name('extra_sub_categories.edit')->middleware('permission:edit_extra_sub_categories');
+        Route::post('/{category_id}/{sub_category_id}/update', 'ExtraSubCategoriesController@update')->name('extra_sub_categories.update')->middleware('permission:edit_extra_sub_categories');
     });
 
     // admin_contacts
