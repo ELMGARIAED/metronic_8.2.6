@@ -66,6 +66,7 @@
                             <!--begin::Toolbar-->
                             <div class="d-flex justify-content-end" data-kt-table-toolbar="base">
                                 <!--begin::Filter-->
+                                @if (auth()->user()->hasPermission('filter_currencies'))
                                 <button type="button" class="btn btn-light-primary me-3" data-kt-menu-trigger="click"
                                         data-kt-menu-placement="bottom-end">
                                     <i class="ki-duotone ki-filter fs-2">
@@ -141,9 +142,11 @@
                                     <!--end::Content-->
                                 </div>
                                 <!--end::Menu 1-->
+                                @endif
                                 <!--end::Filter-->
                                 <!--begin::Export-->
                                 <!--begin::Menu wrapper-->
+                                @if (auth()->user()->hasPermission('export_currencies'))
                                 <div id="kt_datatable_export">
                                     <!--begin::Export dropdown-->
                                     <button type="button" class="btn btn-light-primary me-3"
@@ -197,10 +200,13 @@
                                     <!--end::Export dropdown-->
                                 </div>
                                 <div id="kt_datatable_buttons" class="d-none"></div>
+                                @endif
                                 <!--end::Dropdown wrapper-->
                                 <!--begin::Add Record-->
+                                @if (auth()->user()->hasPermission('add_currencies'))
                                 <a href="{{route('admin.settings.currencies.create')}}" class="btn btn-primary">
                                     <i class="ki-duotone ki-plus fs-2"></i>{{admin('New Record')}}</a>
+                                @endif
                                 <!--end::Add Record-->
                                 <!--end::Toolbar-->
                             </div>
@@ -292,23 +298,31 @@
                                         x = x + '<i class="ki-duotone ki-down fs-5 m-0"></i></a>';
                                         x = x + '<div class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-125px py-4" data-kt-menu="true">';
                                         // edit
+                                        @if (auth()->user()->hasPermission('edit_currencies'))
                                         x = x + '<div class="menu-item px-3">';
                                         x = x + '<a href="/admin/settings/currencies/edit/' + full.id + '" class="menu-link px-3">{{admin('Edit')}}</a>';
                                         x = x + '</div>';
+                                        @endif
                                         // delete
+                                        @if (auth()->user()->hasPermission('delete_currencies'))
                                         x = x + '<div class="menu-item px-3">';
                                         x = x + '<a href="#" data-kt-table-filter="delete_row" class="menu-link px-3">{{admin('Delete')}}</a>';
                                         x = x + '</div>';
+                                        @endif
                                         if (full.status === 'active') {
                                             // disable
+                                            @if (auth()->user()->hasPermission('disable_currencies'))
                                             x = x + '<div class="menu-item px-3">';
                                             x = x + '<a href="#" data-kt-table-filter="disable_row" class="menu-link px-3">{{admin('Disable')}}</a>';
                                             x = x + '</div>';
+                                            @endif
                                         } else {
                                             // active
+                                            @if (auth()->user()->hasPermission('activate_currencies'))
                                             x = x + '<div class="menu-item px-3">';
                                             x = x + '<a href="#" data-kt-table-filter="active_row" class="menu-link px-3">{{admin('Activate')}}</a>';
                                             x = x + '</div>';
+                                            @endif
                                         }
                                         x = x + '</div>';
                                         return x;

@@ -56,15 +56,15 @@ Route::group(['namespace' => 'Admin'], function () {
 
         // currencies
         Route::group(['prefix' => 'currencies'], function () {
-            Route::get('/', 'CurrenciesController@index')->name('settings.currencies.index');
-            Route::get('/load', 'CurrenciesController@load')->name('settings.currencies.load');
-            Route::post('/delete', 'CurrenciesController@destroy')->name('settings.currencies.destroy');
-            Route::post('/disable', 'CurrenciesController@disable')->name('settings.currencies.disable');
-            Route::post('/activate', 'CurrenciesController@activate')->name('settings.currencies.activate');
-            Route::get('/create', 'CurrenciesController@create')->name('settings.currencies.create');
-            Route::post('/store', 'CurrenciesController@store')->name('settings.currencies.store');
-            Route::get('/edit/{id}', 'CurrenciesController@edit')->name('settings.currencies.edit');
-            Route::post('/update', 'CurrenciesController@update')->name('settings.currencies.update');
+            Route::get('/', 'CurrenciesController@index')->name('settings.currencies.index')->middleware('permission:show_currencies');
+            Route::get('/load', 'CurrenciesController@load')->name('settings.currencies.load')->middleware('permission:show_currencies');
+            Route::post('/delete', 'CurrenciesController@destroy')->name('settings.currencies.destroy')->middleware('permission:delete_currencies');
+            Route::post('/disable', 'CurrenciesController@disable')->name('settings.currencies.disable')->middleware('permission:disable_currencies');
+            Route::post('/activate', 'CurrenciesController@activate')->name('settings.currencies.activate')->middleware('permission:activate_currencies');
+            Route::get('/create', 'CurrenciesController@create')->name('settings.currencies.create')->middleware('permission:add_currencies');
+            Route::post('/store', 'CurrenciesController@store')->name('settings.currencies.store')->middleware('permission:add_currencies');
+            Route::get('/edit/{id}', 'CurrenciesController@edit')->name('settings.currencies.edit')->middleware('permission:edit_currencies');
+            Route::post('/update', 'CurrenciesController@update')->name('settings.currencies.update')->middleware('permission:edit_currencies');
         });
 
         // faqs
