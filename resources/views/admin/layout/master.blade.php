@@ -5,7 +5,8 @@
 <head>
     <title>{{admin('Dashboard')}} | @yield('pageTitle')</title>
     <meta charset="utf-8"/>
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+{{--    <meta name="viewport" content="width=device-width, initial-scale=1">--}}
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <link rel="shortcut icon" href="{{ asset('/adminAssets/media/logos/favicon.ico') }}"/>
     <!--begin::Fonts(mandatory for all pages)-->
@@ -25,6 +26,9 @@
         <style>
             body {
                 font-family: 'Cairo';
+            }
+            .select2-container--open {
+                z-index: 999999 !important;
             }
         </style>
     @endif
@@ -98,6 +102,22 @@
 <!--begin::Drawers-->
 @yield('drawers')
 <!--end::Drawers-->
+<!--begin::Image Modal-->
+<div class="modal fade" id="imageModal" tabindex="-1" aria-labelledby="imageModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content" style="width: 100%;height: auto;">
+            <div class="modal-header">
+                <h5 class="modal-title" id="imageModalLabel">{{admin('File Preview')}}</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body d-flex justify-content-center align-items-center" style="min-height: 400px;">
+                <img id="modal-image" src="" alt="" style="display: none; max-width: 100%; max-height: 100%;">
+                <video id="modal-video" controls style="display: none; max-width: 100%; max-height: 100%;"></video>
+            </div>
+        </div>
+    </div>
+</div>
+<!--end::Image Modal-->
 <!--begin::Scrolltop-->
 <div id="kt_scrolltop" class="scrolltop" data-kt-scrolltop="true">
     <i class="ki-duotone ki-arrow-up">
@@ -115,6 +135,41 @@
 <script src="{{ asset('/adminAssets/js/scripts.bundle.js') }}" type="text/javascript"></script>
 <!--end::Global Javascript Bundle-->
 @yield('scripts')
+<script>
+    function showMediaInModal(mediaSrc) {
+        const modalImage = document.getElementById('modal-image');
+        const modalVideo = document.getElementById('modal-video');
+
+        // Hide both elements initially
+        modalImage.style.display = 'none';
+        modalVideo.style.display = 'none';
+
+        // Determine if the mediaSrc is an image or video based on the file extension
+        var fileExtension = mediaSrc.split('.').pop().toLowerCase();
+        const imageExtensions = ['jpg', 'jpeg', 'png', 'gif', 'bmp', 'webp'];
+        const videoExtensions = ['mp4', 'webm', 'ogg', 'mov', 'avi', 'mkv'];
+        // check if fileExtension contain query string , then remove it
+        const queryStringIndex = fileExtension.indexOf('?');
+        if (queryStringIndex !== -1) {
+            fileExtension = fileExtension.substring(0, queryStringIndex);
+        }
+
+        if (imageExtensions.includes(fileExtension)) {
+            // It's an image
+            modalImage.src = mediaSrc;
+            modalImage.style.display = 'block'; // Show the image
+        } else if (videoExtensions.includes(fileExtension)) {
+            // It's a video
+            modalVideo.src = mediaSrc;
+            modalVideo.style.display = 'block'; // Show the video
+        } else {
+        }
+
+        // Show the modal
+        const imageModal = new bootstrap.Modal(document.getElementById('imageModal'));
+        imageModal.show();
+    }
+</script>
 <!--end::Javascript-->
 </body>
 <!--end::Body-->

@@ -133,9 +133,9 @@
                                                 <select name="status" id="status" aria-label="{{admin('Choose')}}"
                                                         data-control="select2" data-placeholder="{{admin('Choose')}}"
                                                         class="form-select form-select-solid fw-bold form-select-lg"
-                                                        data-kt-select2="true" data-placeholder="Select option"
+                                                        data-kt-select2="true"
                                                         data-allow-clear="true" data-kt-table-filter="status"
-                                                        data-hide-search="true">
+                                                        >
                                                     <option></option>
                                                     <option value="active">{{admin('active')}}</option>
                                                     <option value="inactive">{{admin('inactive')}}</option>
@@ -148,9 +148,9 @@
                                                 <select name="role_id" id="role_id" aria-label="{{admin('Choose')}}"
                                                         data-control="select2" data-placeholder="{{admin('Choose')}}"
                                                         class="form-select form-select-solid fw-bold form-select-lg"
-                                                        data-kt-select2="true" data-placeholder="Select option"
+                                                        data-kt-select2="true"
                                                         data-allow-clear="true" data-kt-table-filter="status"
-                                                        data-hide-search="true">
+                                                        >
                                                     <option></option>
                                                 </select>
                                             </div>
@@ -162,9 +162,9 @@
                                                         aria-label="{{admin('Choose')}}"
                                                         data-control="select2" data-placeholder="{{admin('Choose')}}"
                                                         class="form-select form-select-solid fw-bold form-select-lg"
-                                                        data-kt-select2="true" data-placeholder="Select option"
+                                                        data-kt-select2="true"
                                                         data-allow-clear="true" data-kt-table-filter="status"
-                                                        data-hide-search="true">
+                                                        >
                                                     <option></option>
                                                 </select>
                                             </div>
@@ -341,7 +341,9 @@
                     placeholder: "{{admin('Choose')}}"
                 });
                 $('#status').select2({
-                    placeholder: "{{admin('Choose')}}"
+                    placeholder: "{{admin('Choose')}}",
+                    allowClear: true,
+                    dropdownParent: $('#status').closest('.menu-sub-dropdown'),
                 });
                 $(document).ready(function () {
                     feedAdminRoles();
@@ -357,6 +359,7 @@
                         $('#role_id').select2({
                             placeholder: '{{admin('Choose')}}',
                             allowClear: true,
+                            dropdownParent: $('#role_id').closest('.menu-sub-dropdown'),
                             ajax: {
                                 url: '{{route('admin.loadAdminRoles')}}',
                                 dataType: 'json',
@@ -397,10 +400,11 @@
 
                         $('#country_id').select2({
                             placeholder: '{{admin('Choose')}}',
+                            allowClear: true,
+                            dropdownParent: $('#country_id').closest('.menu-sub-dropdown'),
                             minimumResultsForSearch: Infinity,
                             templateSelection: optionFormat,
                             templateResult: optionFormat,
-                            allowClear: true,
                             ajax: {
                                 url: '{{route('admin.loadCountries')}}',
                                 dataType: 'json',
@@ -540,7 +544,7 @@
                                     render: function (data, type, full, meta) {
                                         return '<div class="symbol symbol-circle symbol-50px overflow-hidden me-3">' +
                                             '<div class="symbol-label">' +
-                                            '<img src="' + full.profile_image + '" alt="' + full.full_name + '" class="w-100" />' +
+                                            '<img src="' + full.profile_image + '" alt="' + full.full_name + '" class="w-50" onclick="showMediaInModal(\'' + full.profile_image + '\')"/>' +
                                             '</div>' +
                                             '</div>' +
                                             '<div class="d-flex flex-column">' + full.full_name +

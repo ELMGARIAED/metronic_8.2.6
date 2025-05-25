@@ -117,9 +117,9 @@
                                                 <select name="status" id="status" aria-label="{{admin('Choose')}}"
                                                         data-control="select2" data-placeholder="{{admin('Choose')}}"
                                                         class="form-select form-select-solid fw-bold form-select-lg"
-                                                        data-kt-select2="true" data-placeholder="Select option"
+                                                        data-kt-select2="true"
                                                         data-allow-clear="true" data-kt-table-filter="status"
-                                                        data-hide-search="true">
+                                                        >
                                                     <option></option>
                                                     <option value="active">{{admin('active')}}</option>
                                                     <option value="inactive">{{admin('inactive')}}</option>
@@ -250,6 +250,11 @@
             <script src="{{ asset('/adminAssets/plugins/custom/datatables/datatables.bundle.js') }}"
                     type="text/javascript"></script>
             <script>
+                $('#status').select2({
+                    placeholder: "{{admin('Choose')}}",
+                    allowClear: true,
+                    dropdownParent: $('#status').closest('.menu-sub-dropdown'),
+                });
                 "use strict";
                 // Class definition
                 const KTDatatablesServerSide = function () {
@@ -356,7 +361,7 @@
                                     render: function (data, type, full, meta) {
                                         return '<div class="symbol symbol-circle symbol-50px overflow-hidden me-3"> ' +
                                             '<div class="symbol-label"> ' +
-                                            '<img src="' + full.flag_image + '" alt="image" class="w-100"> ' +
+                                            '<img src="' + full.flag_image + '" alt="image" class="w-50" onclick="showMediaInModal(\'' + full.flag_image + '\')"> ' +
                                             '</div> ' +
                                             '</div>';
                                     },

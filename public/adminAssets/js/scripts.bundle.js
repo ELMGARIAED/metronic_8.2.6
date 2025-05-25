@@ -7703,6 +7703,69 @@ var KTAppLayoutBuilder = function() {
 // On document ready
 KTUtil.onDOMContentLoaded(function() {
     KTAppLayoutBuilder.init();
+    const dropdownMenu = document.querySelector('[data-kt-menu="true"]');
+    const dateInputs = document.querySelectorAll("#start_date, #end_date");
+    const flatpickrCalendars = document.querySelectorAll(".flatpickr-calendar");
+    if (dropdownMenu) {
+        // Prevent dropdown from closing when interacting with Flatpickr inputs
+        dateInputs.forEach((input) => {
+            input.addEventListener("focus", () => {
+                dropdownMenu.setAttribute("data-kt-menu-dismiss", "false");
+            });
+
+            input.addEventListener("blur", () => {
+                setTimeout(() => {
+                    if (!document.querySelector(".flatpickr-calendar.open")) {
+                        dropdownMenu.setAttribute("data-kt-menu-dismiss", "true");
+                    }
+                }, 300); // Delay to ensure the calendar state is captured
+            });
+        });
+
+        // Prevent clicks inside the Flatpickr calendar from closing the dropdown
+        document.addEventListener("click", (event) => {
+            if (event.target.closest(".flatpickr-calendar")) {
+                dropdownMenu.setAttribute("data-kt-menu-dismiss", "false");
+                event.stopPropagation();
+            } else {
+                dropdownMenu.setAttribute("data-kt-menu-dismiss", "true");
+            }
+        });
+
+        // Explicitly handle clicks on the month navigation
+        flatpickrCalendars.forEach((calendar) => {
+            calendar.addEventListener("click", (event) => {
+                if (event.target.closest(".flatpickr-months")) {
+                    dropdownMenu.setAttribute("data-kt-menu-dismiss", "false");
+                    event.stopPropagation();
+                }
+            });
+        });
+    }
+    document.addEventListener('focusin', function (e) {
+        // Prevent Metronic or Bootstrap dropdown from closing on mobile due to focus inside select2
+        if ($(e.target).closest('.select2-container').length) {
+            e.stopPropagation();
+        }
+    }, true);
+
+    $(document).on('select2:open', function (e) {
+        let $dropdown = $(e.target).closest('.menu-sub-dropdown');
+        if ($dropdown.length) {
+            $dropdown.addClass('keep-open');
+        }
+    });
+    $(document).on('select2:close', function (e) {
+        let $dropdown = $(e.target).closest('.menu-sub-dropdown');
+        if ($dropdown.length) {
+            $dropdown.removeClass('keep-open');
+        }
+    });
+    document.addEventListener('click', function (event) {
+        if ($(event.target).closest('.keep-open').length > 0) {
+            event.stopPropagation();
+        }
+    }, true);
 });
 "use strict";
 

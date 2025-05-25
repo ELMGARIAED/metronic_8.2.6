@@ -48089,6 +48089,8 @@ readers do not read off random characters that represent icons */
 .select2-container--bootstrap5 .select2-selection--multiple .select2-selection__choice .select2-selection__choice__remove {
     height: 0.6rem;
     width: 0.6rem;
+    left: 5px;
+    right: auto;
 }
 
 .select2-container--bootstrap5 .select2-selection--multiple.form-select-sm {

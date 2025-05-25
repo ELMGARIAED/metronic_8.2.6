@@ -86,6 +86,24 @@ function default_image(): string
 }
 
 /**
+ * default video function
+ * @return string
+ */
+function default_video(): string
+{
+    return asset("/uploads/placeholder/default_video.png");
+}
+
+/**
+ * default audio function
+ * @return string
+ */
+function default_audio(): string
+{
+    return asset("/uploads/placeholder/default_audio.png");
+}
+
+/**
  * Helper function to generate random string code
  * @param int|null $length
  * @return string
@@ -303,6 +321,29 @@ function uploadFileImage($file, string $path = ''): false|string
 }
 
 /**
+ * upload file
+ * @param $file
+ * @param string $path
+ * @return false|string
+ */
+function uploadFile($file, string $path = ''): false|string
+{
+    $name = Str::random(16);
+    $fileExtension = $file->getClientOriginalExtension();
+    $fileName = $name . '.' . $fileExtension;
+    $folderName = Carbon::now()->toDateString();
+    $savedPath = '/uploads/files/' . $path . '/' . $folderName . '/' . $fileName;
+    Storage::disk('public')->putFileAs(
+        '/uploads/files/' . $path . '/' . $folderName,
+        $file,
+        $fileName
+    );
+//    $savedFolder = '/uploads/files/' . $path . '/' . $folderName;
+//    uploadFileToCDN($savedFolder,$file,$fileName);
+    return $savedPath;
+}
+
+/**
  * upload image to cdn
  * @param $path
  * @param $file
@@ -314,4 +355,22 @@ function uploadImageToCDN($path, $file): void
     $disk->put($path, $file);
 }
 
+function uploadFileToCDN($folder, $file, $fileName): void
+{
+    $disk = Storage::disk('cdn');
+    $disk->putFileAs($folder, $file, $fileName);
+}
+
+function normalizeArabic($text)
+{
+    $text = preg_replace('/[ًٌٍَُِّْ]/u', '', $text);
+    $text = str_replace(['أ', 'إ', 'آ'], 'ا', $text);
+    $text = str_replace('ى', 'ي', $text);
+    $text = str_replace('ؤ', 'و', $text);
+    $text = str_replace('ئ', 'ي', $text);
+    $text = str_replace('ة', 'ه', $text);
+    $text = str_replace('ـ', '', $text);
+    $text = preg_replace('/[^\p{Arabic}a-zA-Z0-9\s]/u', '', $text);
+    return trim($text);
+}
 
