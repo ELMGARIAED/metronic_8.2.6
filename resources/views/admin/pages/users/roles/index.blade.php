@@ -240,11 +240,13 @@
             <script src="{{ asset('/adminAssets/plugins/custom/datatables/datatables.bundle.js') }}"
                     type="text/javascript"></script>
             <script>
-                $('#status').select2({
-                    placeholder: "{{admin('Choose')}}",
-                    allowClear: true,
-                    dropdownParent: $('#status').closest('.menu-sub-dropdown'),
-                });
+                {{--$(document).ready(function () {--}}
+                {{--    $('#status').select2({--}}
+                {{--        placeholder: "{{admin('Choose')}}",--}}
+                {{--        allowClear: true,--}}
+                {{--        dropdownParent: $('#status').closest('.menu-sub-dropdown'),--}}
+                {{--    });--}}
+                {{--});--}}
                 "use strict";
                 // Class definition
                 const KTDatatablesServerSide = function () {

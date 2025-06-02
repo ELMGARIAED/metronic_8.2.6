@@ -302,38 +302,38 @@
             <script src="{{ asset('/adminAssets/plugins/custom/datatables/datatables.bundle.js') }}"
                     type="text/javascript"></script>
             <script>
-                const optionFormat = (item) => {
-                    if (!item.id) {
-                        return item.text;
-                    }
-
-                    var span = document.createElement('span');
-                    var template = '';
-
-                    var flagImage = item.flagImage ?? item.element.getAttribute('data-kt-select2-country');
-                    template += '<img src="' + flagImage + '" class="rounded-circle h-20px me-2" alt="image"/>';
-                    template += item.text;
-
-                    span.innerHTML = template;
-
-                    return $(span);
-                }
-                $("#start_date").flatpickr();
-                $("#end_date").flatpickr();
-
-                $('#country_id').select2({
-                    placeholder: "{{admin('Choose')}}",
-                    dropdownParent: $('#country_id').closest('.menu-sub-dropdown'),
-                    minimumResultsForSearch: 0,
-                    templateSelection: optionFormat,
-                    templateResult: optionFormat
-                });
-                $('#status').select2({
-                    placeholder: "{{admin('Choose')}}",
-                    allowClear: true,
-                    dropdownParent: $('#status').closest('.menu-sub-dropdown'),
-                });
                 $(document).ready(function () {
+                    const optionFormat = (item) => {
+                        if (!item.id) {
+                            return item.text;
+                        }
+
+                        var span = document.createElement('span');
+                        var template = '';
+
+                        var flagImage = item.flagImage ?? item.element.getAttribute('data-kt-select2-country');
+                        template += '<img src="' + flagImage + '" class="rounded-circle h-20px me-2" alt="image"/>';
+                        template += item.text;
+
+                        span.innerHTML = template;
+
+                        return $(span);
+                    }
+                    $("#start_date").flatpickr();
+                    $("#end_date").flatpickr();
+
+                    $('#country_id').select2({
+                        placeholder: "{{admin('Choose')}}",
+                        dropdownParent: $('#country_id').closest('.menu-sub-dropdown'),
+                        minimumResultsForSearch: 0,
+                        templateSelection: optionFormat,
+                        templateResult: optionFormat
+                    });
+                    $('#status').select2({
+                        placeholder: "{{admin('Choose')}}",
+                        allowClear: true,
+                        dropdownParent: $('#status').closest('.menu-sub-dropdown'),
+                    });
                     feedCountries();
 
                     function feedCountries(myData) {
