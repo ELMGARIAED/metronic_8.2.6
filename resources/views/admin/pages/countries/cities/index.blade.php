@@ -103,7 +103,7 @@
                                         <div class="separator border-gray-200"></div>
                                         <!--end::Separator-->
                                         <!--begin::Content-->
-                                        <div class="px-7 py-5" data-kt-table-filter="form">
+                                        <div class="px-7 py-5 filter_options" data-kt-table-filter="form">
                                             <!--begin::Input group-->
                                             <div class="mb-10">
                                                 <label class="form-label fs-6 fw-semibold">{{admin('ID')}}</label>

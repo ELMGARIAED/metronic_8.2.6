@@ -49968,3 +49968,22 @@ body,
     color: #ffffff !important;
   }
 }
+
+.filter_options {
+    max-height: 500px;
+    overflow-y: auto;
+}
+
+/* Medium screens (tablets) */
+@media (max-width: 768px) {
+    .filter_options {
+        max-height: 400px;
+    }
+}
+
+/* Small screens (phones) */
+@media (max-width: 576px) {
+    .filter_options {
+        max-height: 300px;
+    }
+}
