@@ -324,7 +324,7 @@
                 $('#country_id').select2({
                     placeholder: "{{admin('Choose')}}",
                     dropdownParent: $('#country_id').closest('.menu-sub-dropdown'),
-                    minimumResultsForSearch: Infinity,
+                    minimumResultsForSearch: 0,
                     templateSelection: optionFormat,
                     templateResult: optionFormat
                 });
@@ -347,7 +347,7 @@
                             placeholder: '{{admin('Choose')}}',
                             allowClear: true,
                             dropdownParent: $('#country_id').closest('.menu-sub-dropdown'),
-                            minimumResultsForSearch: Infinity,
+                            minimumResultsForSearch: 0,
                             templateSelection: optionFormat,
                             templateResult: optionFormat,
                             ajax: {

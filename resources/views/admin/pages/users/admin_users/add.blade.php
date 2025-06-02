@@ -389,7 +389,7 @@
             }
             $('#country_id').select2({
                 placeholder: "{{admin('Choose')}}",
-                minimumResultsForSearch: Infinity,
+                minimumResultsForSearch: 0,
                 templateSelection: optionFormat,
                 templateResult: optionFormat
             });
@@ -507,7 +507,7 @@
 
                     $('#country_id').select2({
                         placeholder: '{{admin('Choose')}}',
-                        minimumResultsForSearch: Infinity,
+                        minimumResultsForSearch: 0,
                         templateSelection: optionFormat,
                         templateResult: optionFormat,
                         allowClear: true,
