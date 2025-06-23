@@ -9,6 +9,8 @@ class CheckEmailActivationRequest extends FormRequest
 {
     /**
      * Determine if the user is authorized to make this request.
+     *
+     * @return bool
      */
     public function authorize(): bool
     {
@@ -28,8 +30,9 @@ class CheckEmailActivationRequest extends FormRequest
     }
 
     /**
-     * Get the validation messages
-     * @return array
+     * Get the validation messages.
+     *
+     * @return array<string, string>
      */
     public function messages(): array
     {

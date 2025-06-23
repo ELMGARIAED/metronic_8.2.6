@@ -9,10 +9,8 @@ use Illuminate\Queue\SerializesModels;
 class UserContactNotificationEvent
 {
     use Dispatchable, InteractsWithSockets, SerializesModels;
-    public object $data;
-    public function __construct($data)
-    {
-        $this->data = $data;
-    }
 
+    public function __construct(
+        public readonly object $data
+    ) {}
 }

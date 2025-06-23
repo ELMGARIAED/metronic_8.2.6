@@ -10,24 +10,20 @@ use Illuminate\Queue\SerializesModels;
 class SendForgetPasswordMailable extends Mailable
 {
     use Queueable, SerializesModels;
-    public object $data;
 
-    /**
-     * Create a new message instance.
-     */
-    public function __construct($data)
+    public function __construct(public readonly object $data)
     {
-        $this->data = $data;
     }
 
     /**
      * Build the message.
-     *
-     * @return bool
      */
-    public function build(): bool
+    public function build(): static
     {
-        return $this->view('emails.API.forget_password', ['data', $this->data])
-            > $this->subject(GeneralSetting::query()->first()->name.' - '.api('Forget Password'));
+        $siteName = GeneralSetting::query()->value('name') ?? 'App';
+        return $this->subject("{$siteName} - " . api('Forget Password'))
+            ->view('emails.API.forget_password', [
+                'data' => $this->data,
+            ]);
     }
 }

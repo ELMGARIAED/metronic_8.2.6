@@ -10,24 +10,20 @@ use Illuminate\Queue\SerializesModels;
 class SendUserWelcomeMailable extends Mailable
 {
     use Queueable, SerializesModels;
-    public object $data;
 
-    /**
-     * Create a new message instance.
-     */
-    public function __construct($data)
+    public function __construct(public readonly object $data)
     {
-        $this->data = $data;
     }
 
     /**
      * Build the message.
-     *
-     * @return bool
      */
-    public function build(): bool
+    public function build(): static
     {
-        return $this->view('emails.API.user_welcome', ['data', $this->data])
-            > $this->subject(api('Welcome to').' '.GeneralSetting::query()->first()->name);
+        $siteName = GeneralSetting::query()->value('name') ?? 'App';
+        return $this->subject(api('Welcome to')." {$siteName} - ")
+            ->view('emails.API.user_welcome', [
+                'data' => $this->data,
+            ]);
     }
 }

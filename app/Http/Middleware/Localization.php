@@ -11,15 +11,17 @@ use Symfony\Component\HttpFoundation\Response;
 class Localization
 {
     /**
-     * Handle an incoming request.
+     * Handle an incoming request and set the application locale.
      *
-     * @param Closure(Request): (Response) $next
+     * @param Request $request
+     * @param Closure(Request): Response $next
+     * @return Response
      */
     public function handle(Request $request, Closure $next): Response
     {
-        if(Session::has('locale'))
-        {
-            App::setlocale(Session::get('locale'));
+        $locale = Session::get('locale');
+        if ($locale) {
+            App::setLocale($locale);
         }
         return $next($request);
     }

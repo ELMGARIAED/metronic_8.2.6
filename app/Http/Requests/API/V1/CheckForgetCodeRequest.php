@@ -10,6 +10,8 @@ class CheckForgetCodeRequest extends FormRequest
 {
     /**
      * Determine if the user is authorized to make this request.
+     *
+     * @return bool
      */
     public function authorize(): bool
     {
@@ -24,16 +26,21 @@ class CheckForgetCodeRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'email' => ['required', 'email', Rule::exists('users', 'email')->where(function ($query) {
-                return $query->whereIn('role_id', [2,3]);
-            })],
+            'email' => [
+                'required',
+                'email',
+                Rule::exists('users', 'email')->where(function ($query) {
+                    return $query->whereIn('role_id', [2, 3]);
+                }),
+            ],
             'code' => ['required'],
         ];
     }
 
     /**
-     * Get the validation messages
-     * @return array
+     * Get the validation messages.
+     *
+     * @return array<string, string>
      */
     public function messages(): array
     {

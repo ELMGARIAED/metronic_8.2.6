@@ -1,33 +1,24 @@
 <?php
 
 namespace App\Exceptions;
+
 use Exception;
 
 class GeneralException extends Exception
 {
     /**
-     * message.
-     *
-     * @var string
+     * Indicates whether the exception message should be hidden.
      */
-    public $message;
+    public bool $dontHide = false;
 
     /**
-     * dontHide.
-     *
-     * @var bool
-     */
-    public bool $dontHide;
-
-    /**
-     * Constructor function.
-     *
+     * Create a new GeneralException instance.
      * @param string $message
-     * @param bool   $dontHide
+     * @param bool $dontHide
      */
-    public function __construct(string $message, $dontHide = false)
+    public function __construct(string $message, bool $dontHide = false)
     {
-        $this->message = $message;
+        parent::__construct($message);
         $this->dontHide = $dontHide;
     }
 }

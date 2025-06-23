@@ -24,17 +24,18 @@ class ResetPasswordRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'email' => ['required', 'email', Rule::exists('users', 'email')->where(function ($query) {
-                return $query->whereIn('role_id', [2,3]);
-            })],
+            'email' => [
+                'required',
+                'email',
+                Rule::exists('users', 'email')->where(fn($query) => $query->whereIn('role_id', [2, 3])),
+            ],
             'code' => ['required'],
-            'password' => 'required|min:6|confirmed',
+            'password' => ['required', 'min:6', 'confirmed'],
         ];
     }
 
     /**
-     * Get the validation messages
-     * @return array
+     * Get the validation messages.
      */
     public function messages(): array
     {

@@ -2,6 +2,7 @@
 
 namespace App\Mail\API;
 
+use App\Models\GeneralSetting;
 use Illuminate\Bus\Queueable;
 use Illuminate\Mail\Mailable;
 use Illuminate\Queue\SerializesModels;
@@ -9,24 +10,20 @@ use Illuminate\Queue\SerializesModels;
 class SendUserEmailVerifiedMailable extends Mailable
 {
     use Queueable, SerializesModels;
-    public object $data;
 
-    /**
-     * Create a new message instance.
-     */
-    public function __construct($data)
+    public function __construct(public readonly object $data)
     {
-        $this->data = $data;
     }
 
     /**
      * Build the message.
-     *
-     * @return bool
      */
-    public function build(): bool
+    public function build(): static
     {
-        return $this->view('emails.API.user_email_verified', ['data', $this->data])
-            > $this->subject(api('Verify Email'));
+        $siteName = GeneralSetting::query()->value('name') ?? 'App';
+        return $this->subject("{$siteName} - " . api('Verify Email'))
+            ->view('emails.API.user_email_verified', [
+                'data' => $this->data,
+            ]);
     }
 }

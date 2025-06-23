@@ -4,7 +4,6 @@ namespace App\Http\Requests\AdminAuth;
 
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
-use Illuminate\Validation\Rule;
 
 class ResetRequest extends FormRequest
 {
@@ -24,14 +23,15 @@ class ResetRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'token' => 'required',
-            'password' => 'required|min:6',
+            'token' => ['required'],
+            'password' => ['required', 'min:6'],
         ];
     }
 
     /**
-     * Get the validation messages
-     * @return array
+     * Get the validation messages.
+     *
+     * @return array<string, string>
      */
     public function messages(): array
     {

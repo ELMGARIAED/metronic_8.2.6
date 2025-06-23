@@ -1,5 +1,7 @@
 <?php
 
+use App\Models\GeneralSetting;
+use App\Models\User;
 use App\Rules\ImageMaliciousDetectionRule;
 use Carbon\Carbon;
 use Illuminate\Contracts\Translation\Translator;
@@ -25,18 +27,11 @@ function photo_role(): array
 
 /**
  * get ip address function
- * @return mixed|string
+ * @return string
  */
-function getIPAddress(): mixed
+function getIPAddress(): string
 {
-    if (!empty($_SERVER['HTTP_CLIENT_IP'])) {
-        $ip = $_SERVER['HTTP_CLIENT_IP'];
-    } elseif (!empty($_SERVER['HTTP_X_FORWARDED_FOR'])) {
-        $ip = $_SERVER['HTTP_X_FORWARDED_FOR'];
-    } else {
-        $ip = $_SERVER["REMOTE_ADDR"] ?? '127.0.0.1';
-    }
-    return $ip;
+    return request()->ip();
 }
 
 /**
@@ -58,22 +53,23 @@ function isAdmin(): bool
 }
 
 /**
- * to make sure numbers are in english
- * @param $string
- * @return array|string
+ * make sure numbers are in english
+ * @param string $string
+ * @return string
  */
-function convert_numbers_to_english($string): array|string
+function convert_numbers_to_english(string $string): string
 {
     $newNumbers = range(0, 9);
-    // 1. Persian HTML decimal
-    $persianDecimal = array('&#1776;', '&#1777;', '&#1778;', '&#1779;', '&#1780;', '&#1781;', '&#1782;', '&#1783;', '&#1784;', '&#1785;');
-    // 2. Arabic HTML decimal
-    $arabicDecimal = array('&#1632;', '&#1633;', '&#1634;', '&#1635;', '&#1636;', '&#1637;', '&#1638;', '&#1639;', '&#1640;', '&#1641;');
-    // 3. Arabic Numeric
-    $arabic = array('٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩');
-    // 4. Persian Numeric
-    $persian = array('۰', '۱', '۲', '۳', '۴', '۵', '۶', '۷', '۸', '۹');
-    return str_replace(array(...$persianDecimal, ...$arabicDecimal, ...$arabic, ...$persian), array(...$newNumbers, ...$newNumbers, ...$newNumbers, ...$newNumbers), $string);
+    $patterns = [
+        ['&#1776;', '&#1777;', '&#1778;', '&#1779;', '&#1780;', '&#1781;', '&#1782;', '&#1783;', '&#1784;', '&#1785;'], // Persian HTML decimal
+        ['&#1632;', '&#1633;', '&#1634;', '&#1635;', '&#1636;', '&#1637;', '&#1638;', '&#1639;', '&#1640;', '&#1641;'], // Arabic HTML decimal
+        ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'], // Arabic Numeric
+        ['۰', '۱', '۲', '۳', '۴', '۵', '۶', '۷', '۸', '۹'] // Persian Numeric
+    ];
+    foreach ($patterns as $pattern) {
+        $string = str_replace($pattern, $newNumbers, $string);
+    }
+    return $string;
 }
 
 /**
@@ -82,7 +78,7 @@ function convert_numbers_to_english($string): array|string
  */
 function default_image(): string
 {
-    return asset("/uploads/placeholder/default_image.png");
+    return asset('/uploads/placeholder/default_image.png');
 }
 
 /**
@@ -91,7 +87,7 @@ function default_image(): string
  */
 function default_video(): string
 {
-    return asset("/uploads/placeholder/default_video.png");
+    return asset('/uploads/placeholder/default_video.png');
 }
 
 /**
@@ -100,43 +96,47 @@ function default_video(): string
  */
 function default_audio(): string
 {
-    return asset("/uploads/placeholder/default_audio.png");
+    return asset('/uploads/placeholder/default_audio.png');
+}
+
+/**
+ * Generate random string or numeric code.
+ * @param int $length
+ * @param string $characters
+ * @return string
+ * @throws \Random\RandomException
+ */
+function generateRandomCode(int $length = 4, string $characters = '0123456789'): string
+{
+    $charactersLength = strlen($characters);
+    $randomString = '';
+    for ($i = 0; $i < $length; $i++) {
+        $randomString .= $characters[random_int(0, $charactersLength - 1)];
+    }
+    return $randomString;
 }
 
 /**
  * Helper function to generate random string code
- * @param int|null $length
+ * @param int $length
  * @return string
- * @throws Exception
+ * @throws \Random\RandomException
  */
-function generateRandomString(int|null $length = null): string
+function generateRandomString(int $length = 4): string
 {
-    $length ??= 4;
-    $characters = '0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ';
-    $charactersLength = strlen($characters);
-    $randomString = '';
-    for ($i = 0; $i < $length; $i++) {
-        $randomString .= $characters[random_int(0, $charactersLength - 1)];
-    }
-    return $randomString;
+    return generateRandomCode($length,'0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ');
 }
 
 /**
  * Helper function to generate random verification code
- * @param int|null $length
+ * @param int $length
+ * @param string $characters
  * @return string
- * @throws Exception
+ * @throws \Random\RandomException
  */
-function generateRandomVerificationCode(int|null $length = null): string
+function generateRandomVerificationCode(int $length = 4): string
 {
-    $length ??= 4;
-    $characters = '0123456789';
-    $charactersLength = strlen($characters);
-    $randomString = '';
-    for ($i = 0; $i < $length; $i++) {
-        $randomString .= $characters[random_int(0, $charactersLength - 1)];
-    }
-    return $randomString;
+    return generateRandomCode($length,'0123456789');
 }
 
 /**
@@ -153,73 +153,85 @@ function isRtl(): bool
  * @param string|null $dot
  * @return string
  */
-function direction(string|null $dot = null): string
+function direction(?string $dot = null): string
 {
-    $dot ??= '';
-    if (isRtl()) {
-        return 'rtl' . $dot;
+    return isRtl() ? 'rtl' . ($dot ?? '') : '';
+}
+
+/**
+ * Write missing key to all translation files for a given group.
+ * @param string $group
+ * @param string $key
+ * @param string|null $defaultValue
+ * @return void
+ */
+function writeMissingTranslation(string $group, string $key, string $defaultValue = null): void
+{
+    $defaultValue ??= $key;
+    $languages = ['en', 'ar'];
+
+    foreach ($languages as $lang) {
+        $translationFile = base_path("lang/{$lang}/{$group}.php");
+
+        if (!file_exists($translationFile)) {
+            // Create empty group file
+            file_put_contents($translationFile, "<?php\n\nreturn [\n];\n");
+        }
+
+        $lines = file($translationFile);
+        $insertIndex = count($lines) - 1;
+
+        $newLine = "    '{$key}' => '{$defaultValue}',\n";
+
+        // Avoid duplicate entry
+        if (!Str::contains(implode('', $lines), "'{$key}' =>")) {
+            array_splice($lines, $insertIndex, 0, $newLine);
+            file_put_contents($translationFile, implode('', $lines));
+        }
     }
-    return '';
 }
 
 /**
  * Helper function to find  translator words
- * @param $group
- * @param $key
- * @param array|null $placeholder
- * @param null $locale
- * @return array|string|Translator|Application|null
+ * @param string $group
+ * @param string $key
+ * @param array $placeholder
+ * @param string|null $locale
+ * @return string
  */
-function translation($group, $key, array|null $placeholder = null, $locale = null): array|string|Translator|Application|null
+function translation(string $group, string $key, array $placeholder = [], string|null $locale = null): string
 {
-    $placeholder ??= [];
-    if ($locale === null) {
-        $locale = config('app.locale');
-    }
-    $key = trim($key);
-    $word = $group . '.' . $key;
-    if (Lang::has($word)) {
-        return trans($word, $placeholder, $locale);
-    }
-    $messages = [
-        $word => $key,
-    ];
-    app('translator')->addLines($messages, $locale);
-    $languages = ['ar', 'en'];
-    foreach ($languages as $lang) {
-        $translation_file = base_path() . '/lang/' . $lang . '/' . $group . '.php';
-        $fh = fopen($translation_file, 'rb+');
-        $new_key = "  \n  '$key' => '$key',\n];\n";
-        fseek($fh, -4, SEEK_END);
-        fwrite($fh, $new_key);
-        fclose($fh);
-    }
-    return trans($word, $placeholder, $locale);
-}
+    $fullKey = "$group.$key";
+    $translated = trans($fullKey, $placeholder, $locale);
 
+    if ($translated === $fullKey) {
+        writeMissingTranslation($group, $key);
+        return $key;
+    }
+
+    return $translated;
+}
 /**
  * Helper function to find admin translator words
- * @param $key
- * @param array|null $placeholder
- * @param null $locale
- * @return array|string|Translator|Application|null
+ * @param string $key
+ * @param array $placeholder
+ * @param string|null $locale
+ * @return string
  */
-function admin($key, array|null $placeholder = null, $locale = null): array|string|Translator|Application|null
+function admin(string $key, array $placeholder = [], string|null $locale = null): string
 {
-    $placeholder ??= [];
     return translation('admin', $key, $placeholder, $locale);
 }
 
 /**
  * Helper function to find api translator words
- * @param $key
- * @param array|null $placeholder
- * @param null $locale
- * @return array|string|Translator|Application|null
+ * @param string $key
+ * @param array $placeholder
+ * @param string|null $locale
+ * @return string
  */
-function api($key, array|null $placeholder = null, $locale = null): array|string|Translator|Application|null
+function api(string $key, array $placeholder = [], string|null $locale = null): string
 {
-    $placeholder ??= [];
     return translation('api', $key, $placeholder, $locale);
 }
 
@@ -246,58 +258,68 @@ function paginate($object): array
 
 /**
  * Helper function to return limit page data
- * @return int|array|string
+ * @return int
  */
-function currentApiPageSize(): int|array|string
+function currentApiPageSize(): int
 {
     return (int)Request::header('Accept-PageSize', 15);
 }
 
 /**
  * Helper function to return language api
- * @return int|array|string
+ * @return string
  */
-function currentApiLanguage(): int|array|string
+function currentApiLanguage(): string
 {
     return (string)Request::header('Accept-Language', 'en');
 }
 
 /**
  * Helper function to return currency api
- * @return int|array|string
+ * @return int|string
  */
-function currentApiCurrency(): int|array|string
+function currentApiCurrency(): int|string
 {
     if (Auth::guard('api')->check()) {
-        $currency_id = request()->header('Accept-Currency') ?? Auth::guard('api')->user()->currency_id;
-        \App\Models\User::query()->where('id', Auth::guard('api')->user()->id)->update([
-            'currency_id' => $currency_id,
-        ]);
-    } else {
-        $currency_id = (int)Request::header('Accept-Currency', 1) ?? 1;
+        $user = Auth::guard('api')->user();
+        $currency_id = request()->header('Accept-Currency') ?? $user->currency_id;
+        User::query()->where('id', $user->id)->update(['currency_id' => $currency_id]);
+        return $currency_id;
     }
-    return $currency_id;
+    return (int)Request::header('Accept-Currency', 1);
+}
+
+/**
+ * Build structured path for file saving.
+ * @param string $type
+ * @param string $path
+ * @param string $fileName
+ * @return string
+ */
+function buildUploadPath(string $type, string $path, string $fileName): string
+{
+    $folder = Carbon::now()->toDateString();
+    return "/uploads/{$type}/{$path}/{$folder}/{$fileName}";
 }
 
 /**
  * upload images function
- * @param $name
- * @param $path
+ * @param string $name
+ * @param string $path
  * @param $file
- * @param $ImageName
+ * @param string $ImageName
  * @return false|string
  */
-function extracted_image($name, $path, $file, $ImageName): false|string
+function extracted_image(string $name, string $path, $file, string $ImageName): false|string
 {
-//    $ImageNameWebp = $name . '.webp';
-    $FolderName = Carbon::now()->toDateString();
+    $savedPath = buildUploadPath('photos', $path, $ImageName);
+//    $savedPathWebp = buildUploadPath('photos', $path, $name . '.webp');
+    $realPath = $file->getRealPath();
     try {
-        $image = Image::read($file->getRealPath())->encodeByExtension($file->getClientOriginalExtension());
-        $savedPath = '/uploads/photos/' . $path . '/' . $FolderName . '/' . $ImageName;
+        $image = Image::read($realPath)->encodeByExtension($file->getClientOriginalExtension());
         Storage::disk('public')->put($savedPath, $image);
-//        uploadImageToCDN($savedPath, $image);
-//        $image_webp = Image::read($file->getRealPath())->encodeByExtension('webp');
-//        $savedPathWebp = '/uploads/photos/' . $path . '/' . $FolderName . '/' . $ImageNameWebp;
+        uploadImageToCDN($savedPath, $image);
+//        $image_webp = Image::read($realPath)->encodeByExtension('webp');
 //        Storage::disk('public')->put($savedPathWebp, $image_webp);
 //        uploadImageToCDN($savedPathWebp, $image_webp);
         return $savedPath;
@@ -315,9 +337,8 @@ function extracted_image($name, $path, $file, $ImageName): false|string
 function uploadFileImage($file, string $path = ''): false|string
 {
     $name = Str::random(16);
-    $ImageName = $name . '.' . $file->getClientOriginalExtension();
-    return extracted_image($name, $path, $file, $ImageName);
-
+    $imageName = "$name." . $file->getClientOriginalExtension();
+    return extracted_image($name, $path, $file, $imageName);
 }
 
 /**
@@ -329,18 +350,13 @@ function uploadFileImage($file, string $path = ''): false|string
 function uploadFile($file, string $path = ''): false|string
 {
     $name = Str::random(16);
-    $fileExtension = $file->getClientOriginalExtension();
-    $fileName = $name . '.' . $fileExtension;
-    $folderName = Carbon::now()->toDateString();
-    $savedPath = '/uploads/files/' . $path . '/' . $folderName . '/' . $fileName;
-    Storage::disk('public')->putFileAs(
-        '/uploads/files/' . $path . '/' . $folderName,
-        $file,
-        $fileName
-    );
-//    $savedFolder = '/uploads/files/' . $path . '/' . $folderName;
-//    uploadFileToCDN($savedFolder,$file,$fileName);
-    return $savedPath;
+    $extension = $file->getClientOriginalExtension();
+    $fileName = "{$name}.{$extension}";
+    $folder = trim("uploads/files/{$path}/" . Carbon::now()->toDateString(), '/');
+    $fullPath = "{$folder}/{$fileName}";
+    Storage::disk('public')->putFileAs($folder, $file, $fileName);
+//    uploadFileToCDN($folder, $file, $fileName);
+    return "/{$fullPath}";
 }
 
 /**
@@ -351,25 +367,35 @@ function uploadFile($file, string $path = ''): false|string
  */
 function uploadImageToCDN($path, $file): void
 {
-    $disk = Storage::disk('cdn');
-    $disk->put($path, $file);
+    Storage::disk('cdn')->put($path, $file);
 }
 
+/**
+ * upload file to cdn
+ * @param $folder
+ * @param $file
+ * @param $fileName
+ * @return void
+ */
 function uploadFileToCDN($folder, $file, $fileName): void
 {
-    $disk = Storage::disk('cdn');
-    $disk->putFileAs($folder, $file, $fileName);
+    Storage::disk('cdn')->putFileAs($folder, $file, $fileName);
 }
 
-function normalizeArabic($text)
+/**
+ * Normalize Arabic text for search
+ * @param $text
+ * @return string
+ */
+function normalizeArabic($text): string
 {
     $text = preg_replace('/[ًٌٍَُِّْ]/u', '', $text);
     $text = str_replace(['أ', 'إ', 'آ'], 'ا', $text);
-    $text = str_replace('ى', 'ي', $text);
-    $text = str_replace('ؤ', 'و', $text);
-    $text = str_replace('ئ', 'ي', $text);
-    $text = str_replace('ة', 'ه', $text);
-    $text = str_replace('ـ', '', $text);
+    $text = str_replace(['ى'], 'ي', $text);
+    $text = str_replace(['ؤ'], 'و', $text);
+    $text = str_replace(['ئ'], 'ي', $text);
+    $text = str_replace(['ة'], 'ه', $text);
+    $text = str_replace(['ـ'], '', $text);
     $text = preg_replace('/[^\p{Arabic}a-zA-Z0-9\s]/u', '', $text);
     return trim($text);
 }

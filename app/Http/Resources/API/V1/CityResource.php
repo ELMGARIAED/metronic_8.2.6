@@ -5,21 +5,18 @@ namespace App\Http\Resources\API\V1;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
-/**
- * @property mixed $name
- */
 class CityResource extends JsonResource
 {
     /**
      * Transform the resource into an array.
      *
      * @param Request $request
-     * @return array
+     * @return array<string, mixed>
      */
     public function toArray(Request $request): array
     {
         return [
-            'name' => $this->name,
+            'name' => $this->resource->name,
         ];
     }
 }

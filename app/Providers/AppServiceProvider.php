@@ -16,7 +16,6 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
-        //
         $this->app->singleton(ExceptionHandlerContract::class, Handler::class);
     }
 
@@ -26,12 +25,17 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         //
-
-        /**
-         * rate limiter for apis
-         */
+        $this->configureRateLimiting();
+    }
+    /**
+     * Configure API rate limiting.
+     */
+    protected function configureRateLimiting(): void
+    {
         RateLimiter::for('api', static function (Request $request) {
-            return Limit::perMinute(120)->by($request->user()?->id ?: $request->ip());
+            return Limit::perMinute(120)->by(
+                $request->user()?->id ?? $request->ip()
+            );
         });
     }
 }

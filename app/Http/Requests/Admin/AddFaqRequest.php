@@ -2,8 +2,6 @@
 
 namespace App\Http\Requests\Admin;
 
-use AllowDynamicProperties;
-use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Contracts\Validation\Validator;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Http\JsonResponse;
@@ -11,7 +9,7 @@ use Illuminate\Http\JsonResponse;
 /**
  * @property array $email_validation
  */
-#[AllowDynamicProperties] class AddFaqRequest extends FormRequest
+class AddFaqRequest extends FormRequest
 {
     /**
      * Determine if the user is authorized to make this request.
@@ -20,7 +18,6 @@ use Illuminate\Http\JsonResponse;
     {
         return true;
     }
-
 
     /**
      * validation instance if we want to modify data before validation
@@ -33,21 +30,22 @@ use Illuminate\Http\JsonResponse;
     /**
      * Get the validation rules that apply to the request.
      *
-     * @return array<string, ValidationRule|array|string>
+     * @return array<string, string|array>
      */
     public function rules(): array
     {
         return [
-            'ar_name' => 'min: 2|required',
-            'en_name' => 'min: 2|required',
-            'ar_value' => 'min: 2|required',
-            'en_value' => 'min: 2|required',
+            'ar_name' => ['required', 'min:2'],
+            'en_name' => ['required', 'min:2'],
+            'ar_value' => ['required', 'min:2'],
+            'en_value' => ['required', 'min:2'],
         ];
     }
 
     /**
-     * Get the validation messages
-     * @return array
+     * Get the validation messages.
+     *
+     * @return array<string, string>
      */
     public function messages(): array
     {

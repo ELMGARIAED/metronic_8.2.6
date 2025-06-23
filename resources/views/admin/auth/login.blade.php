@@ -64,7 +64,7 @@
                     <!--end::Back link-->
                     <!--begin::Sign Up link-->
                     <div class="m-0">
-                        <a class="link-primary fw-bold fs-5">{{admin('Welcome to ')}} {{$settings->name}}!</a>
+                        <a class="link-primary fw-bold fs-5">{{admin('Welcome to')}} {{$settings->name}}!</a>
                     </div>
                     <!--end::Sign Up link=-->
                 </div>

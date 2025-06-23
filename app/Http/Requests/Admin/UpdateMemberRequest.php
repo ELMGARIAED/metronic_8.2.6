@@ -2,18 +2,13 @@
 
 namespace App\Http\Requests\Admin;
 
-use AllowDynamicProperties;
-use Illuminate\Contracts\Validation\ValidationRule;
-use Illuminate\Contracts\Validation\Validator;
 use Illuminate\Foundation\Http\FormRequest;
-use Illuminate\Http\JsonResponse;
 use Illuminate\Validation\Rule;
 
-/**
- * @property array $email_validation
- */
-#[AllowDynamicProperties] class UpdateMemberRequest extends FormRequest
+class UpdateMemberRequest extends FormRequest
 {
+    protected array $emailValidationRules = [];
+
     /**
      * Determine if the user is authorized to make this request.
      */
@@ -22,32 +17,35 @@ use Illuminate\Validation\Rule;
         return true;
     }
 
-
     /**
-     * validation instance if we want to modify data before validation
+     * Prepare data or validation rules before validation.
      */
-    protected function getValidatorInstance(): Validator|JsonResponse
+    protected function prepareForValidation(): void
     {
         $data = $this->all();
-        $this->email_validation = ['required', 'email', Rule::unique('users', 'email')->where(function ($query) use ($data) {
-            return $query->whereIn('role_id', [2,3])->where('id', '!=', $data['id']);
-        })];
 
-        $this->getInputSource()->replace($data);
-        return parent::getValidatorInstance();
+        $this->emailValidationRules = [
+            'required',
+            'email',
+            Rule::unique('users', 'email')
+                ->where(function ($query) use ($data) {
+                    return $query->whereIn('role_id', [2, 3])
+                        ->where('id', '!=', $data['id'] ?? null);
+                }),
+        ];
     }
 
     /**
      * Get the validation rules that apply to the request.
      *
-     * @return array<string, ValidationRule|array|string>
+     * @return array<string, array|string>
      */
     public function rules(): array
     {
         return [
-            'first_name' => 'min: 2|required',
-            'last_name' => 'min: 2|required',
-            'email' => $this->email_validation,
+            'first_name' => ['required', 'min:2'],
+            'last_name' => ['required', 'min:2'],
+            'email' => $this->emailValidationRules,
             'main_language' => ['required'],
             'country_id' => ['required'],
             'phone_code_id' => ['required'],
@@ -56,15 +54,16 @@ use Illuminate\Validation\Rule;
     }
 
     /**
-     * Get the validation messages
-     * @return array
+     * Get the validation messages.
+     *
+     * @return array<string, string>
      */
     public function messages(): array
     {
         return [
+            'email.required' => admin('Email is required'),
             'email.email' => admin('Email is not correct'),
             'email.unique' => admin('Email is exist'),
-            'email.required' => admin('Email is required'),
             'first_name.required' => admin('First Name is required'),
             'first_name.min' => admin('First Name at least must be 2 digits'),
             'last_name.required' => admin('Last Name is required'),

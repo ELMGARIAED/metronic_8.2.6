@@ -13,12 +13,15 @@ class Admin
     /**
      * Handle an incoming request.
      *
-     * @param Closure(Request): (Response) $next
+     * @param Request $request
+     * @param Closure(Request): Response $next
+     * @return Response
      */
     public function handle(Request $request, Closure $next): Response
     {
-        $isAdmin = User::query()->where('id',Session::get('user_id'))->first()->is_admin;
-        if($isAdmin == 1){
+        $userId = Session::get('user_id');
+        $user = User::query()->find($userId);
+        if ($user && $user->is_admin) {
             return $next($request);
         }
         return redirect('/');

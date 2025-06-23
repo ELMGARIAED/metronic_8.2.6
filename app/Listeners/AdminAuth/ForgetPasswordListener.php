@@ -10,18 +10,12 @@ use Illuminate\Support\Facades\Mail;
 class ForgetPasswordListener implements ShouldQueue
 {
     /**
-     * Create the event listener.
-     */
-    public function __construct()
-    {
-        //
-    }
-
-    /**
      * Handle the event.
      */
     public function handle(ForgetPasswordEvent $event): void
     {
-        Mail::mailer('smtp')->to($event->data->email)->send(new SendForgetPasswordMailable($event->data));
+        Mail::mailer('smtp')
+            ->to($event->data->email)
+            ->send(new SendForgetPasswordMailable($event->data));
     }
 }

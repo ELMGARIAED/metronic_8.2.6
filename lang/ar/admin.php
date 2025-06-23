@@ -248,4 +248,5 @@ return [
     'End Date' => 'تاريخ النهاية',
     'Members Management' => 'إدارة مستخدمي التطبيق',
     'Role is required' => 'الدور مطلوب',
+    'File Preview' => 'استعراض الملف',
 ];

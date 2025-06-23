@@ -2,22 +2,16 @@
 
 namespace App\Http\Requests\API\V1;
 
-use AllowDynamicProperties;
-use Exception;
-use Illuminate\Contracts\Validation\Validator;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
-/**
- * @property array $email_validation
- * @property array $mobile_validation
- */
-#[AllowDynamicProperties] class RegisterRequest extends FormRequest
+class RegisterRequest extends FormRequest
 {
+    protected array $email_validation = [];
+    protected array $mobile_validation = [];
+
     /**
      * Determine if the user is authorized to make this request.
-     *
-     * @return bool
      */
     public function authorize(): bool
     {
@@ -25,28 +19,44 @@ use Illuminate\Validation\Rule;
     }
 
     /**
-     * validation instance if we want to modify data before validation
-     * @throws Exception
+     * Prepare data for validation.
      */
-    protected function getValidatorInstance(): Validator
+    protected function prepareForValidation(): void
     {
         $data = $this->all();
-        $data['mobile'] = (integer)convert_numbers_to_english(@$data['mobile']);
-        $data['email'] = strtolower(@$data['email']);
-        $this->email_validation = ['required', 'email', Rule::unique('users', 'email')->where(function ($query) use ($data) {
-            return $query->whereIn('role_id', [2,3]);
-        })];
-        $this->mobile_validation = ['required', 'numeric', 'digits_between:7,12', Rule::unique('users')->where(function ($query) {
-            return $query->where('phone_code_id', $this['phone_code_id'])->whereIn('role_id', [2,3]);
-        })];
-        $this->getInputSource()->replace($data);
-        return parent::getValidatorInstance();
+
+        // Normalize mobile number: convert Arabic numerals to English
+        if (isset($data['mobile'])) {
+            $data['mobile'] = convert_numbers_to_english($data['mobile']);
+        }
+
+        // Normalize email to lowercase
+        if (isset($data['email'])) {
+            $data['email'] = strtolower($data['email']);
+        }
+
+        $this->merge($data);
+
+        // Define dynamic validation rules
+        $this->email_validation = [
+            'required',
+            'email',
+            Rule::unique('users', 'email')->where(fn($query) => $query->whereIn('role_id', [2, 3]))
+        ];
+
+        $this->mobile_validation = [
+            'required',
+            'numeric',
+            'digits_between:7,12',
+            Rule::unique('users')->where(fn($query) =>
+            $query->where('phone_code_id', $this->input('phone_code_id'))
+                ->whereIn('role_id', [2, 3])
+            )
+        ];
     }
 
     /**
      * Get the validation rules that apply to the request.
-     *
-     * @return array
      */
     public function rules(): array
     {
@@ -54,15 +64,14 @@ use Illuminate\Validation\Rule;
             'first_name' => ['required', 'min:2'],
             'last_name' => ['required', 'min:2'],
             'email' => $this->email_validation,
-            'password' => 'required|min:6|confirmed',
+            'password' => ['required', 'min:6', 'confirmed'],
             'mobile' => $this->mobile_validation,
             'phone_code_id' => ['required', Rule::exists('country_phone_codes', 'id')],
         ];
     }
 
     /**
-     * Get the validation messages
-     * @return array
+     * Get the validation messages.
      */
     public function messages(): array
     {

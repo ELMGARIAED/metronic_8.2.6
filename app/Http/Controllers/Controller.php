@@ -11,7 +11,7 @@ abstract class Controller
      * @param $result
      * @param string|null $message
      * @param int|null $code
-     * @param bool $success
+     * @param bool|null $success
      * @return JsonResponse
      */
     final public function sendResponseApi($result, string|null $message = null, int|null $code = null, bool|null $success = null): JsonResponse
@@ -19,26 +19,23 @@ abstract class Controller
         $success ??= true;
         $code ??= 200;
         $message ??= 'success';
-        $data =  $result;
-        $response = [
+        return response()->json([
             'success' => $success,
-            'data' => $data,
+            'data' => $result,
             'message' => $message,
             'status' => $code,
-        ];
-        return response()->json($response);
+        ], $code);
     }
 
     /**
      * send error api json
-     * @param $error
+     * @param string $error
      * @param int|null $code
      * @param array|null $errorMessages
      * @return JsonResponse
      */
-    final public function sendErrorApi($error, int|null $code = null, array|null $errorMessages = null): JsonResponse
+    final public function sendErrorApi(string $error, int|null $code = null, array|null $errorMessages = null): JsonResponse
     {
-        $errorMessages ??= [];
         $code ??= 404;
         $response = [
             'success' => false,
@@ -50,6 +47,4 @@ abstract class Controller
         }
         return response()->json($response, $code);
     }
-
-
 }

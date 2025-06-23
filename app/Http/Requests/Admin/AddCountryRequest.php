@@ -2,18 +2,11 @@
 
 namespace App\Http\Requests\Admin;
 
-use AllowDynamicProperties;
-use App\Http\Controllers\Controller;
-use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Contracts\Validation\Validator;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Http\JsonResponse;
-use Illuminate\Validation\Rule;
 
-/**
- * @property array $email_validation
- */
-#[AllowDynamicProperties] class AddCountryRequest extends FormRequest
+class AddCountryRequest extends FormRequest
 {
     /**
      * Determine if the user is authorized to make this request.
@@ -23,9 +16,8 @@ use Illuminate\Validation\Rule;
         return true;
     }
 
-
     /**
-     * validation instance if we want to modify data before validation
+     * Validation instance if we want to modify data before validation.
      */
     protected function getValidatorInstance(): Validator|JsonResponse
     {
@@ -35,24 +27,25 @@ use Illuminate\Validation\Rule;
     /**
      * Get the validation rules that apply to the request.
      *
-     * @return array<string, ValidationRule|array|string>
+     * @return array<string, string|array>
      */
     public function rules(): array
     {
         return [
-            'en_name' => 'min: 2|required',
-            'ar_name' => 'min: 2|required',
-            'native_name' => 'required',
-            'continent_id' => 'required',
-            'iso_code' => 'required',
-            'codes' => 'required',
+            'en_name' => ['required', 'min:2'],
+            'ar_name' => ['required', 'min:2'],
+            'native_name' => ['required'],
+            'continent_id' => ['required'],
+            'iso_code' => ['required'],
+            'codes' => ['required'],
             'flag_image' => photo_role(),
         ];
     }
 
     /**
-     * Get the validation messages
-     * @return array
+     * Get the validation messages.
+     *
+     * @return array<string, string>
      */
     public function messages(): array
     {

@@ -2,7 +2,6 @@
 
 namespace App\Http\Requests\Admin;
 
-use AllowDynamicProperties;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Contracts\Validation\Validator;
 use Illuminate\Foundation\Http\FormRequest;
@@ -12,7 +11,7 @@ use Illuminate\Validation\Rule;
 /**
  * @property array $email_validation
  */
-#[AllowDynamicProperties] class AddMemberRequest extends FormRequest
+class AddMemberRequest extends FormRequest
 {
     /**
      * Determine if the user is authorized to make this request.
@@ -22,18 +21,22 @@ use Illuminate\Validation\Rule;
         return true;
     }
 
-
     /**
      * validation instance if we want to modify data before validation
      */
     protected function getValidatorInstance(): Validator|JsonResponse
     {
         $data = $this->all();
-        $this->email_validation = ['required', 'email', Rule::unique('users', 'email')->where(function ($query) use ($data) {
-            return $query->whereIn('role_id', [2,3]);
-        })];
+        $this->email_validation = [
+            'required',
+            'email',
+            Rule::unique('users', 'email')->where(function ($query) use ($data) {
+                return $query->whereIn('role_id', [2,3]);
+            }),
+        ];
 
-        $this->getInputSource()->replace($data);
+        $this->replace($data);  // updated from getInputSource()->replace()
+
         return parent::getValidatorInstance();
     }
 
@@ -45,14 +48,14 @@ use Illuminate\Validation\Rule;
     public function rules(): array
     {
         return [
-            'first_name' => 'min: 2|required',
-            'last_name' => 'min: 2|required',
+            'first_name' => ['required', 'min:2'],
+            'last_name' => ['required', 'min:2'],
             'email' => $this->email_validation,
             'main_language' => ['required'],
             'country_id' => ['required'],
             'phone_code_id' => ['required'],
             'currency_id' => ['required'],
-            'password' => 'required|min:6',
+            'password' => ['required', 'min:6'],
         ];
     }
 

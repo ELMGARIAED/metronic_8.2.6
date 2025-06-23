@@ -8,11 +8,13 @@ use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Support\Facades\App;
+use Illuminate\Support\HigherOrderCollectionProxy;
 use Laravel\Passport\HasApiTokens;
 
 /**
  * @property mixed $main_language
  * @property mixed $status
+ * @property HigherOrderCollectionProxy|mixed $is_admin
  */
 class User extends Authenticatable
 {

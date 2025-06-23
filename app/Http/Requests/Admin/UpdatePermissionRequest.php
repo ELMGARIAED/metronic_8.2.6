@@ -2,19 +2,13 @@
 
 namespace App\Http\Requests\Admin;
 
-use AllowDynamicProperties;
-use App\Http\Controllers\Controller;
-use Illuminate\Contracts\Validation\ValidationRule;
-use Illuminate\Contracts\Validation\Validator;
 use Illuminate\Foundation\Http\FormRequest;
-use Illuminate\Http\JsonResponse;
 use Illuminate\Validation\Rule;
 
-/**
- * @property array $key_validation
- */
-#[AllowDynamicProperties] class UpdatePermissionRequest extends FormRequest
+class UpdatePermissionRequest extends FormRequest
 {
+    protected array $keyValidationRules = [];
+
     /**
      * Determine if the user is authorized to make this request.
      */
@@ -23,38 +17,38 @@ use Illuminate\Validation\Rule;
         return true;
     }
 
-
     /**
-     * validation instance if we want to modify data before validation
+     * Prepare data or validation rules before validation.
      */
-    protected function getValidatorInstance(): Validator|JsonResponse
+    protected function prepareForValidation(): void
     {
         $data = $this->all();
-        $this->key_validation = ['required', 'min: 2', Rule::unique('permissions', 'key')->where(function ($query) use ($data) {
-            return $query->where('id', '!=', $data['id']);
-        })];
-        $this->getInputSource()->replace($data);
-        return parent::getValidatorInstance();
+        $this->keyValidationRules = [
+            'required',
+            'min:2',
+            Rule::unique('permissions', 'key')->ignore($data['id']),
+        ];
     }
 
     /**
      * Get the validation rules that apply to the request.
      *
-     * @return array<string, ValidationRule|array|string>
+     * @return array<string, array|string>
      */
     public function rules(): array
     {
         return [
-            'tag' => 'min: 2|required',
-            'key' =>  $this->key_validation,
-            'en_name' => 'min: 2|required',
-            'ar_name' => 'min: 2|required',
+            'tag' => ['required', 'min:2'],
+            'key' => $this->keyValidationRules,
+            'en_name' => ['required', 'min:2'],
+            'ar_name' => ['required', 'min:2'],
         ];
     }
 
     /**
-     * Get the validation messages
-     * @return array
+     * Get the validation messages.
+     *
+     * @return array<string, string>
      */
     public function messages(): array
     {

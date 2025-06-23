@@ -248,4 +248,5 @@ return [
     'End Date' => 'End Date',
     'Members Management' => 'Members Management',
     'Role is required' => 'Role is required',
+    'File Preview' => 'File Preview',
 ];

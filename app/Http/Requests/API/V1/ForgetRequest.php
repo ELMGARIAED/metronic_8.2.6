@@ -24,15 +24,18 @@ class ForgetRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'email' => ['required', 'email', Rule::exists('users', 'email')->where(function ($query) {
-                return $query->whereIn('role_id', [2,3]);
-            })],
+            'email' => [
+                'required',
+                'email',
+                Rule::exists('users', 'email')->where(fn($query) => $query->whereIn('role_id', [2, 3]))
+            ],
         ];
     }
 
     /**
-     * Get the validation messages
-     * @return array
+     * Get the validation messages.
+     *
+     * @return array<string, string>
      */
     public function messages(): array
     {
