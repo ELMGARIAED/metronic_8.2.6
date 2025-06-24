@@ -11,17 +11,15 @@ use Illuminate\Http\JsonResponse;
 class ContactUsController extends Controller
 {
     /**
-     * Contact us function
+     * Handle contact us form submission.
+     *
      * @param ContactUsRequest $request
      * @return JsonResponse
      */
     public function contact_us(ContactUsRequest $request): JsonResponse
     {
-        $contact = AdminContact::query()->create([
-            'email' => $request['email'],
-            'subject' =>  $request['subject'],
-            'content' => $request['content'],
-        ]);
+        $data = $request->only(['email', 'subject', 'content']);
+        $contact = AdminContact::query()->create($data);
         // send notification
         event(new UserContactNotificationEvent($contact));
         // end send notification

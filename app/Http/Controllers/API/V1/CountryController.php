@@ -15,33 +15,41 @@ use Illuminate\Http\Request;
 class CountryController extends Controller
 {
     /**
-     * countries function
+     * Return all active countries.
+     *
      * @return JsonResponse
      */
     public function countries(): JsonResponse
     {
-        $data = Country::query()->where('status', 'active')->get();
-        return $this->sendResponseApi(CountryResource::collection($data), api('Data Returned Successfully'));
+        $countries = Country::query()->where('status', 'active')->get();
+        return $this->sendResponseApi(CountryResource::collection($countries), api('Data Returned Successfully'));
     }
 
     /**
-     * phone codes function
+     * Return all active country phone codes, ordered by country name based on Accept-Language header.
+     *
      * @param Request $request
      * @return JsonResponse
      */
     public function phone_codes(Request $request): JsonResponse
     {
-        $acceptLanguage = $request->header('Accept-Language', 'ar');
-        $CountryPhoneCodes = CountryPhoneCode::query()->where('country_phone_codes.status', 'active')->join('countries', 'country_phone_codes.country_id', 'countries.id')->orderBy('countries.' . $acceptLanguage . '_name', 'asc')->select('country_phone_codes.*')->get();
-        return $this->sendResponseApi(CountryPhoneCodeResource::collection($CountryPhoneCodes), api('Data Returned Successfully'));
+        $lang = $request->header('Accept-Language', 'ar');
+        $phoneCodes = CountryPhoneCode::query()
+            ->where('country_phone_codes.status', 'active')
+            ->join('countries', 'country_phone_codes.country_id', '=', 'countries.id')
+            ->orderBy("countries.{$lang}_name", 'asc')
+            ->select('country_phone_codes.*')
+            ->get();
+        return $this->sendResponseApi(CountryPhoneCodeResource::collection($phoneCodes), api('Data Returned Successfully'));
     }
 
     /**
-     * cities function
-     * @param $country_id
+     * Return paginated list of active cities for a given country.
+     *
+     * @param int $country_id
      * @return JsonResponse
      */
-    public function cities($country_id): JsonResponse
+    public function cities(int $country_id): JsonResponse
     {
         $cities = City::query()->where('country_id', $country_id)->where('status', 'active')->paginate(currentApiPageSize());
         return $this->sendResponseApi(['items' => CityResource::collection($cities), 'pagination' => paginate($cities)]);

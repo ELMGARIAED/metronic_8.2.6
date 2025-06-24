@@ -14,6 +14,7 @@ use App\Models\UserEmailVerification;
 use App\Models\UserMobileVerification;
 use Carbon\Carbon;
 use Exception;
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -21,196 +22,107 @@ use Illuminate\Support\Facades\Auth;
 class UserController extends Controller
 {
     /**
-     * my details function
-     * @return JsonResponse
+     * Show current authenticated user details.
      */
     public function my_details(): JsonResponse
     {
-        $data = Auth::guard('api')->user();
-        return $this->sendResponseApi(new UserResource($data), api('Data Returned Successfully'));
+        $user = Auth::guard('api')->user();
+        return $this->sendResponseApi(new UserResource($user), api('Data Returned Successfully'));
     }
 
     /**
-     * update user function
-     * @param UpdateInformationRequest $request
-     * @return JsonResponse
+     * Update authenticated user information.
      * @throws Exception
      */
     public function update_information(UpdateInformationRequest $request): JsonResponse
     {
-        $data = Auth::guard('api')->user();
+        $user = Auth::guard('api')->user();
         $inputs = $request->only(['first_name', 'last_name', 'phone_code_id', 'email', 'mobile']);
-        $inputs['email'] = $request['email'];
-        if ($data->email !== $request['email']) {
+        // Reset verification if email or mobile changed
+        if ($user->email !== $inputs['email']) {
             $inputs['email_verified'] = 0;
         }
-        if ($data->mobile !== $request['mobile']) {
+        if ($user->mobile !== $inputs['mobile']) {
             $inputs['mobile_verified'] = 0;
         }
         $inputs['currency_id'] = currentApiCurrency();
-        $inputs['country_id'] = CountryPhoneCode::query()->where('id', $request['phone_code_id'])->firstOrFail()->country_id;
+        $inputs['country_id'] = CountryPhoneCode::query()->findOrFail($inputs['phone_code_id'])->country_id;
         $inputs['main_language'] = currentApiLanguage();
-        if ($request->file('profile_image', false)) {
-            $profile_image = $request->file('profile_image');
-            $inputs['profile_image'] = uploadFileImage($profile_image, 'users/members');
+        if ($request->hasFile('profile_image')) {
+            $inputs['profile_image'] = uploadFileImage($request->file('profile_image'), 'users/members');
         }
-        $password = $request->get('password', false);
-        if ($password) {
+        if ($password = $request->get('password')) {
             $inputs['password'] = bcrypt($password);
         }
-        $data->update($inputs);
-        $data->refresh();
-        return $this->sendResponseApi(new UserResource($data), api('Account Updated Successfully'));
+        $user->update($inputs);
+        $user->refresh();
+        return $this->sendResponseApi(new UserResource($user), api('Account Updated Successfully'));
     }
 
     /**
-     * send mobile activation function
-     * @return JsonResponse
+     * Send mobile activation code.
      * @throws Exception
      */
     public function send_mobile_activation(): JsonResponse
     {
-        $user = Auth::guard('api')->user();
-        if ($user->mobile_verified === 1) {
-            return $this->sendResponseApi(null, api('Mobile activated previously'), 200);
-        }
-        $token = generateRandomVerificationCode();
-        $user_mobile_verification = UserMobileVerification::query()->where('user_id', $user->id)->first();
-        if ($user_mobile_verification) {
-            $lastRequest = $user_mobile_verification->token_request_at;
-            if ($lastRequest !== null) {
-                $to = Carbon::parse($lastRequest);
-                $from = Carbon::now();
-                $diff_in_minutes = (int)$to->diffInMinutes($from);
-                if ($diff_in_minutes < 20) {
-                    return $this->sendErrorApi(api('Sorry, you you must wait') . ' ' . (20 - $diff_in_minutes) . ' ' . api('minutes before resend code'), 422);
-                }
-                if ($user_mobile_verification->token_request_count === 3) {
-                    $user_mobile_verification->token_request_count = 1;
-                } else {
-                    $user_mobile_verification->token_request_count++;
-                }
-            } else {
-                $user_mobile_verification->code_request_count = 1;
-            }
-            $user_mobile_verification->token = $token;
-            $user_mobile_verification->token_request_at = Carbon::now();
-            $user_mobile_verification->save();
-        } else {
-            UserMobileVerification::query()->create([
-                'user_id' => $user->id,
-                'token' => $token,
-                'token_request_at' => Carbon::now(),
-                'token_request_count' => 1,
-            ]);
-        }
-        $user->refresh();
-        // email send
-        event(new UserMobileVerifiedEvent($user));
-        return $this->sendResponseApi(null, api('Activation Key Information Sent'), 200);
-
+        return $this->sendVerificationCode(
+            'mobile',
+            UserMobileVerification::class,
+            UserMobileVerifiedEvent::class,
+            api('Mobile activated previously'),
+            api('Activation Key Information Sent')
+        );
     }
 
     /**
-     * check mobile activation function
-     * @param CheckMobileActivationRequest $request
-     * @return JsonResponse
+     * Check mobile activation code.
      * @throws Exception
      */
     public function check_mobile_activation(CheckMobileActivationRequest $request): JsonResponse
     {
-        $user = Auth::guard('api')->user();
-        if ($user->mobile_verified === 1) {
-            return $this->sendResponseApi(null, api('Mobile activated previously'), 200);
-        }
-        $user_mobile_verification = UserMobileVerification::query()->where('user_id', $user->id)->first();
-        if ($user_mobile_verification) {
-            if ($user_mobile_verification->token === $request['code']) {
-                $user->update([
-                    'mobile_verified' => 1,
-                ]);
-                return $this->sendResponseApi(null, api('Mobile activation successfully'));
-            }
-        }
-        return $this->sendErrorApi(api('Sorry, your entered code is invalid, please enter the sent code'), 422);
+        return $this->checkVerificationCode(
+            'mobile',
+            UserMobileVerification::class,
+            $request['code'],
+            api('Mobile activated previously'),
+            api('Mobile activation successfully'),
+            api('Sorry, your entered code is invalid, please enter the sent code')
+        );
     }
 
-
     /**
-     * send email activation function
-     * @return JsonResponse
+     * Send email activation code.
      * @throws Exception
      */
     public function send_email_activation(): JsonResponse
     {
-        $user = Auth::guard('api')->user();
-        if ($user->email_verified === 1) {
-            return $this->sendResponseApi(null, api('Email activated previously'), 200);
-        }
-        $token = generateRandomVerificationCode();
-        $user_email_verification = UserEmailVerification::query()->where('user_id', $user->id)->first();
-        if ($user_email_verification) {
-            $lastRequest = $user_email_verification->token_request_at;
-            if ($lastRequest !== null) {
-                $to = Carbon::parse($lastRequest);
-                $from = Carbon::now();
-                $diff_in_minutes = (int)$to->diffInMinutes($from);
-                if ($diff_in_minutes < 20) {
-                    return $this->sendErrorApi(api('Sorry, you you must wait') . ' ' . (20 - $diff_in_minutes) . ' ' . api('minutes before resend code'), 422);
-                }
-                if ($user_email_verification->token_request_count === 3) {
-                    $user_email_verification->token_request_count = 1;
-                } else {
-                    $user_email_verification->token_request_count++;
-                }
-            } else {
-                $user_email_verification->code_request_count = 1;
-            }
-            $user_email_verification->token = $token;
-            $user_email_verification->token_request_at = Carbon::now();
-            $user_email_verification->save();
-        } else {
-            UserEmailVerification::query()->create([
-                'user_id' => $user->id,
-                'token' => $token,
-                'token_request_at' => Carbon::now(),
-                'token_request_count' => 1,
-            ]);
-        }
-        $user->refresh();
-        // email send
-        event(new UserEmailVerifiedEvent($user));
-        return $this->sendResponseApi(null, api('Activation Key Information Sent'), 200);
-
+        return $this->sendVerificationCode(
+            'email',
+            UserEmailVerification::class,
+            UserEmailVerifiedEvent::class,
+            api('Email activated previously'),
+            api('Activation Key Information Sent')
+        );
     }
 
     /**
-     * check email activation function
-     * @param CheckEmailActivationRequest $request
-     * @return JsonResponse
+     * Check email activation code.
      * @throws Exception
      */
     public function check_email_activation(CheckEmailActivationRequest $request): JsonResponse
     {
-        $user = Auth::guard('api')->user();
-        if ($user->email_verified === 1) {
-            return $this->sendResponseApi(null, api('Email activated previously'), 200);
-        }
-        $user_email_verification = UserEmailVerification::query()->where('user_id', $user->id)->first();
-        if ($user_email_verification) {
-            if ($user_email_verification->token === $request['code']) {
-                $user->update([
-                    'email_verified' => 1,
-                ]);
-                return $this->sendResponseApi(null, api('Email activation successfully'));
-            }
-        }
-        return $this->sendErrorApi(api('Sorry, your entered code is invalid, please enter the sent code'), 422);
+        return $this->checkVerificationCode(
+            'email',
+            UserEmailVerification::class,
+            $request['code'],
+            api('Email activated previously'),
+            api('Email activation successfully'),
+            api('Sorry, your entered code is invalid, please enter the sent code')
+        );
     }
 
     /**
-     * @param Request $request
-     * @return JsonResponse
+     * Logout user by revoking their token.
      */
     public function logout(Request $request): JsonResponse
     {
@@ -218,5 +130,93 @@ class UserController extends Controller
         return $this->sendResponseApi(null, api('Logout Successfully'));
     }
 
+    /**
+     * General method to send verification code for mobile or email.
+     *
+     * @param string $type 'mobile' or 'email'
+     * @param string $verificationModelClass Verification model class
+     * @param string $eventClass Event class to trigger notification
+     * @param string $alreadyVerifiedMessage Message if already verified
+     * @param string $sentMessage Message after sending code
+     * @return JsonResponse
+     * @throws Exception
+     */
+    protected function sendVerificationCode(
+        string $type,
+        string $verificationModelClass,
+        string $eventClass,
+        string $alreadyVerifiedMessage,
+        string $sentMessage
+    ): JsonResponse {
+        $user = Auth::guard('api')->user();
+        $verifiedField = "{$type}_verified";
+        if ($user->$verifiedField === 1) {
+            return $this->sendResponseApi(null, $alreadyVerifiedMessage, 200);
+        }
+        $token = generateRandomVerificationCode();
+        /** @var Model|null $verification */
+        $verification = $verificationModelClass::where('user_id', $user->id)->first();
+        if ($verification) {
+            $lastRequest = $verification->token_request_at;
+            if ($lastRequest !== null) {
+                $minutesSinceLastRequest = Carbon::parse($lastRequest)->diffInMinutes(Carbon::now());
+                if ($minutesSinceLastRequest < 20) {
+                    return $this->sendErrorApi(
+                        api('Sorry, you you must wait') . ' ' . (20 - $minutesSinceLastRequest) . ' ' . api('minutes before resend code'),
+                        422
+                    );
+                }
+                $verification->token_request_count = $verification->token_request_count === 3 ? 1 : $verification->token_request_count + 1;
+            } else {
+                $verification->token_request_count = 1;
+            }
+            $verification->token = $token;
+            $verification->token_request_at = Carbon::now();
+            $verification->save();
+        } else {
+            $verificationModelClass::create([
+                'user_id' => $user->id,
+                'token' => $token,
+                'token_request_at' => Carbon::now(),
+                'token_request_count' => 1,
+            ]);
+        }
+        $user->refresh();
+        event(new $eventClass($user));
+        return $this->sendResponseApi(null, $sentMessage, 200);
+    }
 
+    /**
+     * General method to check verification code for mobile or email.
+     *
+     * @param string $type 'mobile' or 'email'
+     * @param string $verificationModelClass Verification model class
+     * @param string $code Code to verify
+     * @param string $alreadyVerifiedMessage Message if already verified
+     * @param string $successMessage Message on success
+     * @param string $errorMessage Message on failure
+     * @return JsonResponse
+     */
+    protected function checkVerificationCode(
+        string $type,
+        string $verificationModelClass,
+        string $code,
+        string $alreadyVerifiedMessage,
+        string $successMessage,
+        string $errorMessage
+    ): JsonResponse {
+        $user = Auth::guard('api')->user();
+        $verifiedField = "{$type}_verified";
+        if ($user->$verifiedField === 1) {
+            return $this->sendResponseApi(null, $alreadyVerifiedMessage, 200);
+        }
+        $verification = $verificationModelClass::where('user_id', $user->id)->first();
+        if ($verification && $verification->token === $code) {
+            $user->update([
+                $verifiedField => 1,
+            ]);
+            return $this->sendResponseApi(null, $successMessage);
+        }
+        return $this->sendErrorApi($errorMessage, 422);
+    }
 }

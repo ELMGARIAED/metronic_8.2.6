@@ -14,34 +14,35 @@ use Illuminate\Http\JsonResponse;
 class CategoryController extends Controller
 {
     /**
-     * categories function
-     * @return JsonResponse
+     * Return all active categories.
      */
     public function categories(): JsonResponse
     {
-        $data = Category::query()->where('status', 'active')->get();
-        return $this->sendResponseApi(CategoryResource::collection($data), api('Data Returned Successfully'));
+        $categories = Category::query()->where('status', 'active')->get();
+        return $this->sendResponseApi(CategoryResource::collection($categories), api('Data Returned Successfully'));
     }
 
     /**
-     * sub_categories function
-     * @param $category_id
-     * @return JsonResponse
+     * Return all active sub-categories for a given category.
      */
-    public function sub_categories($category_id): JsonResponse
+    public function sub_categories(int $category_id): JsonResponse
     {
-        $data = SubCategory::query()->where('category_id', $category_id)->where('status', 'active')->get();
-        return $this->sendResponseApi(SubCategoryResource::collection($data), api('Data Returned Successfully'));
+        $subCategories = SubCategory::query()->where([
+            ['category_id', '=', $category_id],
+            ['status', '=', 'active']
+        ])->get();
+        return $this->sendResponseApi(SubCategoryResource::collection($subCategories), api('Data Returned Successfully'));
     }
 
     /**
-     * extra_sub_categories function
-     * @param $sub_category_id
-     * @return JsonResponse
+     * Return all active extra sub-categories for a given sub-category.
      */
-    public function extra_sub_categories($sub_category_id): JsonResponse
+    public function extra_sub_categories(int $sub_category_id): JsonResponse
     {
-        $data = ExtraSubCategory::query()->where('sub_category_id', $sub_category_id)->where('status', 'active')->get();
-        return $this->sendResponseApi(ExtraSubCategoryResource::collection($data), api('Data Returned Successfully'));
+        $extraSubCategories = ExtraSubCategory::query()->where([
+            ['sub_category_id', '=', $sub_category_id],
+            ['status', '=', 'active']
+        ])->get();
+        return $this->sendResponseApi(ExtraSubCategoryResource::collection($extraSubCategories), api('Data Returned Successfully'));
     }
 }

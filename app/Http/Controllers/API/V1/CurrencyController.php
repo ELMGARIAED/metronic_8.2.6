@@ -10,13 +10,13 @@ use Illuminate\Http\JsonResponse;
 class CurrencyController extends Controller
 {
     /**
-     * currencies function
+     * Return all active currencies.
+     *
      * @return JsonResponse
      */
     public function currencies(): JsonResponse
     {
-        $data = Currency::query()->where('status', 'active')->get();
-        return $this->sendResponseApi(CurrencyResource::collection($data), api('Data Returned Successfully'));
+        $currencies = Currency::query()->where('status', 'active')->get();
+        return $this->sendResponseApi(CurrencyResource::collection($currencies), api('Data Returned Successfully'));
     }
-
 }

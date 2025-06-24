@@ -1,56 +1,68 @@
 <?php
 
-use App\Http\Controllers\API\TestController;
+use App\Http\Controllers\API\V1\CategoryController;
+use App\Http\Controllers\API\V1\CountryController;
+use App\Http\Controllers\API\V1\CurrencyController;
+use App\Http\Controllers\API\V1\FaqController;
+use App\Http\Controllers\API\V1\PageController;
+use App\Http\Controllers\API\V1\SettingController;
+use App\Http\Controllers\API\V1\WalkthroughController;
+use App\Http\Controllers\API\V1\ContactUsController;
+use App\Http\Controllers\API\V1\AuthController;
+use App\Http\Controllers\API\V1\UserController;
 use Illuminate\Support\Facades\Route;
 
-Route::group(['namespace' => 'API\V1', 'prefix' => '/v1/'], static function () {
+Route::prefix('v1')->group(function () {
 
-    //pages
-    Route::get('/pages/{key}', 'PageController@page');
+    // Pages
+    Route::get('pages/{key}', [PageController::class, 'page']);
 
-    //settings
-    Route::get('/settings', 'SettingController@settings');
+    // Settings
+    Route::get('settings', [SettingController::class, 'settings']);
 
-    //faqs
-    Route::get('/faqs', 'FaqController@faqs');
+    // FAQs
+    Route::get('faqs', [FaqController::class, 'faqs']);
 
-    //walkthroughs
-    Route::get('/walkthroughs', 'WalkthroughController@walkthroughs');
+    // Walkthroughs
+    Route::get('walkthroughs', [WalkthroughController::class, 'walkthroughs']);
 
-    //countries
-    Route::get('/countries', 'CountryController@countries');
-    Route::get('/phone_codes', 'CountryController@phone_codes');
-    Route::get('/cities/{country_id}', 'CountryController@cities');
+    // Countries
+    Route::get('countries', [CountryController::class, 'countries']);
+    Route::get('phone_codes', [CountryController::class, 'phone_codes']);
+    Route::get('cities/{country_id}', [CountryController::class, 'cities']);
 
-    //currencies
-    Route::get('/currencies', 'CurrencyController@currencies');
+    // Currencies
+    Route::get('currencies', [CurrencyController::class, 'currencies']);
 
-    //categories
-    Route::get('/categories', 'CategoryController@categories');
-    Route::get('/sub_categories/{category_id}', 'CategoryController@sub_categories');
-    Route::get('/extra_sub_categories/{sub_category_id}', 'CategoryController@extra_sub_categories');
+    // Categories
+    Route::get('categories', [CategoryController::class, 'categories']);
+    Route::get('sub_categories/{category_id}', [CategoryController::class, 'subCategories']);
+    Route::get('extra_sub_categories/{sub_category_id}', [CategoryController::class, 'extraSubCategories']);
 
-    //contact_us
-    Route::post('/contact_us', 'ContactUsController@contact_us');
+    // Contact Us
+    Route::post('contact_us', [ContactUsController::class, 'contactUs']);
 
     // Authentication APIs
     Route::prefix('auth')->group(function () {
-        Route::post('/register', 'AuthController@register');
-        Route::post('/login', 'AuthController@login');
-        Route::post('/forget_password', 'AuthController@forget_password');
-        Route::post('/check_forget_code', 'AuthController@check_forget_code');
-        Route::post('/reset_password', 'AuthController@reset_password');
+        Route::post('register', [AuthController::class, 'register']);
+        Route::post('login', [AuthController::class, 'login']);
+        Route::post('forget_password', [AuthController::class, 'forgetPassword']);
+        Route::post('check_forget_code', [AuthController::class, 'checkForgetCode']);
+        Route::post('reset_password', [AuthController::class, 'resetPassword']);
     });
-    Route::group(['middleware' => ['auth:api','setLocalLanguage']], function () {
-        //User APIs
+
+    // Routes requiring authenticated user and locale set
+    Route::middleware(['auth:api', 'setLocalLanguage'])->group(function () {
+
+        // User APIs
         Route::prefix('user')->group(function () {
-            Route::get('/my_details', 'UserController@my_details');
-            Route::post('/update_information', 'UserController@update_information');
-            Route::get('/send_mobile_activation', 'UserController@send_mobile_activation');
-            Route::post('/check_mobile_activation', 'UserController@check_mobile_activation');
-            Route::get('/send_email_activation', 'UserController@send_email_activation');
-            Route::post('/check_email_activation', 'UserController@check_email_activation');
-            Route::post('/logout', 'UserController@logout');
+            Route::get('my_details', [UserController::class, 'myDetails']);
+            Route::post('update_information', [UserController::class, 'updateInformation']);
+            Route::get('send_mobile_activation', [UserController::class, 'sendMobileActivation']);
+            Route::post('check_mobile_activation', [UserController::class, 'checkMobileActivation']);
+            Route::get('send_email_activation', [UserController::class, 'sendEmailActivation']);
+            Route::post('check_email_activation', [UserController::class, 'checkEmailActivation']);
+            Route::post('logout', [UserController::class, 'logout']);
         });
     });
 });

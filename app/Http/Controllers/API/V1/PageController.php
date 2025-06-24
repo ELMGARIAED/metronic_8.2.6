@@ -10,18 +10,19 @@ use Illuminate\Http\JsonResponse;
 class PageController extends Controller
 {
     /**
-     * static pages function
-     * @param $key
+     * Return a static page by key.
+     *
+     * @param string $key
      * @return JsonResponse
      */
-    public function page($key): JsonResponse
+    public function page(string $key): JsonResponse
     {
-        $id = match ($key) {
+        $pageKey = match ($key) {
             'privacy_policy' => 'privacy_policy',
             'terms_with_conditions' => 'term_conditions ',
             default => 'about_us',
         };
-        $data = Page::query()->where('key', $id)->firstOrFail();
-        return $this->sendResponseApi(new PageResource($data), api('Data Returned Successfully'));
+        $page = Page::query()->where('key', $pageKey)->firstOrFail();
+        return $this->sendResponseApi(new PageResource($page), api('Data Returned Successfully'));
     }
 }

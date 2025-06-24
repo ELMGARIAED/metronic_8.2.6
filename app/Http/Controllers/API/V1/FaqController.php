@@ -10,7 +10,8 @@ use Illuminate\Http\JsonResponse;
 class FaqController extends Controller
 {
     /**
-     * faqs function
+     * Return paginated active FAQs.
+     *
      * @return JsonResponse
      */
     public function faqs(): JsonResponse
@@ -18,5 +19,4 @@ class FaqController extends Controller
         $faqs = Faq::query()->where('status', 'active')->paginate(currentApiPageSize());
         return $this->sendResponseApi(['items' => FaqResource::collection($faqs), 'pagination' => paginate($faqs)]);
     }
-
 }

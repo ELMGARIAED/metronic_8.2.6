@@ -10,13 +10,13 @@ use Illuminate\Http\JsonResponse;
 class SettingController extends Controller
 {
     /**
-     * settings function
+     * Retrieve the general settings.
+     *
      * @return JsonResponse
      */
     public function settings(): JsonResponse
     {
-        $data = GeneralSetting::query()->where('id', 1)->firstOrFail();
-        return $this->sendResponseApi(new SettingsResource($data), api('Data Returned Successfully'));
+        $settings = GeneralSetting::query()->findOrFail(1);
+        return $this->sendResponseApi(new SettingsResource($settings), api('Data Returned Successfully'));
     }
-
 }

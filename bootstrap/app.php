@@ -22,23 +22,17 @@ return Application::configure(basePath: dirname(__DIR__))
         using: function () {
             Route::middleware(['api'])
                 ->prefix('api')
-                ->namespace(config('global.namespace'))
                 ->group(base_path('routes/api.php'));
 
             Route::middleware(['api', 'webhooks'])
                 ->prefix('webhooks')
-                ->name('webhooks.')
-                ->namespace(config('global.namespace'))
                 ->group(base_path('routes/webhooks.php'));
 
             Route::middleware(['web', 'admin', 'auth:admin'])
                 ->prefix('admin')
-                ->name('admin.')
-                ->namespace(config('global.namespace'))
                 ->group(base_path('routes/admin.php'));
 
             Route::middleware('web')
-                ->namespace(config('global.namespace'))
                 ->group(base_path('routes/web.php'));
         },
         commands: __DIR__ . '/../routes/console.php',

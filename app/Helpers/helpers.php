@@ -14,6 +14,7 @@ use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Intervention\Gif\Exceptions\NotReadableException;
 use Intervention\Image\Laravel\Facades\Image;
+use Random\RandomException;
 
 /**
  * photo role function
@@ -104,7 +105,7 @@ function default_audio(): string
  * @param int $length
  * @param string $characters
  * @return string
- * @throws \Random\RandomException
+ * @throws RandomException
  */
 function generateRandomCode(int $length = 4, string $characters = '0123456789'): string
 {
@@ -120,7 +121,7 @@ function generateRandomCode(int $length = 4, string $characters = '0123456789'):
  * Helper function to generate random string code
  * @param int $length
  * @return string
- * @throws \Random\RandomException
+ * @throws RandomException
  */
 function generateRandomString(int $length = 4): string
 {
@@ -130,9 +131,8 @@ function generateRandomString(int $length = 4): string
 /**
  * Helper function to generate random verification code
  * @param int $length
- * @param string $characters
  * @return string
- * @throws \Random\RandomException
+ * @throws RandomException
  */
 function generateRandomVerificationCode(int $length = 4): string
 {

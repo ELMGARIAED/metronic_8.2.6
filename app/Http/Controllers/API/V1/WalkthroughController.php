@@ -10,13 +10,13 @@ use Illuminate\Http\JsonResponse;
 class WalkthroughController extends Controller
 {
     /**
-     * walkthroughs function
+     * Return all active walkthroughs.
+     *
      * @return JsonResponse
      */
     public function walkthroughs(): JsonResponse
     {
-        $data = Walkthrough::query()->where('status', 'active')->get();
-        return $this->sendResponseApi(WalkthroughResource::collection($data), api('Data Returned Successfully'));
+        $walkthroughs = Walkthrough::query()->where('status', 'active')->get();
+        return $this->sendResponseApi(WalkthroughResource::collection($walkthroughs), api('Data Returned Successfully'));
     }
-
 }
