@@ -16,19 +16,8 @@ use Illuminate\Foundation\Application;
 
 class ResetController extends Controller
 {
-    /*
-    |--------------------------------------------------------------------------
-    | Reset Controller
-    |--------------------------------------------------------------------------
-    |
-    | This controller handles authenticating users for the application and
-    | redirecting them to your home screen. The controller uses a trait
-    | to conveniently provide its functionality to your applications.
-    |
-    */
     /**
-     * Show the application's forget form.
-     *
+     * Show the application's forget password form.
      * @return Factory|View|Application|\Illuminate\View\View
      */
     public function showForgetForm()
@@ -37,91 +26,88 @@ class ResetController extends Controller
     }
 
     /**
-     * forget action
+     * Handle forget password request.
      * @throws Exception
      */
-    public function forget(ForgetRequest $request)
+    public function forget(ForgetRequest $request): array
     {
-        $count = User::query()
+        $user = User::query()
             ->where('email', $request->email)
             ->where('status', 'active')
             ->where('is_admin', 1)
-            ->count();
-        if ($count > 0) {
-            $token = generateRandomVerificationCode();
-            $user = User::query()->where('email', $request->email)->where('is_admin', 1)->first();
-            $user_password_reset = PasswordResetToken::query()->where('user_id', $user->id)->first();
-            if ($user_password_reset) {
-                $lastRequest = $user_password_reset->token_request_at;
-                if ($lastRequest !== null) {
-                    $to = Carbon::parse($lastRequest);
-                    $from = Carbon::now();
-                    $diff_in_minutes = (int)$to->diffInMinutes($from);
-                    if ($diff_in_minutes < 20) {
-                        return ["result" => "error", "message" => admin('Sorry, you you must wait') . ' ' . (20 - $diff_in_minutes) . ' ' . admin('minutes before resend code')];
-                    }
-                    if ($user_password_reset->token_request_count === 3) {
-                        $user_password_reset->token_request_count = 1;
-                    } else {
-                        $user_password_reset->token_request_count++;
-                    }
-                } else {
-                    $user_password_reset->code_request_count = 1;
-                }
-                $user_password_reset->token = $token;
-                $user_password_reset->token_request_at = Carbon::now();
-                $user_password_reset->save();
-            } else {
-                PasswordResetToken::query()->create([
-                    'user_id' => $user->id,
-                    'token' => $token,
-                    'token_request_at' => Carbon::now(),
-                    'token_request_count' => 1,
-                ]);
-            }
-            $user->refresh();
-            // email send
-//            event(new ForgetPasswordEvent($user));
-            return ["result" => "ok", "message" => admin("Code Sent Successfully"), "url" => route('admin.reset', base64_encode($user->id))];
-        } else {
-            $return = ["result" => "error", "message" => admin("Account is not active")];
+            ->first();
+        if (!$user) {
+            return [
+                "result" => "error",
+                "message" => admin("Account is not active"),
+            ];
         }
-        return $return;
-
+        $token = generateRandomVerificationCode();
+        $response = $this->updateOrCreatePasswordResetToken($user->id, $token);
+        if ($response !== true) {
+            // response contains error message about cooldown
+            return ["result" => "error", "message" => $response];
+        }
+        $user->refresh();
+        // event(new ForgetPasswordEvent($user));
+        return ["result" => "ok", "message" => admin("Code Sent Successfully"), "url" => route('admin.reset', base64_encode($user->id))];
     }
 
     /**
-     * Show the application's reset form.
-     * @param $base_64_id
-     * @return Factory|View|Application|\Illuminate\View\View
+     * Show the application's reset password form.
+     * @param string $base64Id
+     * @return Factory|View|Application
      */
-    public function showResetForm($base_64_id)
+    public function showResetForm(string $base64Id)
     {
-        return view('admin.auth.reset', ['id' => base64_decode($base_64_id)]);
+        return view('admin.auth.reset', ['id' => base64_decode($base64Id)]);
     }
 
     /**
-     * reset action
+     * Handle reset password action.
      * @throws Exception
      */
-    public function reset(ResetRequest $request)
+    public function reset(ResetRequest $request): array
     {
-        $user_password_reset = PasswordResetToken::query()
-            ->where('user_id', $request->id)->first();
-        if ($user_password_reset) {
-            if ($user_password_reset->token === $request->token) {
-                User::query()->where('id', $request->id)->update([
-                    'password' => bcrypt($request->password),
-                ]);
-                return ["result" => "ok", "message" => admin("Reset Password Successfully"), "url" => route('admin.login')];
-            } else {
-                $return = ["result" => "error", "message" => admin("Code is wrong")];
-            }
-        } else {
-            $return = ["result" => "error", "message" => admin("You don`t have access to this page")];
+        $userPasswordReset = PasswordResetToken::query()->where('user_id', $request->id)->first();
+        if (!$userPasswordReset) {
+            return ["result" => "error", "message" => admin("You don`t have access to this page")];
         }
-        return $return;
-
+        if ($userPasswordReset->token !== $request->token) {
+            return ["result" => "error", "message" => admin("Code is wrong")];
+        }
+        User::query()->where('id', $request->id)->update([
+            'password' => bcrypt($request->password),
+        ]);
+        return ["result" => "ok", "message" => admin("Reset Password Successfully"), "url" => route('admin.login'),];
     }
 
+    /**
+     * Update or create password reset token with cooldown check.
+     * Returns true on success or error message string on cooldown.
+     */
+    private function updateOrCreatePasswordResetToken(int $userId, string $token): bool|string
+    {
+        $resetToken = PasswordResetToken::query()->where('user_id', $userId)->first();
+        if ($resetToken) {
+            if ($resetToken->token_request_at !== null) {
+                $minutesPassed = Carbon::parse($resetToken->token_request_at)->diffInMinutes(Carbon::now());
+                if ($minutesPassed < 20) {
+                    return admin('Sorry, you you must wait') . ' ' . (20 - $minutesPassed) . ' ' . admin('minutes before resend code');
+                }
+            }
+            $resetToken->token_request_count = ($resetToken->token_request_count === 3) ? 1 : $resetToken->token_request_count + 1;
+            $resetToken->token = $token;
+            $resetToken->token_request_at = Carbon::now();
+            $resetToken->save();
+        } else {
+            PasswordResetToken::query()->create([
+                'user_id' => $userId,
+                'token' => $token,
+                'token_request_at' => Carbon::now(),
+                'token_request_count' => 1,
+            ]);
+        }
+        return true;
+    }
 }

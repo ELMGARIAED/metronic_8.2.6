@@ -15,27 +15,18 @@ use Illuminate\Support\Facades\Session;
 
 class LoginController extends Controller
 {
-    /*
-    |--------------------------------------------------------------------------
-    | Login Controller
-    |--------------------------------------------------------------------------
-    |
-    | This controller handles authenticating users for the application and
-    | redirecting them to your home screen. The controller uses a trait
-    | to conveniently provide its functionality to your applications.
-    |
-    */
+    /**
+     * Guard name used for admin authentication.
+     */
     protected string $guard = 'admin';
 
     /**
-     * Where to redirect users after login / registration.
-     *
-     * @var string
+     * Redirect path after login.
      */
     public string $redirectTo = '/admin';
 
     /**
-     * Show the application's login form.
+     * Show the admin login form.
      *
      * @return Factory|View|Application|\Illuminate\View\View
      */
@@ -44,43 +35,45 @@ class LoginController extends Controller
         return view('admin.auth.login');
     }
 
-
-    public function login(LoginRequest $request)
+    /**
+     * Handle an admin login request.
+     *
+     * @param LoginRequest $request
+     * @return array
+     */
+    public function login(LoginRequest $request): array
     {
-        $count = User::query()
+        $user = User::query()
             ->where('email', $request->email)
-            ->where('status',  'active')
+            ->where('status', 'active')
             ->where('is_admin', 1)
-            ->count();
-        if ($count > 0) {
-            if (auth()->guard('admin')->attempt(['email' => $request->email, 'password' => $request->password, 'status' => 'active', 'is_admin' => 1])) {
-                $user = User::query()->where('email', $request->email)->where('is_admin' , 1)->first();
-                $language = $user->main_language;
-                $id = $user->id;
-                Session::put('user_id', $id);
-                Session::put('locale', $language);
-                return ["result" => "ok", "message" => admin("Welcome back , Login Successfully"), "url" => route('admin.home')];
-            }
-            $return = ["result" => "error", "message" => admin("Password is not correct")];
-        } else {
-            $return = ["result" => "error", "message" => admin("Account is not active")];
+            ->first();
+        if (!$user) {
+            return ["result" => "error", "message" => admin("Account is not active"),];
         }
-        return $return;
-
+        if (!Auth::guard($this->guard)->attempt([
+            'email' => $request->email, 'password' => $request->password, 'status' => 'active', 'is_admin' => 1
+        ])) {
+            return ["result" => "error", "message" => admin("Password is not correct")];
+        }
+        // Store session data
+        Session::put('user_id', $user->id);
+        Session::put('locale', $user->main_language);
+        return ["result" => "ok", "message" => admin("Welcome back, Login Successfully"), "url" => route('admin.home')];
     }
 
     /**
+     * Log the user out and clear the session.
+     *
      * @param Request $request
      * @return RedirectResponse
      */
-    public function logout(Request $request)
+    public function logout(Request $request): RedirectResponse
     {
-        Auth::guard('admin')->logout();
+        Auth::guard($this->guard)->logout();
         $request->session()->flush();
-        $request->session()->regenerate();
         $request->session()->invalidate();
         $request->session()->regenerateToken();
         return redirect()->guest(route('admin.login'));
     }
-
 }
