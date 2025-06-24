@@ -9,34 +9,24 @@ use Illuminate\Support\Facades\App;
 
 class Role extends Model
 {
-    /**
-     * Fillable array
-     * @var string[]
-     */
     protected $fillable = [
-        'en_name', 'ar_name', 'status',
-
+        'en_name',
+        'ar_name',
+        'status',
     ];
 
-    /**
-     * Hidden array
-     * @var string[]
-     */
     protected $hidden = [
-        'created_at', 'updated_at', 'deleted_at',
+        'created_at',
+        'updated_at',
     ];
 
-    /**
-     * Append array
-     * @var string[]
-     */
     protected $appends = [
-        'name', 'status_name',
+        'name',
+        'status_name',
     ];
 
     /**
-     * Name attribute refactor value
-     * @return string|null
+     * Accessor: Get localized role name.
      */
     public function getNameAttribute(): mixed
     {
@@ -44,33 +34,30 @@ class Role extends Model
     }
 
     /**
-     * Status Name attribute refactor value
-     * @return mixed
+     * Accessor: Get human-readable status label.
      */
-    public function getStatusNameAttribute(): mixed
+    public function getStatusNameAttribute(): string
     {
         return match ($this->status) {
-            'inactive' => admin('inactive'),
             'active' => admin('active'),
+            'inactive' => admin('inactive'),
             default => admin('Unknown Status'),
         };
     }
 
     /**
-     * All permissions related to Role
-     * @return belongsToMany
+     * Relationship: Permissions related to this role.
      */
-    public function permissions(): belongsToMany
+    public function permissions(): BelongsToMany
     {
         return $this->belongsToMany(Permission::class, 'role_permissions');
     }
 
     /**
-     * All users related to Role
-     * @return HasMany
+     * Relationship: Users assigned to this role.
      */
     public function users(): HasMany
     {
-        return $this->hasMany(User::class, 'role_id', 'id');
+        return $this->hasMany(User::class, 'role_id');
     }
 }

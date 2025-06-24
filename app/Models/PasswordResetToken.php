@@ -7,50 +7,39 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class PasswordResetToken extends Model
 {
-    /**
-     * Fillable array
-     * @var string[]
-     */
     protected $fillable = [
-        'user_id', 'token', 'token_request_at', 'token_request_count', 'status',
-
+        'user_id',
+        'token',
+        'token_request_at',
+        'token_request_count',
+        'status',
     ];
 
-    /**
-     * Hidden array
-     * @var string[]
-     */
     protected $hidden = [
-        'created_at', 'updated_at', 'deleted_at',
+        'created_at',
+        'updated_at',
     ];
 
-    /**
-     * Append array
-     * @var string[]
-     */
     protected $appends = [
         'status_name',
     ];
 
-
     /**
-     * Status Name attribute refactor value
-     * @return mixed
+     * Accessor: Get human-readable status label.
      */
-    public function getStatusNameAttribute(): mixed
+    public function getStatusNameAttribute(): string
     {
         return match ($this->status) {
-            'inactive' => admin('inactive'),
             'active' => admin('active'),
+            'inactive' => admin('inactive'),
             default => admin('Unknown Status'),
         };
     }
 
     /**
-     * user related email verification
-     * @return BelongsTo
+     * Relationship: The user this token belongs to.
      */
-    public function user(): belongsTo
+    public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);
     }

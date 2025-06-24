@@ -4,38 +4,29 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Support\Facades\App;
 
 class City extends Model
 {
-    /**
-     * Fillable array
-     * @var string[]
-     */
     protected $fillable = [
-        'country_id', 'en_name', 'ar_name', 'status',
+        'country_id',
+        'en_name',
+        'ar_name',
+        'status',
     ];
 
-    /**
-     * Hidden array
-     * @var string[]
-     */
     protected $hidden = [
-        'created_at', 'updated_at', 'deleted_at',
+        'created_at',
+        'updated_at',
     ];
 
-    /**
-     * Append array
-     * @var string[]
-     */
     protected $appends = [
-        'name', 'status_name',
+        'name',
+        'status_name',
     ];
 
     /**
-     * Name attribute refactor value
-     * @return string|null
+     * Accessor: Get localized city name.
      */
     public function getNameAttribute(): mixed
     {
@@ -43,23 +34,21 @@ class City extends Model
     }
 
     /**
-     * Status Name attribute refactor value
-     * @return mixed
+     * Accessor: Get human-readable status label.
      */
-    public function getStatusNameAttribute(): mixed
+    public function getStatusNameAttribute(): string
     {
         return match ($this->status) {
-            'inactive' => admin('inactive'),
             'active' => admin('active'),
+            'inactive' => admin('inactive'),
             default => admin('Unknown Status'),
         };
     }
 
     /**
-     * Country related to City
-     * @return BelongsTo
+     * Relationship: Country that owns the city.
      */
-    public function Country(): belongsTo
+    public function country(): BelongsTo
     {
         return $this->belongsTo(Country::class);
     }

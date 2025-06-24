@@ -8,154 +8,128 @@ use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Support\Facades\App;
-use Illuminate\Support\HigherOrderCollectionProxy;
 use Laravel\Passport\HasApiTokens;
 
-/**
- * @property mixed $main_language
- * @property mixed $status
- * @property HigherOrderCollectionProxy|mixed $is_admin
- */
 class User extends Authenticatable
 {
     use HasFactory, Notifiable, HasApiTokens;
 
-    /**
-     * Fillable array
-     * @var string[]
-     */
     protected $fillable = [
-        'role_id', 'currency_id', 'country_id', 'phone_code_id',
-        'first_name', 'last_name', 'email', 'email_verified', 'profile_image', 'password', 'is_admin',
-        'mobile','mobile_verified', 'main_language', 'time_zone', 'status',
+        'role_id',
+        'currency_id',
+        'country_id',
+        'phone_code_id',
+        'first_name',
+        'last_name',
+        'email',
+        'email_verified',
+        'profile_image',
+        'password',
+        'is_admin',
+        'mobile',
+        'mobile_verified',
+        'main_language',
+        'time_zone',
+        'status',
     ];
 
-    /**
-     * Hidden array
-     * @var string[]
-     */
     protected $hidden = [
-        'password', 'remember_token', 'created_at', 'updated_at', 'deleted_at',
+        'password',
+        'remember_token',
+        'created_at',
+        'updated_at',
+    ];
+
+    protected $appends = [
+        'full_name',
+        'full_mobile_number',
+        'status_name',
     ];
 
     /**
-     * Append array
-     * @var string[]
+     * Check if user has a specific permission by key.
      */
-    protected $appends = [
-        'full_name', 'full_mobile_number', 'status_name',
-    ];
-
-    public function hasPermission($permissionKey): bool
+    public function hasPermission(string $permissionKey): bool
     {
-        if ($this->role_id === 1) return true;
+        if ($this->role_id === 1) {
+            return true; // Admin role has all permissions
+        }
+
         return $this->role()
-            ->whereHas('permissions', function ($query) use ($permissionKey) {
-                $query->where('key', $permissionKey);
-            })
+            ->whereHas('permissions', fn($query) => $query->where('key', $permissionKey))
             ->exists();
     }
 
     /**
-     * set language function
-     * @return void
+     * Set the application locale to the user's main language or fallback.
      */
     public function setLanguage(): void
     {
-        $locale = $this->main_language ?? config("app.fallback_locale");
+        $locale = $this->main_language ?? config('app.fallback_locale');
         App::setLocale($locale);
     }
 
     /**
-     * Full Name attribute refactor value
-     * @return string
+     * Get user's full name.
      */
     public function getFullNameAttribute(): string
     {
-        return $this->first_name . ' ' . $this->last_name;
+        return trim("{$this->first_name} {$this->last_name}");
     }
 
     /**
-     * Full Mobile Number attribute refactor value
-     * @return string
+     * Get full mobile number with phone code prefix.
      */
     public function getFullMobileNumberAttribute(): string
     {
-        if ($this->mobile == null || $this->mobile == 0 || trim($this->mobile) == '') {
-            $this->mobile = '-';
-        } else if ($this->phone_code == null) {
-            return $this->mobile;
-        } else {
-            return $this->phone_code->code . '' . $this->mobile;
+        if (empty(trim($this->mobile))) {
+            return '-';
         }
-        return '-';
+        return ($this->phone_code?->code ?? '') . $this->mobile;
     }
 
     /**
-     * Profile image attribute refactor value
-     * @param $value
-     * @return string|null
+     * Get full URL for profile image.
      */
-    public function getProfileImageAttribute($value): ?string
+    public function getProfileImageAttribute(?string $value): ?string
     {
-        return !is_null($value) ? asset($value) : null;
+        return $value ? asset($value) : null;
     }
 
     /**
-     * Status Name attribute refactor value
-     * @return mixed
+     * Get human-readable status name.
      */
-    public function getStatusNameAttribute(): mixed
+    public function getStatusNameAttribute(): string
     {
         return match ($this->status) {
-            'inactive' => admin('inactive'),
             'active' => admin('active'),
+            'inactive' => admin('inactive'),
             default => admin('Unknown Status'),
         };
     }
 
-    /**
-     * Role related to user
-     * @return BelongsTo
-     */
-    public function role(): belongsTo
+    public function role(): BelongsTo
     {
         return $this->belongsTo(Role::class);
     }
 
-    /**
-     * Currency related to user
-     * @return BelongsTo
-     */
-    public function currency(): belongsTo
+    public function currency(): BelongsTo
     {
         return $this->belongsTo(Currency::class);
     }
 
-    /**
-     * Country related to user
-     * @return BelongsTo
-     */
-    public function country(): belongsTo
+    public function country(): BelongsTo
     {
         return $this->belongsTo(Country::class);
     }
 
-    /**
-     * Phone code related to user
-     * @return BelongsTo
-     */
-    public function phone_code(): belongsTo
+    public function phone_code(): BelongsTo
     {
         return $this->belongsTo(CountryPhoneCode::class);
     }
 
-    /**
-     * Password Reset Token related to user
-     * @return HasOne
-     */
     public function passwordResetToken(): HasOne
     {
-        return $this->hasOne(PasswordResetToken::class, 'user_id', 'id');
+        return $this->hasOne(PasswordResetToken::class);
     }
 }

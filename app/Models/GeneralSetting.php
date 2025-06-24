@@ -7,35 +7,47 @@ use Illuminate\Support\Facades\App;
 
 class GeneralSetting extends Model
 {
-    /**
-     * Fillable array
-     * @var string[]
-     */
     protected $fillable = [
-        'ar_name', 'en_name', 'ar_description', 'en_description', 'ar_company_name', 'en_company_name', 'ar_address', 'en_address',
-        'mobile', 'email', 'fax', 'telephone', 'whatsapp', 'viber', 'snapchat', 'facebook', 'twitter', 'instagram', 'google', 'linkedin',
-        'application_commission', 'app_logo', 'status',
+        'ar_name',
+        'en_name',
+        'ar_description',
+        'en_description',
+        'ar_company_name',
+        'en_company_name',
+        'ar_address',
+        'en_address',
+        'mobile',
+        'email',
+        'fax',
+        'telephone',
+        'whatsapp',
+        'viber',
+        'snapchat',
+        'facebook',
+        'twitter',
+        'instagram',
+        'google',
+        'linkedin',
+        'application_commission',
+        'app_logo',
+        'status',
     ];
 
-    /**
-     * Hidden array
-     * @var string[]
-     */
     protected $hidden = [
-        'created_at', 'updated_at', 'deleted_at',
+        'created_at',
+        'updated_at',
     ];
 
-    /**
-     * Append array
-     * @var string[]
-     */
     protected $appends = [
-        'name', 'description', 'company_name', 'address', 'status_name',
+        'name',
+        'description',
+        'company_name',
+        'address',
+        'status_name',
     ];
 
     /**
-     * Name attribute refactor value
-     * @return string|null
+     * Accessor: Get localized name.
      */
     public function getNameAttribute(): mixed
     {
@@ -43,8 +55,7 @@ class GeneralSetting extends Model
     }
 
     /**
-     * Description attribute refactor value
-     * @return string|null
+     * Accessor: Get localized description.
      */
     public function getDescriptionAttribute(): ?string
     {
@@ -52,8 +63,7 @@ class GeneralSetting extends Model
     }
 
     /**
-     * Company name attribute refactor value
-     * @return string|null
+     * Accessor: Get localized company name.
      */
     public function getCompanyNameAttribute(): ?string
     {
@@ -61,34 +71,30 @@ class GeneralSetting extends Model
     }
 
     /**
-     * Address attribute refactor value
-     * @return string|null
+     * Accessor: Get localized address.
      */
     public function getAddressAttribute(): ?string
     {
-        return $this->{app()->getLocale() . '_address'};
+        return $this->{App::getLocale() . '_address'};
     }
 
     /**
-     * Status Name attribute refactor value
-     * @return mixed
+     * Accessor: Get human-readable status label.
      */
-    public function getStatusNameAttribute(): mixed
+    public function getStatusNameAttribute(): string
     {
         return match ($this->status) {
-            'inactive' => admin('inactive'),
             'active' => admin('active'),
+            'inactive' => admin('inactive'),
             default => admin('Unknown Status'),
         };
     }
 
     /**
-     * App Logo attribute refactor value
-     * @param $value
-     * @return string|null
+     * Accessor: Get full URL for app logo.
      */
     public function getAppLogoAttribute($value): ?string
     {
-        return !is_null($value) ? asset($value) : null;
+        return $value ? asset($value) : null;
     }
 }

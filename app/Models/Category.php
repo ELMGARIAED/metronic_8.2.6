@@ -8,33 +8,25 @@ use Illuminate\Support\Facades\App;
 
 class Category extends Model
 {
-    /**
-     * Fillable array
-     * @var string[]
-     */
     protected $fillable = [
-        'en_name','ar_name', 'image', 'status',
+        'en_name',
+        'ar_name',
+        'image',
+        'status',
     ];
 
-    /**
-     * Hidden array
-     * @var string[]
-     */
     protected $hidden = [
-        'created_at', 'updated_at', 'deleted_at',
+        'created_at',
+        'updated_at',
     ];
 
-    /**
-     * Append array
-     * @var string[]
-     */
     protected $appends = [
-        'name', 'status_name',
+        'name',
+        'status_name',
     ];
 
     /**
-     * Title attribute refactor value
-     * @return string|null
+     * Accessor: Get localized name based on current locale.
      */
     public function getNameAttribute(): mixed
     {
@@ -42,34 +34,30 @@ class Category extends Model
     }
 
     /**
-     * Status Name attribute refactor value
-     * @return mixed
+     * Accessor: Get human-readable status label.
      */
-    public function getStatusNameAttribute(): mixed
+    public function getStatusNameAttribute(): string
     {
         return match ($this->status) {
-            'inactive' => admin('inactive'),
             'active' => admin('active'),
+            'inactive' => admin('inactive'),
             default => admin('Unknown Status'),
         };
     }
 
     /**
-     * Image attribute refactor value
-     * @param $value
-     * @return string|null
+     * Accessor: Get full asset path for image.
      */
     public function getImageAttribute($value): ?string
     {
-        return !is_null($value) ? asset($value) : null;
+        return $value ? asset($value) : null;
     }
 
     /**
-     * All sub categories related to category
-     * @return HasMany
+     * Relationship: Subcategories of this category.
      */
     public function sub_categories(): HasMany
     {
-        return $this->hasMany(SubCategory::class, 'category_id', 'id');
+        return $this->hasMany(SubCategory::class, 'category_id');
     }
 }

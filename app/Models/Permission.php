@@ -8,34 +8,26 @@ use Illuminate\Support\Facades\App;
 
 class Permission extends Model
 {
-    /**
-     * Fillable array
-     * @var string[]
-     */
     protected $fillable = [
-        'tag', 'key', 'en_name', 'ar_name', 'status',
-
+        'tag',
+        'key',
+        'en_name',
+        'ar_name',
+        'status',
     ];
 
-    /**
-     * Hidden array
-     * @var string[]
-     */
     protected $hidden = [
-        'created_at', 'updated_at', 'deleted_at',
+        'created_at',
+        'updated_at',
     ];
 
-    /**
-     * Append array
-     * @var string[]
-     */
     protected $appends = [
-        'name', 'status_name',
+        'name',
+        'status_name',
     ];
 
     /**
-     * Name attribute refactor value
-     * @return string|null
+     * Accessor: Get localized permission name.
      */
     public function getNameAttribute(): mixed
     {
@@ -43,24 +35,22 @@ class Permission extends Model
     }
 
     /**
-     * Status Name attribute refactor value
-     * @return mixed
+     * Accessor: Get human-readable status label.
      */
-    public function getStatusNameAttribute(): mixed
+    public function getStatusNameAttribute(): string
     {
         return match ($this->status) {
-            'inactive' => admin('inactive'),
             'active' => admin('active'),
+            'inactive' => admin('inactive'),
             default => admin('Unknown Status'),
         };
     }
 
     /**
-     * All roles related to permission
-     * @return HasMany
+     * Relationship: Roles related to this permission.
      */
     public function roles(): HasMany
     {
-        return $this->hasMany(RolePermission::class, 'permission_id', 'id');
+        return $this->hasMany(RolePermission::class, 'permission_id');
     }
 }

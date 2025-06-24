@@ -7,33 +7,28 @@ use Illuminate\Support\Facades\App;
 
 class Walkthrough extends Model
 {
-    /**
-     * Fillable array
-     * @var string[]
-     */
     protected $fillable = [
-        'en_title','ar_title', 'en_description', 'ar_description',  'image', 'status',
+        'en_title',
+        'ar_title',
+        'en_description',
+        'ar_description',
+        'image',
+        'status',
     ];
 
-    /**
-     * Hidden array
-     * @var string[]
-     */
     protected $hidden = [
-        'created_at', 'updated_at', 'deleted_at',
+        'created_at',
+        'updated_at',
     ];
 
-    /**
-     * Append array
-     * @var string[]
-     */
     protected $appends = [
-        'title', 'description', 'status_name',
+        'title',
+        'description',
+        'status_name',
     ];
 
     /**
-     * Title attribute refactor value
-     * @return string|null
+     * Accessor: Get localized title.
      */
     public function getTitleAttribute(): mixed
     {
@@ -41,8 +36,7 @@ class Walkthrough extends Model
     }
 
     /**
-     * Description attribute refactor value
-     * @return string|null
+     * Accessor: Get localized description.
      */
     public function getDescriptionAttribute(): ?string
     {
@@ -50,25 +44,22 @@ class Walkthrough extends Model
     }
 
     /**
-     * Status Name attribute refactor value
-     * @return mixed
+     * Accessor: Get human-readable status label.
      */
-    public function getStatusNameAttribute(): mixed
+    public function getStatusNameAttribute(): string
     {
         return match ($this->status) {
-            'inactive' => admin('inactive'),
             'active' => admin('active'),
+            'inactive' => admin('inactive'),
             default => admin('Unknown Status'),
         };
     }
 
     /**
-     * Image attribute refactor value
-     * @param $value
-     * @return string|null
+     * Accessor: Get full URL for image.
      */
     public function getImageAttribute($value): ?string
     {
-        return !is_null($value) ? asset($value) : null;
+        return $value ? asset($value) : null;
     }
 }

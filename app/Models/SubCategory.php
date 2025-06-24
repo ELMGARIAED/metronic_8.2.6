@@ -9,33 +9,26 @@ use Illuminate\Support\Facades\App;
 
 class SubCategory extends Model
 {
-    /**
-     * Fillable array
-     * @var string[]
-     */
     protected $fillable = [
-        'category_id','en_name','ar_name', 'image', 'status',
+        'category_id',
+        'en_name',
+        'ar_name',
+        'image',
+        'status',
     ];
 
-    /**
-     * Hidden array
-     * @var string[]
-     */
     protected $hidden = [
-        'created_at', 'updated_at', 'deleted_at',
+        'created_at',
+        'updated_at',
     ];
 
-    /**
-     * Append array
-     * @var string[]
-     */
     protected $appends = [
-        'name', 'status_name',
+        'name',
+        'status_name',
     ];
 
     /**
-     * Title attribute refactor value
-     * @return string|null
+     * Accessor: Get localized name.
      */
     public function getNameAttribute(): mixed
     {
@@ -43,42 +36,37 @@ class SubCategory extends Model
     }
 
     /**
-     * Status Name attribute refactor value
-     * @return mixed
+     * Accessor: Get human-readable status label.
      */
-    public function getStatusNameAttribute(): mixed
+    public function getStatusNameAttribute(): string
     {
         return match ($this->status) {
-            'inactive' => admin('inactive'),
             'active' => admin('active'),
+            'inactive' => admin('inactive'),
             default => admin('Unknown Status'),
         };
     }
 
     /**
-     * Image attribute refactor value
-     * @param $value
-     * @return string|null
+     * Accessor: Get full URL for image.
      */
     public function getImageAttribute($value): ?string
     {
-        return !is_null($value) ? asset($value) : null;
+        return $value ? asset($value) : null;
     }
 
     /**
-     * All  extra sub categories related to category
-     * @return HasMany
+     * Relationship: All extra sub categories related to this sub category.
      */
     public function extra_sub_categories(): HasMany
     {
-        return $this->hasMany(ExtraSubCategory::class, 'sub_category_id', 'id');
+        return $this->hasMany(ExtraSubCategory::class, 'sub_category_id');
     }
 
     /**
-     * category related to sub category
-     * @return BelongsTo
+     * Relationship: Category related to this sub category.
      */
-    public function category(): belongsTo
+    public function category(): BelongsTo
     {
         return $this->belongsTo(Category::class);
     }

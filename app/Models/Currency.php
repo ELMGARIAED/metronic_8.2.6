@@ -9,33 +9,25 @@ use Illuminate\Support\Facades\App;
 
 class Currency extends Model
 {
-    /**
-     * Fillable array
-     * @var string[]
-     */
     protected $fillable = [
-        'en_name', 'ar_name', 'iso', 'status',
+        'en_name',
+        'ar_name',
+        'iso',
+        'status',
     ];
 
-    /**
-     * Hidden array
-     * @var string[]
-     */
     protected $hidden = [
-        'created_at', 'updated_at', 'deleted_at',
+        'created_at',
+        'updated_at',
     ];
 
-    /**
-     * Append array
-     * @var string[]
-     */
     protected $appends = [
-        'name', 'status_name',
+        'name',
+        'status_name',
     ];
 
     /**
-     * Name attribute refactor value
-     * @return string|null
+     * Accessor: Get localized currency name.
      */
     public function getNameAttribute(): mixed
     {
@@ -43,33 +35,30 @@ class Currency extends Model
     }
 
     /**
-     * Status Name attribute refactor value
-     * @return mixed
+     * Accessor: Get human-readable status label.
      */
-    public function getStatusNameAttribute(): mixed
+    public function getStatusNameAttribute(): string
     {
         return match ($this->status) {
-            'inactive' => admin('inactive'),
             'active' => admin('active'),
+            'inactive' => admin('inactive'),
             default => admin('Unknown Status'),
         };
     }
 
     /**
-     * Rate related to Currency
-     * @return HasOne
+     * Relationship: Current rate for the currency.
      */
     public function rate(): HasOne
     {
-        return $this->hasOne(CurrencyRate::class, 'currency_id', 'id');
+        return $this->hasOne(CurrencyRate::class, 'currency_id');
     }
 
     /**
-     * All users related to Currency
-     * @return HasMany
+     * Relationship: Users associated with this currency.
      */
     public function users(): HasMany
     {
-        return $this->hasMany(User::class, 'currency_id', 'id');
+        return $this->hasMany(User::class, 'currency_id');
     }
 }

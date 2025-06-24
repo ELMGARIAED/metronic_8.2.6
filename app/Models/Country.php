@@ -9,33 +9,28 @@ use Illuminate\Support\Facades\App;
 
 class Country extends Model
 {
-    /**
-     * Fillable array
-     * @var string[]
-     */
     protected $fillable = [
-        'continent_id', 'en_name', 'ar_name', 'flag_image', 'native_name', 'iso_code', 'status',
+        'continent_id',
+        'en_name',
+        'ar_name',
+        'flag_image',
+        'native_name',
+        'iso_code',
+        'status',
     ];
 
-    /**
-     * Hidden array
-     * @var string[]
-     */
     protected $hidden = [
-        'created_at', 'updated_at', 'deleted_at',
+        'created_at',
+        'updated_at',
     ];
 
-    /**
-     * Append array
-     * @var string[]
-     */
     protected $appends = [
-        'name', 'status_name',
+        'name',
+        'status_name',
     ];
 
     /**
-     * Name attribute refactor value
-     * @return string|null
+     * Accessor: Get localized country name.
      */
     public function getNameAttribute(): mixed
     {
@@ -43,61 +38,54 @@ class Country extends Model
     }
 
     /**
-     * Status Name attribute refactor value
-     * @return mixed
+     * Accessor: Get human-readable status label.
      */
-    public function getStatusNameAttribute(): mixed
+    public function getStatusNameAttribute(): string
     {
         return match ($this->status) {
-            'inactive' => admin('inactive'),
             'active' => admin('active'),
+            'inactive' => admin('inactive'),
             default => admin('Unknown Status'),
         };
     }
 
     /**
-     * Flag image attribute refactor value
-     * @param $value
-     * @return string|null
+     * Accessor: Get full asset path for flag image.
      */
     public function getFlagImageAttribute($value): ?string
     {
-        return !is_null($value) ? asset($value) : null;
+        return $value ? asset($value) : null;
     }
 
     /**
-     * Continent related to country
-     * @return BelongsTo
+     * Relationship: Continent this country belongs to.
      */
-    public function continent(): belongsTo
+    public function continent(): BelongsTo
     {
         return $this->belongsTo(Continent::class);
     }
 
     /**
-     * All phone codes related to country
-     * @return HasMany
+     * Relationship: Phone codes for this country.
      */
     public function phone_codes(): HasMany
     {
-        return $this->hasMany(CountryPhoneCode::class, 'country_id', 'id');
+        return $this->hasMany(CountryPhoneCode::class, 'country_id');
     }
 
     /**
-     * All cities related to country
-     * @return HasMany
+     * Relationship: Cities within this country.
      */
     public function cities(): HasMany
     {
-        return $this->hasMany(City::class, 'country_id', 'id');
+        return $this->hasMany(City::class, 'country_id');
     }
 
     /**
-     * All users related to country
-     * @return HasMany
+     * Relationship: Users associated with this country.
      */
     public function users(): HasMany
     {
-        return $this->hasMany(User::class, 'country_id', 'id');
+        return $this->hasMany(User::class, 'country_id');
     }
 }

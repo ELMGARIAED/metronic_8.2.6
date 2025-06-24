@@ -8,33 +8,24 @@ use Illuminate\Support\Facades\App;
 
 class Continent extends Model
 {
-    /**
-     * Fillable array
-     * @var string[]
-     */
     protected $fillable = [
-        'en_name', 'ar_name', 'status',
+        'en_name',
+        'ar_name',
+        'status',
     ];
 
-    /**
-     * Hidden array
-     * @var string[]
-     */
     protected $hidden = [
-        'created_at', 'updated_at', 'deleted_at',
+        'created_at',
+        'updated_at',
     ];
 
-    /**
-     * Append array
-     * @var string[]
-     */
     protected $appends = [
-        'name', 'status_name',
+        'name',
+        'status_name',
     ];
 
     /**
-     * Name attribute refactor value
-     * @return string|null
+     * Accessor: Get localized continent name.
      */
     public function getNameAttribute(): mixed
     {
@@ -42,24 +33,22 @@ class Continent extends Model
     }
 
     /**
-     * Status Name attribute refactor value
-     * @return mixed
+     * Accessor: Get human-readable status label.
      */
-    public function getStatusNameAttribute(): mixed
+    public function getStatusNameAttribute(): string
     {
         return match ($this->status) {
-            'inactive' => admin('inactive'),
             'active' => admin('active'),
+            'inactive' => admin('inactive'),
             default => admin('Unknown Status'),
         };
     }
 
     /**
-     * All countries related to continent
-     * @return HasMany
+     * Relationship: Countries that belong to this continent.
      */
     public function countries(): HasMany
     {
-        return $this->hasMany(Country::class, 'continent_id', 'id');
+        return $this->hasMany(Country::class, 'continent_id');
     }
 }
