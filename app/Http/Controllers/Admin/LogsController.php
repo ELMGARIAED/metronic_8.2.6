@@ -35,7 +35,7 @@ class LogsController extends Controller
      */
     public function load(Request $request)
     {
-        $logs = Log::query()->whereNotIn('type',['try_login','login']);
+        $logs = Log::query()->whereNotIn('type', ['try_login', 'login']);
         $id = $request->get('id', false);
         if ($id) {
             $logs->where('id', $id);
@@ -58,8 +58,12 @@ class LogsController extends Controller
         }
         $title = $request->get('title', false);
         if ($title) {
-            $idsArr = Log::query()->search($title)->keys()->toArray();
-            $logs = $logs->whereIn('id', $idsArr);
+            // for elasticsearch
+            // $idsArr = Log::query()->search($title)->keys()->toArray();
+            // $logs = $logs->whereIn('id', $idsArr);
+            $logs = $logs->where(function ($query) use ($title) {
+                return $query->whereRaw('CONVERT(data_before USING utf8mb4) like (?)', ["%" . '\"display_name\":' . "%" . $title . "%"])->orWhereRaw('CONVERT(data_current USING utf8mb4) like (?)', ["%" . '\"display_name\":' . "%" . $title . "%"]);
+            });
         }
         $start_date = $request->get('start_date', false);
         if ($start_date) {
@@ -115,7 +119,7 @@ class LogsController extends Controller
      */
     public function load_logins(Request $request)
     {
-        $logs = Log::query()->whereIn('type',['try_login','login']);
+        $logs = Log::query()->whereIn('type', ['try_login', 'login']);
         $id = $request->get('id', false);
         if ($id) {
             $logs->where('id', $id);
@@ -135,8 +139,8 @@ class LogsController extends Controller
         $title = $request->get('title', false);
         if ($title) {
             $logs->where(function ($query) use ($title) {
-                return $query->whereRaw('CONVERT(data_before USING utf8mb4) like (?)', ["%" . '\"display_name\":' ."%". $title . "%"])
-                    ->orWhereRaw('CONVERT(data_current USING utf8mb4) like (?)', ["%" . '\"display_name\":' ."%". $title . "%"]);
+                return $query->whereRaw('CONVERT(data_before USING utf8mb4) like (?)', ["%" . '\"display_name\":' . "%" . $title . "%"])
+                    ->orWhereRaw('CONVERT(data_current USING utf8mb4) like (?)', ["%" . '\"display_name\":' . "%" . $title . "%"]);
             });
         }
         $start_date = $request->get('start_date', false);

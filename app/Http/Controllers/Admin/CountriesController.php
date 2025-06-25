@@ -2,241 +2,137 @@
 
 namespace App\Http\Controllers\Admin;
 
-
-use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\AddCountryRequest;
 use App\Http\Requests\Admin\UpdateCountryRequest;
 use App\Models\Country;
 use App\Models\CountryPhoneCode;
-use Carbon\Carbon;
-use Illuminate\Contracts\Routing\ResponseFactory;
-use Illuminate\Contracts\View\Factory;
-use Illuminate\Contracts\View\View;
-use Illuminate\Foundation\Application;
-use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
-use Illuminate\Http\Response;
-use Yajra\DataTables\DataTables;
-use Yajra\DataTables\Exceptions\Exception;
 
-class CountriesController extends Controller
+class CountriesController extends BaseAdminController
 {
-    /**
-     * Show the index page.
-     * @return Factory|View|Application|\Illuminate\View\View
-     */
-    public function index()
-    {
-        return view('admin.pages.countries.index');
-    }
+    protected string $modelClass = Country::class;
+    protected string $viewPath = 'admin.pages.countries';
+    protected array $formFields = [
+        'continent_id', 'en_name', 'ar_name', 'native_name', 'iso_code'
+    ];
+    protected bool $useLogs = true;
+    protected array $fileUploads = [
+        'flag_image' => 'countries/flags'
+    ];
+    protected array $displayNameFields = ['name'];
+    protected ?string $storeRequestClass = AddCountryRequest::class;
+    protected ?string $updateRequestClass = UpdateCountryRequest::class;
 
     /**
-     * load countries in index page
-     * @param Request $request
-     * @return JsonResponse
-     * @throws Exception
+     * Custom filters for DataTables.
      */
-    public function load(Request $request)
+    protected function getFilters(Request $request, $query): void
     {
-        $countries = Country::query();
-        $id = $request->get('id', false);
-        if ($id) {
-            $countries->where('id', $id);
+        if ($id = $request->get('id')) {
+            $query->where('id', $id);
         }
-        $name = $request->get('name', false);
-        if ($name) {
-            $countries->where(function ($query) use ($name) {
-                $query->where('en_name', 'like', '%' . $name . '%')
-                    ->orWhere('ar_name', 'like', '%' . $name . '%')
-                    ->orWhere('native_name', 'like', '%' . $name . '%');
+
+        if ($name = $request->get('name')) {
+            $query->where(function ($q) use ($name) {
+                $q->where('en_name', 'like', "%{$name}%")
+                    ->orWhere('ar_name', 'like', "%{$name}%")
+                    ->orWhere('native_name', 'like', "%{$name}%");
             });
         }
-        $code = $request->get('code', false);
-        if ($code) {
-            $countries->where('iso_code', $code);
+
+        if ($code = $request->get('code')) {
+            $query->where('iso_code', $code);
         }
-        $status = $request->get('status', false);
-        if ($status) {
-            $countries->where('status', $status);
+
+        if ($status = $request->get('status')) {
+            $query->where('status', $status);
         }
-        return DataTables::make($countries)
-            ->escapeColumns([])
-            ->addColumn('created_at', function ($country) {
-                return Carbon::parse($country->created_at)->toDateString();
-            })
-            ->addColumn('name', function ($country) {
-                return $country->name;
-            })
-            ->addColumn('actions', function ($country) {
-                return null;
-            })
-            ->make();
     }
 
     /**
-     * Show the create page.
-     * @return Factory|View|Application|\Illuminate\View\View
+     * Extra column to be added to DataTables response.
      */
-    public function create()
+    protected function getExtraColumns(): array
     {
-        return view('admin.pages.countries.add');
+        return [
+            'name' => fn($country) => $country->name,
+        ];
     }
 
     /**
-     * Store Country function
-     * @param AddCountryRequest $request
-     * @return array
+     * Handle phone code logic after storing.
      */
-    public function store(AddCountryRequest $request)
+    protected function afterStore(Request $request, $item): void
     {
-        $data = $request->only([
-            'continent_id', 'en_name', 'ar_name', 'native_name', 'iso_code',
-        ]);
-        $data['id'] = 1 + Country::query()->orderBy('id', 'desc')->first()->id;
-        if ($request->hasFile('flag_image')) {
-            $flag_image = $request->file('flag_image');
-            $data['flag_image'] = uploadFileImage($flag_image, 'countries/flags');
-        }
-        $data['status'] = $request['status'] == "on" ? 'active' : 'inactive';
-        $item = Country::query()->create($data);
-        if ($item) {
-            $codes = $request->get('codes', false);
-            if ($codes) {
-                foreach ($codes as $code) {
-                    if ($code['code'] != null) {
-                        $newData['country_id'] = $item->id;
-                        $newData['code'] = $code['code'];
-                        CountryPhoneCode::query()->create($newData);
-                    }
+        if ($request->has('codes')) {
+            foreach ($request->input('codes') as $code) {
+                if (!empty($code['code'])) {
+                    CountryPhoneCode::create([
+                        'country_id' => $item->id,
+                        'code' => $code['code'],
+                    ]);
                 }
             }
-            $return = ["result" => "ok", "message" => admin("Add Operation Successfully")];
-        } else {
-            $return = ["result" => "error", "message" => admin("Add Operation Failed")];
         }
-        return $return;
     }
 
     /**
-     * Show the edit page.
-     * @param $id
-     * @return Factory|View|Application|\Illuminate\View\View
+     * Handle phone code logic after updating.
      */
-    public function edit($id)
+    protected function afterUpdate(Request $request, $item): void
     {
-        $data = Country::query()->findOrFail($id);
-        return view('admin.pages.countries.edit', ['data' => $data]);
-
-    }
-
-    /**
-     * Update Country Function
-     * @param UpdateCountryRequest $request
-     * @return array
-     */
-    public function update(UpdateCountryRequest $request)
-    {
-        $data = $request->only([
-            'continent_id', 'en_name', 'ar_name', 'native_name', 'iso_code',
-        ]);
-        if ($request->hasFile('flag_image')) {
-            $flag_image = $request->file('flag_image');
-            $data['flag_image'] = uploadFileImage($flag_image, 'countries/flags');
-        }
-        $data['status'] = $request['status'] == "on" ? 'active' : 'inactive';
-        Country::query()->findOrFail($request->get('id'))->update($data);
-        $item = Country::query()->findOrFail($request->get('id'));
-        if ($item) {
-            $codes = $request->get('codes', false);
-            if ($codes) {
-                foreach ($codes as $code) {
-                    if ($code['code'] != null) {
-                        $newData['country_id'] = $request->get('id');
-                        $newData['code'] = $code['code'];
-                        CountryPhoneCode::query()->create($newData);
-                    }
+        if ($request->has('codes')) {
+            foreach ($request->input('codes') as $code) {
+                if (!empty($code['code'])) {
+                    CountryPhoneCode::create([
+                        'country_id' => $item->id,
+                        'code' => $code['code'],
+                    ]);
                 }
             }
-            $oldCodes = $request->get('oldCode', false);
-            if ($oldCodes && sizeof($oldCodes) > 0) {
-                foreach ($oldCodes as $oldCode) {
-                    if ($oldCode['code'] != null) {
-                        CountryPhoneCode::query()->where('id', $oldCode['id'])->update(['code' => $oldCode['code']]);
-                    }
+        }
+
+        if ($request->has('oldCode')) {
+            foreach ($request->input('oldCode') as $oldCode) {
+                if (!empty($oldCode['code'])) {
+                    CountryPhoneCode::where('id', $oldCode['id'])->update([
+                        'code' => $oldCode['code']
+                    ]);
                 }
             }
-            $return = ["result" => "ok", "message" => admin("Edit Operation Successfully")];
-        } else {
-            $return = ["result" => "error", "message" => admin("Edit Operation Failed")];
         }
-        return $return;
-
     }
 
     /**
-     * @param Request $request
-     * @return ResponseFactory|Application|Response
+     * Inject additional details for logging.
+     */
+    protected function injectLogDetails($item): array
+    {
+        $codes = [];
+        if (!$item->relationLoaded('phone_codes')) {
+            $item->load('phone_codes');
+        }
+        foreach ($item->phone_codes as $code) {
+            $codes[] = $code->code;
+        }
+        return [
+            'display_phone_codes' => $codes,
+        ];
+    }
+
+    /**
+     * Delete specific phone code.
      */
     public function destroyPhoneCode(Request $request)
     {
         $data = CountryPhoneCode::query()->findOrFail($request->get('id'));
         $item = Country::query()->findOrFail($data->country_id);
-        if (!$data) return response(["msg" => "not found"], 404);
         if ($data->delete()) {
-            return response(["msg" => "success", 'data' => $item->phone_codes], 200);
-        } else {
-            return response(["msg" => "error"], 400);
+            return response([
+                'msg' => 'success',
+                'data' => $item->phone_codes
+            ], 200);
         }
+        return response(['msg' => 'error'], 400);
     }
-
-    /**
-     * Delete Item
-     * @param Request $request
-     * @return ResponseFactory|Application|Response
-     */
-    public function destroy(Request $request)
-    {
-        $data = Country::query()->findOrFail($request->get('id'));
-        if (!$data) return response(["msg" => "not found"], 404);
-        if ($data->delete()) {
-            return response(["msg" => "success"], 200);
-        } else {
-            return response(["msg" => "error"], 400);
-        }
-    }
-
-    /**
-     * Disable Item
-     * @param Request $request
-     * @return ResponseFactory|Application|Response
-     */
-    public function disable(Request $request)
-    {
-        $data = Country::query()->findOrFail($request->get('id'));
-        if (!$data) return response(["msg" => "not found"], 404);
-        $data->status = 'inactive';
-        if ($data->save()) {
-            return response(["msg" => "success"], 200);
-        } else {
-            return response(["msg" => "error"], 400);
-        }
-    }
-
-    /**
-     * Activate Item
-     * @param Request $request
-     * @return ResponseFactory|Application|Response
-     */
-    public function activate(Request $request)
-    {
-        $data = Country::query()->findOrFail($request->get('id'));
-        if (!$data) return response(["msg" => "not found"], 404);
-        $data->status = 'active';
-        if ($data->save()) {
-            return response(["msg" => "success"], 200);
-        } else {
-            return response(["msg" => "error"], 400);
-        }
-    }
-
 }

@@ -318,7 +318,7 @@ function extracted_image(string $name, string $path, $file, string $ImageName): 
     try {
         $image = Image::read($realPath)->encodeByExtension($file->getClientOriginalExtension());
         Storage::disk('public')->put($savedPath, $image);
-        uploadImageToCDN($savedPath, $image);
+//        uploadImageToCDN($savedPath, $image);
 //        $image_webp = Image::read($realPath)->encodeByExtension('webp');
 //        Storage::disk('public')->put($savedPathWebp, $image_webp);
 //        uploadImageToCDN($savedPathWebp, $image_webp);

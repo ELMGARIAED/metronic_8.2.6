@@ -63,7 +63,7 @@
                             $before = json_decode($data->data_before, true) ?? [];
                             $current = json_decode($data->data_current, true) ?? [];
                             $allKeys = array_unique(array_merge(array_keys($before), array_keys($current)));
-                            $arrayKeys = ['display_countries', 'display_categories'];
+                            $arrayKeys = ['display_phone_codes','display_countries', 'display_categories'];
 
                             function renderLogValue($value)
                             {
