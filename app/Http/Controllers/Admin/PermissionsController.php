@@ -2,194 +2,57 @@
 
 namespace App\Http\Controllers\Admin;
 
-
-use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\AddPermissionRequest;
 use App\Http\Requests\Admin\UpdatePermissionRequest;
 use App\Models\Permission;
-use Carbon\Carbon;
-use Illuminate\Contracts\Routing\ResponseFactory;
-use Illuminate\Contracts\View\Factory;
-use Illuminate\Contracts\View\View;
-use Illuminate\Foundation\Application;
-use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
-use Illuminate\Http\Response;
-use Yajra\DataTables\DataTables;
-use Yajra\DataTables\Exceptions\Exception;
 
-class PermissionsController extends Controller
+class PermissionsController extends BaseAdminController
 {
-    /**
-     * Show the index page.
-     * @return Factory|View|Application|\Illuminate\View\View
-     */
-    public function index()
-    {
-        return view('admin.pages.users.permissions.index');
-    }
+    protected string $modelClass = Permission::class;
+    protected string $viewPath = 'admin.pages.users.permissions';
+    protected array $formFields = ['tag', 'key', 'en_name', 'ar_name'];
+    protected bool $useLogs = true;
+    protected array $displayNameFields = ['name'];
+    protected ?string $storeRequestClass = AddPermissionRequest::class;
+    protected ?string $updateRequestClass = UpdatePermissionRequest::class;
 
     /**
-     * load in index page
-     * @param Request $request
-     * @return JsonResponse
-     * @throws Exception
+     * Apply filters to the query in the datatable.
      */
-    public function load(Request $request)
+    protected function getFilters(Request $request, $query): void
     {
-        $permissions = Permission::query();
-        $id = $request->get('id', false);
-        if ($id) {
-            $permissions->where('id', $id);
+        if ($id = $request->get('id')) {
+            $query->where('id', $id);
         }
-        $tag = $request->get('tag', false);
-        if ($tag) {
-            $permissions->where(function ($query) use ($tag) {
-                $query->where('tag', 'like', '%' . $tag . '%');
+
+        if ($tag = $request->get('tag')) {
+            $query->where('tag', 'like', "%{$tag}%");
+        }
+
+        if ($key = $request->get('key')) {
+            $query->where('key', 'like', "%{$key}%");
+        }
+
+        if ($name = $request->get('name')) {
+            $query->where(function ($q) use ($name) {
+                $q->where('en_name', 'like', "%{$name}%")
+                    ->orWhere('ar_name', 'like', "%{$name}%");
             });
         }
-        $key = $request->get('key', false);
-        if ($key) {
-            $permissions->where(function ($query) use ($key) {
-                $query->where('key', 'like', '%' . $key . '%');
-            });
-        }
-        $name = $request->get('name', false);
-        if ($name) {
-            $permissions->where(function ($query) use ($name) {
-                $query->where('en_name', 'like', '%' . $name . '%')
-                    ->orWhere('ar_name', 'like', '%' . $name . '%');
-            });
-        }
-        $status = $request->get('status', false);
-        if ($status) {
-            $permissions->where('status', $status);
-        }
-        return DataTables::make($permissions)
-            ->escapeColumns([])
-            ->addColumn('created_at', function ($permission) {
-                return Carbon::parse($permission->created_at)->toDateString();
-            })
-            ->addColumn('name', function ($permission) {
-                return $permission->name;
-            })
-            ->addColumn('actions', function ($permission) {
-                return null;
-            })
-            ->make();
-    }
 
-    /**
-     * Show the create page.
-     * @return Factory|View|Application|\Illuminate\View\View
-     */
-    public function create()
-    {
-        return view('admin.pages.users.permissions.add');
-    }
-
-    /**
-     * Store function
-     * @param AddPermissionRequest $request
-     * @return array
-     */
-    public function store(AddPermissionRequest $request)
-    {
-        $data = $request->only([
-            'tag', 'key','en_name', 'ar_name',
-        ]);
-        $data['status'] = 'active';
-        $item = Permission::query()->create($data);
-        if ($item) {
-            $return = ["result" => "ok", "message" => admin("Add Operation Successfully")];
-        } else {
-            $return = ["result" => "error", "message" => admin("Add Operation Failed")];
-        }
-        return $return;
-    }
-
-    /**
-     * Show the edit page.
-     * @param $id
-     * @return Factory|View|Application|\Illuminate\View\View
-     */
-    public function edit($id)
-    {
-        $data = Permission::query()->findOrFail($id);
-        return view('admin.pages.users.permissions.edit', ['data' => $data]);
-
-    }
-
-    /**
-     * Update Function
-     * @param UpdatePermissionRequest $request
-     * @return array
-     */
-    public function update(UpdatePermissionRequest $request)
-    {
-        $data = $request->only([
-            'tag', 'key','en_name', 'ar_name',
-        ]);
-        $data['status'] = 'active';
-        Permission::query()->findOrFail($request->get('id'))->update($data);
-        $item = Permission::query()->findOrFail($request->get('id'));
-        if ($item) {
-            $return = ["result" => "ok", "message" => admin("Edit Operation Successfully")];
-        } else {
-            $return = ["result" => "error", "message" => admin("Edit Operation Failed")];
-        }
-        return $return;
-
-    }
-
-    /**
-     * Delete Item
-     * @param Request $request
-     * @return ResponseFactory|Application|Response
-     */
-    public function destroy(Request $request)
-    {
-        $data = Permission::query()->findOrFail($request->get('id'));
-        if (!$data) return response(["msg" => "not found"], 404);
-        if ($data->delete()) {
-            return response(["msg" => "success"], 200);
-        } else {
-            return response(["msg" => "error"], 400);
+        if ($status = $request->get('status')) {
+            $query->where('status', $status);
         }
     }
 
     /**
-     * Disable Item
-     * @param Request $request
-     * @return ResponseFactory|Application|Response
+     * Add extra computed columns for the datatable.
      */
-    public function disable(Request $request)
+    protected function getExtraColumns(): array
     {
-        $data = Permission::query()->findOrFail($request->get('id'));
-        if (!$data) return response(["msg" => "not found"], 404);
-        $data->status = 'inactive';
-        if ($data->save()) {
-            return response(["msg" => "success"], 200);
-        } else {
-            return response(["msg" => "error"], 400);
-        }
+        return [
+            'name' => fn($item) => $item->name,
+        ];
     }
-
-    /**
-     * Activate Item
-     * @param Request $request
-     * @return ResponseFactory|Application|Response
-     */
-    public function activate(Request $request)
-    {
-        $data = Permission::query()->findOrFail($request->get('id'));
-        if (!$data) return response(["msg" => "not found"], 404);
-        $data->status = 'active';
-        if ($data->save()) {
-            return response(["msg" => "success"], 200);
-        } else {
-            return response(["msg" => "error"], 400);
-        }
-    }
-
 }

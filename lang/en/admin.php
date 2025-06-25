@@ -271,4 +271,5 @@ return [
     'ExtraSubCategory' => 'Extra Sub Category',
     'Faq' => 'FAQ',
     'AdminContact' => 'Admin Contact',
+    'Permission' => 'Permission',
 ];

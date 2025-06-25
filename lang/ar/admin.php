@@ -271,4 +271,5 @@ return [
     'ExtraSubCategory' => 'التصنيفات الفرعية الإضافية',
     'Faq' => 'الأسئلة الشائعة',
     'AdminContact' => 'تواصلات العضو',
+    'Permission' => 'الصلاحية',
 ];

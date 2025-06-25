@@ -7,7 +7,8 @@ use Illuminate\Validation\Rule;
 
 class UpdateAdminUserRequest extends FormRequest
 {
-    protected array $emailValidationRules = [];
+    protected array $email_validation = [];
+    protected array $mobile_validation = [];
 
     /**
      * Determine if the user is authorized to make this request.
@@ -18,20 +19,38 @@ class UpdateAdminUserRequest extends FormRequest
     }
 
     /**
-     * Prepare data or validation rules before validation.
+     * Modify input data before validation.
      */
     protected function prepareForValidation(): void
     {
         $data = $this->all();
 
-        $this->emailValidationRules = [
+        // Normalize mobile number: convert Arabic numerals to English
+        if (isset($data['mobile'])) {
+            $data['mobile'] = convert_numbers_to_english($data['mobile']);
+        }
+
+        // Normalize email to lowercase
+        if (isset($data['email'])) {
+            $data['email'] = strtolower($data['email']);
+        }
+
+        $this->merge($data);
+
+        // Define dynamic validation rules
+        $this->email_validation = [
             'required',
             'email',
-            Rule::unique('users', 'email')
-                ->where(function ($query) use ($data) {
-                    return $query->whereNotIn('role_id', [2, 3])
-                        ->where('id', '!=', $data['id'] ?? null);
-                }),
+            Rule::unique('users', 'email')->where(fn($query) => $query->whereNotIn('role_id', [2, 3])->where('id', '!=', $data['id'] ?? null))
+        ];
+
+        $this->mobile_validation = [
+            'required',
+            'numeric',
+            Rule::unique('users')->where(fn($query) =>
+            $query->where('phone_code_id', $this->input('phone_code_id'))
+                ->whereNotIn('role_id', [2, 3])->where('id', '!=', $data['id'] ?? null)
+            )
         ];
     }
 
@@ -45,7 +64,8 @@ class UpdateAdminUserRequest extends FormRequest
         return [
             'first_name' => ['required', 'min:2'],
             'last_name' => ['required', 'min:2'],
-            'email' => $this->emailValidationRules,
+            'email' => $this->email_validation,
+            'mobile' => $this->mobile_validation,
             'main_language' => ['required'],
             'country_id' => ['required'],
             'phone_code_id' => ['required'],
@@ -74,6 +94,11 @@ class UpdateAdminUserRequest extends FormRequest
             'phone_code_id.required' => admin('Phone Code is required'),
             'currency_id.required' => admin('Currency is required'),
             'role_id.required' => admin('Role is required'),
+            'mobile.unique' => admin('Mobile is exist'),
+            'mobile.required' => admin('Mobile is required'),
+            'mobile.numeric' => admin('Mobile is not correct'),
+            'mobile.min' => admin('Mobile at least must be 6 digits'),
+            'mobile.max' => admin('Mobile at least must be 11 digits'),
         ];
     }
 }

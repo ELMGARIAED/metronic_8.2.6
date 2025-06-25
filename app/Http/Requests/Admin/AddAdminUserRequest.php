@@ -8,6 +8,7 @@ use Illuminate\Validation\Rule;
 class AddAdminUserRequest extends FormRequest
 {
     protected array $email_validation = [];
+    protected array $mobile_validation = [];
 
     /**
      * Determine if the user is authorized to make this request.
@@ -24,15 +25,33 @@ class AddAdminUserRequest extends FormRequest
     {
         $data = $this->all();
 
+        // Normalize mobile number: convert Arabic numerals to English
+        if (isset($data['mobile'])) {
+            $data['mobile'] = convert_numbers_to_english($data['mobile']);
+        }
+
+        // Normalize email to lowercase
+        if (isset($data['email'])) {
+            $data['email'] = strtolower($data['email']);
+        }
+
+        $this->merge($data);
+
+        // Define dynamic validation rules
         $this->email_validation = [
             'required',
             'email',
-            Rule::unique('users', 'email')->where(function ($query) use ($data) {
-                return $query->whereNotIn('role_id', [2, 3]);
-            }),
+            Rule::unique('users', 'email')->where(fn($query) => $query->whereNotIn('role_id', [2, 3]))
         ];
 
-        $this->replace($data);
+        $this->mobile_validation = [
+            'required',
+            'numeric',
+            Rule::unique('users')->where(fn($query) =>
+            $query->where('phone_code_id', $this->input('phone_code_id'))
+                ->whereNotIn('role_id', [2, 3])
+            )
+        ];
     }
 
     /**
@@ -46,6 +65,7 @@ class AddAdminUserRequest extends FormRequest
             'first_name'    => ['required', 'min:2'],
             'last_name'     => ['required', 'min:2'],
             'email'         => $this->email_validation,
+            'mobile'        => $this->mobile_validation,
             'main_language' => ['required'],
             'country_id'    => ['required'],
             'phone_code_id' => ['required'],
@@ -75,6 +95,11 @@ class AddAdminUserRequest extends FormRequest
             'role_id.required'       => admin('Role is required'),
             'password.required'      => admin('Password is required'),
             'password.min'           => admin('Password at least must be 6 digits'),
+            'mobile.unique'          => admin('Mobile is exist'),
+            'mobile.required'        => admin('Mobile is required'),
+            'mobile.numeric'         => admin('Mobile is not correct'),
+            'mobile.min'             => admin('Mobile at least must be 6 digits'),
+            'mobile.max'             => admin('Mobile at least must be 11 digits'),
         ];
     }
 }

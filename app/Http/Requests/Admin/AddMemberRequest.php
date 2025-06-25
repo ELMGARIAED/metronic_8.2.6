@@ -8,11 +8,11 @@ use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Validation\Rule;
 
-/**
- * @property array $email_validation
- */
 class AddMemberRequest extends FormRequest
 {
+    protected array $email_validation = [];
+    protected array $mobile_validation = [];
+
     /**
      * Determine if the user is authorized to make this request.
      */
@@ -22,22 +22,39 @@ class AddMemberRequest extends FormRequest
     }
 
     /**
-     * validation instance if we want to modify data before validation
+     * Modify input data before validation.
      */
-    protected function getValidatorInstance(): Validator|JsonResponse
+    protected function prepareForValidation(): void
     {
         $data = $this->all();
+
+        // Normalize mobile number: convert Arabic numerals to English
+        if (isset($data['mobile'])) {
+            $data['mobile'] = convert_numbers_to_english($data['mobile']);
+        }
+
+        // Normalize email to lowercase
+        if (isset($data['email'])) {
+            $data['email'] = strtolower($data['email']);
+        }
+
+        $this->merge($data);
+
+        // Define dynamic validation rules
         $this->email_validation = [
             'required',
             'email',
-            Rule::unique('users', 'email')->where(function ($query) use ($data) {
-                return $query->whereIn('role_id', [2,3]);
-            }),
+            Rule::unique('users', 'email')->where(fn($query) => $query->whereIn('role_id', [2, 3]))
         ];
 
-        $this->replace($data);  // updated from getInputSource()->replace()
-
-        return parent::getValidatorInstance();
+        $this->mobile_validation = [
+            'required',
+            'numeric',
+            Rule::unique('users')->where(fn($query) =>
+            $query->where('phone_code_id', $this->input('phone_code_id'))
+                ->whereIn('role_id', [2, 3])
+            )
+        ];
     }
 
     /**
@@ -51,6 +68,7 @@ class AddMemberRequest extends FormRequest
             'first_name' => ['required', 'min:2'],
             'last_name' => ['required', 'min:2'],
             'email' => $this->email_validation,
+            'mobile' => $this->mobile_validation,
             'main_language' => ['required'],
             'country_id' => ['required'],
             'phone_code_id' => ['required'],
@@ -79,6 +97,11 @@ class AddMemberRequest extends FormRequest
             'currency_id.required' => admin('Currency is required'),
             'password.required' => admin('Password is required'),
             'password.min' => admin('Password at least must be 6 digits'),
+            'mobile.unique' => admin('Mobile is exist'),
+            'mobile.required' => admin('Mobile is required'),
+            'mobile.numeric' => admin('Mobile is not correct'),
+            'mobile.min' => admin('Mobile at least must be 6 digits'),
+            'mobile.max' => admin('Mobile at least must be 11 digits'),
         ];
     }
 }

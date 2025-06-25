@@ -12,6 +12,7 @@ use Laravel\Passport\HasApiTokens;
 
 /**
  * @property mixed $main_language
+ * @property mixed $role
  */
 class User extends Authenticatable
 {

@@ -264,7 +264,7 @@
                                     <div class="row mb-6">
                                         <!--begin::Label-->
                                         <label
-                                            class="col-lg-4 col-form-label fw-semibold fs-6">{{admin('Mobile')}}</label>
+                                            class="col-lg-4 col-form-label fw-semibold fs-6 required">{{admin('Mobile')}}</label>
                                         <!--end::Label-->
                                         <!--begin::Col-->
                                         <div class="col-lg-8 fv-row">
@@ -606,6 +606,9 @@
 
                                 mobile: {
                                     validators: {
+                                        notEmpty: {
+                                            message: "{{admin('Mobile is required')}}"
+                                        },
                                         stringLength: {
                                             min: 6,
                                             max: 11,

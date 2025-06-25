@@ -42,6 +42,10 @@ abstract class BaseAdminController extends Controller
      */
     protected ?string $updateRequestClass = null;
 
+    public function __construct()
+    {
+    }
+
     public function index(): FactoryContract|ViewContract|Application
     {
         return view("{$this->viewPath}.index");
