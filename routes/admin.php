@@ -22,7 +22,7 @@ use App\Http\Controllers\Admin\{
     MemberController
 };
 
-Route::prefix('admin')->name('admin.')->group(function () {
+Route::name('admin.')->group(function () {
 
     // Home
     Route::get('/', [HomeController::class, 'home'])->name('dashboard');

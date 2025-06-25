@@ -17,7 +17,7 @@ return [
     'Email is not exists' => 'Email is not exists',
     'Account is not active' => 'Account is not active',
     'Password is not correct' => 'Password is not correct',
-    'Welcome back , Login Successfully' => 'Welcome back , Login Successfully',
+    'Welcome back, Login Successfully' => 'Welcome back, Login Successfully',
     'Home' => 'Home',
     'Dashboard' => 'Dashboard',
     'Notifications' => 'Notifications',

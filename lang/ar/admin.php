@@ -17,7 +17,7 @@ return [
     'Email is not exists' => 'البريد الإلكتروني غير موجود',
     'Account is not active' => 'الحساب غير فعال',
     'Password is not correct' => 'كلمة المرور غير صحيحة',
-    'Welcome back , Login Successfully' => 'مرحبًا بعودتك ، تم تسجيل الدخول بنجاح',
+    'Welcome back, Login Successfully' => 'مرحبًا بعودتك ، تم تسجيل الدخول بنجاح',
     'Home' => 'الرئيسية',
     'Dashboard' => 'لوحة التحكم',
     'Notifications' => 'الإشعارات',
