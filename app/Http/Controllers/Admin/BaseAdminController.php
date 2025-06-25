@@ -85,7 +85,9 @@ abstract class BaseAdminController extends Controller
         $data = $request->only($this->formFields);
         $this->handleFileUploads($request, $data);
 
-        $data['status'] = $request->input('status') === 'on' ? 'active' : 'inactive';
+        if ($request->get('status')){
+            $data['status'] = $request->input('status') === 'on' ? 'active' : 'inactive';
+        }
 
         $item = $this->modelClass::create($data);
 
@@ -131,9 +133,9 @@ abstract class BaseAdminController extends Controller
         $id = $request->input('id');
         $data = $request->only($this->formFields);
         $this->handleFileUploads($request, $data);
-
-        $data['status'] = $request->input('status') === 'on' ? 'active' : 'inactive';
-
+        if ($request->get('status')){
+            $data['status'] = $request->input('status') === 'on' ? 'active' : 'inactive';
+        }
         $itemBefore = $this->modelClass::findOrFail($id);
         $itemBefore->display_name = $this->getDisplayName($itemBefore);
         if (method_exists($this, 'injectLogDetails')) {

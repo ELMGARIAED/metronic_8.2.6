@@ -266,4 +266,5 @@ return [
     'Current' => 'Current',
     'City' => 'City',
     'logs' => 'logs',
+    'Unknown Status' => 'Unknown Status',
 ];

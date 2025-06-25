@@ -68,7 +68,7 @@ Route::name('admin.')->group(function () {
         Route::prefix('currencies')->name('currencies.')->controller(CurrenciesController::class)->group(function () {
             Route::middleware('permission:show_currencies')->get('/', 'index')->name('index');
             Route::middleware('permission:show_currencies')->get('/load', 'load')->name('load');
-            Route::middleware('permission:delete_currencies')->post('/delete', 'destroy')->name('delete');
+            Route::middleware('permission:delete_currencies')->post('/delete', 'destroy')->name('destroy');
             Route::middleware('permission:disable_currencies')->post('/disable', 'disable')->name('disable');
             Route::middleware('permission:activate_currencies')->post('/activate', 'activate')->name('activate');
             Route::middleware('permission:add_currencies')->get('/create', 'create')->name('create');
