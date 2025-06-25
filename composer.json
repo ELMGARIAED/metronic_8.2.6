@@ -10,6 +10,7 @@
         "laravel/framework": "^12.19",
         "laravel/passport": "^12.4",
         "laravel/sanctum": "^4.1",
+        "laravel/scout": "^10.15",
         "laravel/tinker": "^2.10",
         "league/flysystem-aws-s3-v3": "3.0",
         "league/flysystem-ftp": "3.0",
@@ -17,7 +18,7 @@
         "league/flysystem-read-only": "^3.28",
         "league/flysystem-sftp-v3": "3.0",
         "mavinoo/laravel-batch": "^2.4",
-        "opcodesio/log-viewer": "^3.17",
+        "opcodesio/log-viewer": "^3.18",
         "yajra/laravel-datatables-oracle": "^12.4"
     },
     "require-dev": {

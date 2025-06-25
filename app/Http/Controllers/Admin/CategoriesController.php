@@ -93,6 +93,9 @@ class CategoriesController extends Controller
         $data['status'] = $request['status'] == "on" ? 'active' : 'inactive';
         $item = Category::query()->create($data);
         if ($item) {
+            $item->refresh();
+            $item->display_name =@$item->name;
+            addLog(\auth()->id(), NULL, $item, 'add', Category::class, $item->id);
             $return = ["result" => "ok", "message" => admin("Add Operation Successfully")];
         } else {
             $return = ["result" => "error", "message" => admin("Add Operation Failed")];
@@ -127,9 +130,14 @@ class CategoriesController extends Controller
             $data['image'] = uploadFileImage($image, 'categories/images');
         }
         $data['status'] = $request['status'] == "on" ? 'active' : 'inactive';
+        $itemBefore = Category::query()->findOrFail($request->get('id'));
+        $itemBefore->display_name =@$itemBefore->name;
         Category::query()->findOrFail($request->get('id'))->update($data);
         $item = Category::query()->findOrFail($request->get('id'));
         if ($item) {
+            $item->refresh();
+            $item->display_name =@$item->name;
+            addLog(\auth()->id(), NULL, $itemBefore, 'edit', Category::class, $item->id);
             $return = ["result" => "ok", "message" => admin("Edit Operation Successfully")];
         } else {
             $return = ["result" => "error", "message" => admin("Edit Operation Failed")];
@@ -147,6 +155,8 @@ class CategoriesController extends Controller
     {
         $data = Category::query()->findOrFail($request->get('id'));
         if (!$data) return response(["msg" => "not found"], 404);
+        $data->display_name =@$data->name;
+        addLog(\auth()->id(), $data, null, 'delete', Category::class,$request->get('id'));
         if ($data->delete()) {
             return response(["msg" => "success"], 200);
         } else {
@@ -161,10 +171,15 @@ class CategoriesController extends Controller
      */
     public function disable(Request $request)
     {
+        $itemBefore = Category::query()->findOrFail($request->get('id'));
+        $itemBefore->display_name =@$itemBefore->name;
         $data = Category::query()->findOrFail($request->get('id'));
         if (!$data) return response(["msg" => "not found"], 404);
         $data->status = 'inactive';
         if ($data->save()) {
+            $data->refresh();
+            $data->display_name =@$data->name;
+            addLog(\auth()->id(), $itemBefore,$data, 'disable', Category::class, $data->id);
             return response(["msg" => "success"], 200);
         } else {
             return response(["msg" => "error"], 400);
@@ -178,10 +193,15 @@ class CategoriesController extends Controller
      */
     public function activate(Request $request)
     {
+        $itemBefore = Category::query()->findOrFail($request->get('id'));
+        $itemBefore->display_name =@$itemBefore->name;
         $data = Category::query()->findOrFail($request->get('id'));
         if (!$data) return response(["msg" => "not found"], 404);
         $data->status = 'active';
         if ($data->save()) {
+            $data->refresh();
+            $data->display_name =@$data->name;
+            addLog(\auth()->id(), $itemBefore,$data, 'activate', Category::class, $data->id);
             return response(["msg" => "success"], 200);
         } else {
             return response(["msg" => "error"], 400);

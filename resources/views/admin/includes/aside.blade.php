@@ -243,6 +243,62 @@
                         </div>
                     @endif
                     <!--end:Menu item-->
+                    <!--begin:Menu item-->
+                    @if (auth()->user()->hasPermission('show_logs') || auth()->user()->hasPermission('show_login_logs'))
+                        <div data-kt-menu-trigger="click"
+                             class="menu-item menu-accordion {{ Request::segment(2) === 'logs' ? 'hover show' : '' }}">
+                            <!--begin:Menu link-->
+                            <span class="menu-link {{ Request::segment(2) === 'logs' ? 'active' : '' }}">
+												<span class="menu-icon">
+                                                    <i class="ki-duotone ki-technology fs-2">
+														 <span class="path1"></span>
+                                                         <span class="path2"></span>
+                                                         <span class="path3"></span>
+                                                         <span class="path4"></span>
+                                                         <span class="path5"></span>
+                                                         <span class="path6"></span>
+                                                         <span class="path7"></span>
+                                                         <span class="path8"></span>
+                                                         <span class="path9"></span>
+													</i>
+												</span>
+												<span class="menu-title">{{admin('Logs Management')}}</span>
+												<span class="menu-arrow"></span>
+											</span>
+                            <!--end:Menu link-->
+                            <!--begin:Menu sub-->
+                            <div class="menu-sub menu-sub-accordion">
+                                <!--begin:Menu item-->
+                                <div class="menu-item">
+                                    <!--begin:Menu link-->
+                                    <a class="menu-link" href="{{route('admin.logs.index')}}">
+														<span class="menu-bullet">
+															<span class="bullet bullet-dot"></span>
+														</span>
+                                        <span class="menu-title">{{admin('Logs')}}</span>
+                                    </a>
+                                    <!--end:Menu link-->
+                                </div>
+                                <!--end:Menu item-->
+                                @if (auth()->user()->hasPermission('show_login_logs'))
+                                    <!--begin:Menu item-->
+                                    <div class="menu-item">
+                                        <!--begin:Menu link-->
+                                        <a class="menu-link" href="{{route('admin.logs.logins')}}">
+														<span class="menu-bullet">
+															<span class="bullet bullet-dot"></span>
+														</span>
+                                            <span class="menu-title">{{admin('Login Logs')}}</span>
+                                        </a>
+                                        <!--end:Menu link-->
+                                    </div>
+                                    <!--end:Menu item-->
+                                @endif
+                            </div>
+                            <!--end:Menu sub-->
+                        </div>
+                    @endif
+                    <!--end:Menu item-->
                 </div>
                 <!--end::Menu-->
             </div>

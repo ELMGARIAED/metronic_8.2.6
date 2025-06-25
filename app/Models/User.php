@@ -10,6 +10,9 @@ use Illuminate\Notifications\Notifiable;
 use Illuminate\Support\Facades\App;
 use Laravel\Passport\HasApiTokens;
 
+/**
+ * @property mixed $main_language
+ */
 class User extends Authenticatable
 {
     use HasFactory, Notifiable, HasApiTokens;

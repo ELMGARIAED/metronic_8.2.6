@@ -26,6 +26,11 @@ class LoginController extends Controller
     public string $redirectTo = '/admin';
 
     /**
+     * Admin login credentials conditions.
+     */
+    private const ADMIN_CREDENTIALS = ['status' => 'active', 'is_admin' => 1];
+
+    /**
      * Show the admin login form.
      *
      * @return Factory|View|Application|\Illuminate\View\View
@@ -39,26 +44,35 @@ class LoginController extends Controller
      * Handle an admin login request.
      *
      * @param LoginRequest $request
-     * @return array
+     * @return array<string, mixed>
      */
     public function login(LoginRequest $request): array
     {
+        // Find the user by email and admin credentials
         $user = User::query()
             ->where('email', $request->email)
-            ->where('status', 'active')
-            ->where('is_admin', 1)
+            ->where(self::ADMIN_CREDENTIALS)
             ->first();
         if (!$user) {
-            return ["result" => "error", "message" => admin("Account is not active"),];
+            return [
+                "result" => "error",
+                "message" => admin("Account is not active"),
+            ];
         }
+        // Attempt login
         if (!Auth::guard($this->guard)->attempt([
-            'email' => $request->email, 'password' => $request->password, 'status' => 'active', 'is_admin' => 1
+            'email' => $request->email,
+            'password' => $request->password,
+            ...self::ADMIN_CREDENTIALS,
         ])) {
+            addLog($user->id, null, $user, 'try_login', User::class, $user->id);
             return ["result" => "error", "message" => admin("Password is not correct")];
         }
-        // Store session data
+        // Login successful
+        $user = Auth::guard($this->guard)->user();
         Session::put('user_id', $user->id);
         Session::put('locale', $user->main_language);
+        addLog($user->id, null, $user, 'login', User::class, $user->id);
         return ["result" => "ok", "message" => admin("Welcome back, Login Successfully"), "url" => route('admin.home')];
     }
 

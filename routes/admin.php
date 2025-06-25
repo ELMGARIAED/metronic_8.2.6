@@ -19,7 +19,8 @@ use App\Http\Controllers\Admin\{
     PermissionsController,
     RolesController,
     AdminUsersController,
-    MemberController
+    MemberController,
+    LogsController,
 };
 
 Route::name('admin.')->group(function () {
@@ -36,14 +37,15 @@ Route::name('admin.')->group(function () {
     Route::middleware('permission:edit_profile')->post('/profile/update', [ProfileController::class, 'update'])->name('profile.update');
 
     // Common
-    Route::prefix('common')->name('common.')->controller(CommonController::class)->group(function () {
-        Route::get('/load-currencies', 'loadCurrencies')->name('currencies');
-        Route::get('/load-continents', 'loadContinents')->name('continents');
-        Route::get('/load-countries', 'loadCountries')->name('countries');
-        Route::get('/load-countries-all', 'loadCountriesAll')->name('countries.all');
-        Route::get('/load-phone-codes', 'loadPhoneCodes')->name('phone.codes');
-        Route::get('/load-phone-codes-all', 'loadPhoneCodesAll')->name('phone.codes.all');
-        Route::get('/load-admin-roles', 'loadAdminRoles')->name('admin.roles');
+    Route::prefix('common')->controller(CommonController::class)->group(function () {
+        Route::get('/loadCurrencies', 'loadCurrencies')->name('loadCurrencies');
+        Route::get('/loadContinents', 'loadContinents')->name('loadContinents');
+        Route::get('/loadCountries', 'loadCountries')->name('loadCountries');
+        Route::get('/loadCountriesAll', 'loadCountriesAll')->name('loadCountriesAll');
+        Route::get('/loadPhoneCodes', 'loadPhoneCodes')->name('loadPhoneCodes');
+        Route::get('/loadPhoneCodesAll', 'loadPhoneCodesAll')->name('loadPhoneCodesAll');
+        Route::get('/loadAdminRoles', 'loadAdminRoles')->name('loadAdminRoles');
+        Route::get('/loadModelTypes', 'loadModelTypes')->name('loadModelTypes');
     });
 
     // Settings
@@ -234,4 +236,13 @@ Route::name('admin.')->group(function () {
 
     });
 
+    // Logs
+    Route::prefix('logs')->name('logs.')->controller(LogsController::class)->group(function () {
+        Route::middleware('permission:show_logs')->get('/', 'index')->name('index');
+        Route::middleware('permission:show_logs')->get('/load', 'load')->name('load');
+        Route::middleware('permission:show_logs')->get('/view/{id}', 'view')->name('view');
+        Route::middleware('permission:delete_logs')->post('/delete', 'destroy')->name('destroy');
+        Route::middleware('permission:show_login_logs')->get('/logins', 'logins')->name('logins');
+        Route::middleware('permission:show_login_logs')->get('/load_logins', 'load_logins')->name('load_logins');
+    });
 });

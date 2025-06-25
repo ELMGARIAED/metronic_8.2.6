@@ -1,21 +1,19 @@
 <?php
 
-use App\Models\GeneralSetting;
 use App\Models\User;
 use App\Rules\ImageMaliciousDetectionRule;
 use Carbon\Carbon;
-use Illuminate\Contracts\Translation\Translator;
-use Illuminate\Foundation\Application;
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\Lang;
 use Illuminate\Support\Facades\Request;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Intervention\Gif\Exceptions\NotReadableException;
 use Intervention\Image\Laravel\Facades\Image;
 use Random\RandomException;
-
+use App\Models\Log;
+use App\Models\Country;
+use Illuminate\Support\Facades\Http;
 /**
  * photo role function
  * detect Malicious keywords
@@ -400,3 +398,47 @@ function normalizeArabic($text): string
     return trim($text);
 }
 
+/**
+ * Add a new log entry to the database.
+ *
+ * @param int|string $userId
+ * @param array|null $dataBefore
+ * @param array|null $dataCurrent
+ * @param string $type
+ * @param string $modelType
+ * @param int|string $modelId
+ * @return void
+ */
+function addLog(int|string $userId, ?array $dataBefore, ?array $dataCurrent, string $type, string $modelType, int|string $modelId): void
+{
+    $ip = request()->ip();
+    $log = Log::query()->create([
+        'user_id'      => $userId,
+        'data_before'  => $dataBefore ? json_encode($dataBefore, JSON_UNESCAPED_UNICODE) : null,
+        'data_current' => $dataCurrent ? json_encode($dataCurrent, JSON_UNESCAPED_UNICODE) : null,
+        'type'         => $type,
+        'model_type'   => $modelType,
+        'model_id'     => $modelId,
+        'ip'           => $ip,
+    ]);
+    try {
+        $response = Http::timeout(5)->get("https://ipinfo.io/{$ip}");
+        if ($response->successful()) {
+            $locationData = $response->object(); // returns stdClass
+            $country = Country::query()
+                ->where('en_name', $locationData->country)
+                ->orWhere('ar_name', $locationData->country)
+                ->orWhere('iso_code', $locationData->country)
+                ->first();
+            $log->update([
+                'country_id'   => optional($country)->id,
+                'country_code' => $locationData->country ?? null,
+                'city'         => $locationData->city ?? null,
+                'region'       => $locationData->region ?? null,
+            ]);
+        }
+    } catch (\Throwable $e) {
+        // Optionally log the error or report to monitoring service
+        // logger()->warning('IP info fetch failed', ['error' => $e->getMessage()]);
+    }
+}
