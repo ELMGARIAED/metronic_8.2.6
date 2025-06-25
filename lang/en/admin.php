@@ -264,4 +264,6 @@ return [
     'Login' => 'Login',
     'Before' => 'Before',
     'Current' => 'Current',
+    'City' => 'City',
+    'logs' => 'logs',
 ];

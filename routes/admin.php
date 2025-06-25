@@ -127,7 +127,9 @@ Route::name('admin.')->group(function () {
         Route::middleware('permission:activate_cities')->post('/{country_id}/activate', 'activate')->name('activate');
         Route::middleware('permission:add_cities')->get('/{country_id}/create', 'create')->name('create');
         Route::middleware('permission:add_cities')->post('/{country_id}/store', 'store')->name('store');
-        Route::middleware('permission:edit_cities')->get('/{country_id}/edit/{id}', 'edit')->name('edit');
+        Route::middleware('permission:edit_cities')->get('/{country_id}/edit/{id}', function ($country_id, $id) {
+            return app(CitiesController::class)->edit($id);
+        })->name('edit');
         Route::middleware('permission:edit_cities')->post('/{country_id}/update', 'update')->name('update');
     });
 

@@ -15,7 +15,7 @@ class CountriesController extends BaseAdminController
     protected array $formFields = [
         'continent_id', 'en_name', 'ar_name', 'native_name', 'iso_code'
     ];
-    protected bool $useLogs = true;
+    protected bool $useLogs = false;
     protected array $fileUploads = [
         'flag_image' => 'countries/flags'
     ];
