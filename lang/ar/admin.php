@@ -269,4 +269,5 @@ return [
     'Unknown Status' => 'حالة غير معروفة',
     'SubCategory' => 'التصنيف الفرعي',
     'ExtraSubCategory' => 'التصنيفات الفرعية الإضافية',
+    'Faq' => 'الأسئلة الشائعة',
 ];

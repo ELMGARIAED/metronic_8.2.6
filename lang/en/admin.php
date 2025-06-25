@@ -269,4 +269,5 @@ return [
     'Unknown Status' => 'Unknown Status',
     'SubCategory' => 'Sub Category',
     'ExtraSubCategory' => 'Extra Sub Category',
+    'Faq' => 'FAQ',
 ];

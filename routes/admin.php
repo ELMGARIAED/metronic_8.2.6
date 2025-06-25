@@ -81,7 +81,7 @@ Route::name('admin.')->group(function () {
         Route::prefix('faqs')->name('faqs.')->controller(FaqsController::class)->group(function () {
             Route::middleware('permission:show_faqs')->get('/', 'index')->name('index');
             Route::middleware('permission:show_faqs')->get('/load', 'load')->name('load');
-            Route::middleware('permission:delete_faqs')->post('/delete', 'destroy')->name('delete');
+            Route::middleware('permission:delete_faqs')->post('/delete', 'destroy')->name('destroy');
             Route::middleware('permission:disable_faqs')->post('/disable', 'disable')->name('disable');
             Route::middleware('permission:activate_faqs')->post('/activate', 'activate')->name('activate');
             Route::middleware('permission:add_faqs')->get('/create', 'create')->name('create');
@@ -94,7 +94,7 @@ Route::name('admin.')->group(function () {
         Route::prefix('walkthroughs')->name('walkthroughs.')->controller(WalkthroughsController::class)->group(function () {
             Route::middleware('permission:show_walkthroughs')->get('/', 'index')->name('index');
             Route::middleware('permission:show_walkthroughs')->get('/load', 'load')->name('load');
-            Route::middleware('permission:delete_walkthroughs')->post('/delete', 'destroy')->name('delete');
+            Route::middleware('permission:delete_walkthroughs')->post('/delete', 'destroy')->name('destroy');
             Route::middleware('permission:disable_walkthroughs')->post('/disable', 'disable')->name('disable');
             Route::middleware('permission:activate_walkthroughs')->post('/activate', 'activate')->name('activate');
             Route::middleware('permission:add_walkthroughs')->get('/create', 'create')->name('create');

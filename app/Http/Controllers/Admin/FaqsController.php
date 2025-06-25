@@ -2,182 +2,46 @@
 
 namespace App\Http\Controllers\Admin;
 
-
-use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\AddFaqRequest;
 use App\Http\Requests\Admin\UpdateFaqRequest;
 use App\Models\Faq;
-use Carbon\Carbon;
-use Illuminate\Contracts\Routing\ResponseFactory;
 use Illuminate\Contracts\View\Factory;
 use Illuminate\Contracts\View\View;
 use Illuminate\Foundation\Application;
-use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
-use Illuminate\Http\Response;
-use Yajra\DataTables\DataTables;
-use Yajra\DataTables\Exceptions\Exception;
 
-class FaqsController extends Controller
+class FaqsController extends BaseAdminController
 {
-    /**
-     * Show the index page.
-     * @return Factory|View|Application|\Illuminate\View\View
-     */
-    public function index()
+    protected string $modelClass = Faq::class;
+    protected string $viewPath = 'admin.pages.settings.faqs';
+    protected array $formFields = ['ar_name', 'en_name', 'ar_value', 'en_value', 'status'];
+    protected bool $useLogs = false;
+    protected array $displayNameFields = ['name'];
+    protected ?string $storeRequestClass = AddFaqRequest::class;
+    protected ?string $updateRequestClass = UpdateFaqRequest::class;
+    protected function getExtraColumns(): array
     {
-        return view('admin.pages.settings.faqs.index');
+        return [
+            'name' => fn($item) => $item->name,
+            'created_at' => fn($item) => $item->created_at ? $item->created_at->toDateString() : '',
+        ];
     }
 
-    /**
-     * load faqs in index page
-     * @param Request $request
-     * @return JsonResponse
-     * @throws Exception
-     */
-    public function load(Request $request)
+    protected function getFilters(Request $request, $query): void
     {
-        $faqs = Faq::query();
-        $id = $request->get('id', false);
-        if ($id) {
-            $faqs->where('id', $id);
+        if ($id = $request->get('id')) {
+            $query->where('id', $id);
         }
-        $name = $request->get('name', false);
-        if ($name) {
-            $faqs->where(function ($query) use ($name) {
-                $query->where('en_name', 'like', '%' . $name . '%')
-                    ->orWhere('ar_name', 'like', '%' . $name . '%');
+
+        if ($name = $request->get('name')) {
+            $query->where(function ($q) use ($name) {
+                $q->where('en_name', 'like', "%{$name}%")
+                    ->orWhere('ar_name', 'like', "%{$name}%");
             });
         }
-        $status = $request->get('status', false);
-        if ($status) {
-            $faqs->where('status', $status);
-        }
-        return DataTables::make($faqs)
-            ->escapeColumns([])
-            ->addColumn('created_at', function ($Faq) {
-                return Carbon::parse($Faq->created_at)->toDateString();
-            })
-            ->addColumn('name', function ($Faq) {
-                return $Faq->name;
-            })
-            ->addColumn('actions', function ($Faq) {
-                return null;
-            })
-            ->make();
-    }
 
-    /**
-     * Show the create page.
-     * @return Factory|View|Application|\Illuminate\View\View
-     */
-    public function create()
-    {
-        return view('admin.pages.settings.faqs.add');
-    }
-
-    /**
-     * Store Faq function
-     * @param AddFaqRequest $request
-     * @return array
-     */
-    public function store(AddFaqRequest $request)
-    {
-        $data = $request->only([
-            'ar_name', 'en_name', 'ar_value', 'en_value',
-        ]);
-        $data['status'] = $request['status'] == "on" ? 'active' : 'inactive';
-        $item = Faq::query()->create($data);
-        if ($item) {
-            $return = ["result" => "ok", "message" => admin("Add Operation Successfully")];
-        } else {
-            $return = ["result" => "error", "message" => admin("Add Operation Failed")];
-        }
-        return $return;
-    }
-
-    /**
-     * Show the edit page.
-     * @param $id
-     * @return Factory|View|Application|\Illuminate\View\View
-     */
-    public function edit($id)
-    {
-        $data = Faq::query()->findOrFail($id);
-        return view('admin.pages.settings.faqs.edit', ['data' => $data]);
-
-    }
-
-    /**
-     * Update Faq Function
-     * @param UpdateFaqRequest $request
-     * @return array
-     */
-    public function update(UpdateFaqRequest $request)
-    {
-        $data = $request->only([
-            'ar_name', 'en_name', 'ar_value', 'en_value',
-        ]);
-        $data['status'] = $request['status'] == "on" ? 'active' : 'inactive';
-        Faq::query()->findOrFail($request->get('id'))->update($data);
-        $item = Faq::query()->findOrFail($request->get('id'));
-        if ($item) {
-            $return = ["result" => "ok", "message" => admin("Edit Operation Successfully")];
-        } else {
-            $return = ["result" => "error", "message" => admin("Edit Operation Failed")];
-        }
-        return $return;
-
-    }
-
-    /**
-     * Delete Item
-     * @param Request $request
-     * @return ResponseFactory|Application|Response
-     */
-    public function destroy(Request $request)
-    {
-        $data = Faq::query()->findOrFail($request->get('id'));
-        if (!$data) return response(["msg" => "not found"], 404);
-        if ($data->delete()) {
-            return response(["msg" => "success"], 200);
-        } else {
-            return response(["msg" => "error"], 400);
+        if ($status = $request->get('status')) {
+            $query->where('status', $status);
         }
     }
-
-    /**
-     * Disable Item
-     * @param Request $request
-     * @return ResponseFactory|Application|Response
-     */
-    public function disable(Request $request)
-    {
-        $data = Faq::query()->findOrFail($request->get('id'));
-        if (!$data) return response(["msg" => "not found"], 404);
-        $data->status = 'inactive';
-        if ($data->save()) {
-            return response(["msg" => "success"], 200);
-        } else {
-            return response(["msg" => "error"], 400);
-        }
-    }
-
-    /**
-     * Activate Item
-     * @param Request $request
-     * @return ResponseFactory|Application|Response
-     */
-    public function activate(Request $request)
-    {
-        $data = Faq::query()->findOrFail($request->get('id'));
-        if (!$data) return response(["msg" => "not found"], 404);
-        $data->status = 'active';
-        if ($data->save()) {
-            return response(["msg" => "success"], 200);
-        } else {
-            return response(["msg" => "error"], 400);
-        }
-    }
-
 }
