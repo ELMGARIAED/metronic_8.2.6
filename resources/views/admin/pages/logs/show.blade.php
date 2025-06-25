@@ -91,7 +91,7 @@
                                     default => '#eeeeee', // light gray
                                 };
 
-                                $html = "<a href=\"" . generateWasabiPreSignedUrl($linkText) . "\"
+                                $html = "<a href=\"" . asset($linkText) . "\"
                                     target=\"_blank\"
                                     style=\"padding:4px 8px; display:inline-block; background-color: $background; border-radius:4px;\">
                                     " . e($linkText) . "</a>";

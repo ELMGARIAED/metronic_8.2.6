@@ -14,6 +14,7 @@ use Random\RandomException;
 use App\Models\Log;
 use App\Models\Country;
 use Illuminate\Support\Facades\Http;
+
 /**
  * photo role function
  * detect Malicious keywords
@@ -123,7 +124,7 @@ function generateRandomCode(int $length = 4, string $characters = '0123456789'):
  */
 function generateRandomString(int $length = 4): string
 {
-    return generateRandomCode($length,'0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ');
+    return generateRandomCode($length, '0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ');
 }
 
 /**
@@ -134,7 +135,7 @@ function generateRandomString(int $length = 4): string
  */
 function generateRandomVerificationCode(int $length = 4): string
 {
-    return generateRandomCode($length,'0123456789');
+    return generateRandomCode($length, '0123456789');
 }
 
 /**
@@ -209,6 +210,7 @@ function translation(string $group, string $key, array $placeholder = [], string
 
     return $translated;
 }
+
 /**
  * Helper function to find admin translator words
  * @param string $key
@@ -401,25 +403,25 @@ function normalizeArabic($text): string
 /**
  * Add a new log entry to the database.
  *
- * @param int|string $userId
- * @param array|null $dataBefore
- * @param array|null $dataCurrent
- * @param string $type
- * @param string $modelType
- * @param int|string $modelId
+ * @param $userId
+ * @param $dataBefore
+ * @param $dataCurrent
+ * @param $type
+ * @param $modelType
+ * @param $modelId
  * @return void
  */
-function addLog(int|string $userId, ?array $dataBefore, ?array $dataCurrent, string $type, string $modelType, int|string $modelId): void
+function addLog($userId, $dataBefore, $dataCurrent, $type, $modelType, $modelId): void
 {
     $ip = request()->ip();
     $log = Log::query()->create([
-        'user_id'      => $userId,
-        'data_before'  => $dataBefore ? json_encode($dataBefore, JSON_UNESCAPED_UNICODE) : null,
+        'user_id' => $userId,
+        'data_before' => $dataBefore ? json_encode($dataBefore, JSON_UNESCAPED_UNICODE) : null,
         'data_current' => $dataCurrent ? json_encode($dataCurrent, JSON_UNESCAPED_UNICODE) : null,
-        'type'         => $type,
-        'model_type'   => $modelType,
-        'model_id'     => $modelId,
-        'ip'           => $ip,
+        'type' => $type,
+        'model_type' => $modelType,
+        'model_id' => $modelId,
+        'ip' => $ip,
     ]);
     try {
         $response = Http::timeout(5)->get("https://ipinfo.io/{$ip}");
@@ -431,10 +433,10 @@ function addLog(int|string $userId, ?array $dataBefore, ?array $dataCurrent, str
                 ->orWhere('iso_code', $locationData->country)
                 ->first();
             $log->update([
-                'country_id'   => optional($country)->id,
+                'country_id' => optional($country)->id,
                 'country_code' => $locationData->country ?? null,
-                'city'         => $locationData->city ?? null,
-                'region'       => $locationData->region ?? null,
+                'city' => $locationData->city ?? null,
+                'region' => $locationData->region ?? null,
             ]);
         }
     } catch (\Throwable $e) {

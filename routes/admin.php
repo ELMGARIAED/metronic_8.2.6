@@ -45,6 +45,7 @@ Route::name('admin.')->group(function () {
         Route::get('/loadPhoneCodes', 'loadPhoneCodes')->name('loadPhoneCodes');
         Route::get('/loadPhoneCodesAll', 'loadPhoneCodesAll')->name('loadPhoneCodesAll');
         Route::get('/loadAdminRoles', 'loadAdminRoles')->name('loadAdminRoles');
+        Route::get('/loadAdminsWithEditors', 'loadAdminsWithEditors')->name('loadAdminsWithEditors');
         Route::get('/loadModelTypes', 'loadModelTypes')->name('loadModelTypes');
     });
 

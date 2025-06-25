@@ -7,7 +7,9 @@ use App\Models\Continent;
 use App\Models\Country;
 use App\Models\CountryPhoneCode;
 use App\Models\Currency;
+use App\Models\Log;
 use App\Models\Role;
+use App\Models\User;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 
@@ -159,5 +161,46 @@ class CommonController extends Controller
         }
         $data = $query->paginate(25);
         return response()->json(['items' => $data->toArray()['data'], 'pagination' => $data->nextPageUrl() ? true : false]);
+    }
+
+    /**
+     * load all admins with editors
+     * @param Request $request
+     * @return JsonResponse
+     */
+    public function loadAdminsWithEditors(Request $request)
+    {
+        $query = User::query()->where('role_id', '>',3)->where('status', 'active');
+        $search = strtolower($request->get('search', false));
+        if ($search) {
+            $query = $query->where(function ($query) use ($search) {
+                return $query->whereRaw('lower(first_name) like (?)', ["%{$search}%"])
+                    ->orwhereRaw('lower(last_name) like (?)', ["%{$search}%"])
+                    ->orwhereRaw('lower(email) like (?)', ["%{$search}%"])
+                    ->orwhereRaw('lower(mobile) like (?)', ["%{$search}%"])
+                    ->orwhereRaw('lower(id) like (?)', ["%{$search}%"]);
+            });
+        }
+        $data = $query->orderBy('id','DESC')->paginate(25);
+        return response()->json(['items' => $data->toArray()['data'], 'pagination' => (bool)$data->nextPageUrl()]);
+    }
+
+    /**
+     * load all admin roles
+     * @param Request $request
+     * @return JsonResponse
+     */
+    public function loadModelTypes(Request $request)
+    {
+        $search = strtolower($request->get('search', false));
+        $query = Log::query()->groupBy('model_type');
+        if ($search) {
+            $query = $query->where(function ($query) use ($search) {
+                return $query->whereRaw('lower(model_type) like (?)', ["%{$search}%"]);
+
+            });
+        }
+        $data = $query->paginate(25);
+        return response()->json(['items' => $data->toArray()['data']]);
     }
 }
