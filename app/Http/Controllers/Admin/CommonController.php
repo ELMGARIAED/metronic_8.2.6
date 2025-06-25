@@ -3,204 +3,122 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
-use App\Models\Continent;
-use App\Models\Country;
-use App\Models\CountryPhoneCode;
-use App\Models\Currency;
-use App\Models\Log;
-use App\Models\Role;
-use App\Models\User;
+use App\Models\{
+    Continent,
+    Country,
+    CountryPhoneCode,
+    Currency,
+    Log,
+    Role,
+    User
+};
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Database\Eloquent\Builder;
 
 class CommonController extends Controller
 {
     /**
-     * load currencies
-     * @param Request $request
-     * @return JsonResponse
+     * Generic method to handle searchable paginated data
      */
-    public function loadCurrencies(Request $request)
+    private function loadPaginatedData(Builder $query, Request $request, array $searchFields): JsonResponse
     {
-        $query = Currency::query()->where('status', 'active');
-        $search = strtolower($request->get('search', false));
+        $search = strtolower($request->get('search', ''));
         if ($search) {
-            $query = $query->where(function ($query) use ($search) {
-                return $query->whereRaw('lower(en_name) like (?)', ["%{$search}%"])
-                    ->orwhereRaw('lower(ar_name) like (?)', ["%{$search}%"])
-                    ->orwhereRaw('lower(iso) like (?)', ["%{$search}%"])
-                    ->orwhereRaw('lower(id) like (?)', ["%{$search}%"]);
+            $query->where(function ($q) use ($search, $searchFields) {
+                foreach ($searchFields as $field) {
+                    $q->orWhereRaw("LOWER({$field}) LIKE ?", ["%{$search}%"]);
+                }
             });
         }
         $data = $query->paginate(25);
-        return response()->json(['items' => $data->toArray()['data'], 'pagination' => (bool)$data->nextPageUrl()]);
+        return response()->json(['items' => $data->items(), 'pagination' => (bool)$data->nextPageUrl(),]);
     }
 
-    /**
-     * load continents
-     * @param Request $request
-     * @return JsonResponse
-     */
-    public function loadContinents(Request $request)
+    public function loadCurrencies(Request $request): JsonResponse
     {
-        $query = Continent::query()->where('status', 'active');
-        $search = strtolower($request->get('search', false));
-        if ($search) {
-            $query = $query->where(function ($query) use ($search) {
-                return $query->whereRaw('lower(en_name) like (?)', ["%{$search}%"])
-                    ->orwhereRaw('lower(ar_name) like (?)', ["%{$search}%"])
-                    ->orwhereRaw('lower(id) like (?)', ["%{$search}%"]);
-            });
-        }
-        $data = $query->paginate(25);
-        return response()->json(['items' => $data->toArray()['data'], 'pagination' => (bool)$data->nextPageUrl()]);
+        return $this->loadPaginatedData(
+            Currency::query()->where('status', 'active'),
+            $request,
+            ['en_name', 'ar_name', 'iso', 'id']
+        );
     }
 
-    /**
-     * load active countries
-     * @param Request $request
-     * @return JsonResponse
-     */
-    public function loadCountries(Request $request)
+    public function loadContinents(Request $request): JsonResponse
     {
-        $query = Country::query()->where('status', 'active');
-        $search = strtolower($request->get('search', false));
-        if ($search) {
-            $query = $query->where(function ($query) use ($search) {
-                return $query->whereRaw('lower(en_name) like (?)', ["%{$search}%"])
-                    ->orwhereRaw('lower(ar_name) like (?)', ["%{$search}%"])
-                    ->orwhereRaw('lower(native_name) like (?)', ["%{$search}%"])
-                    ->orwhereRaw('lower(id) like (?)', ["%{$search}%"]);
-            });
-        }
-        $data = $query->paginate(25);
-        return response()->json(['items' => $data->toArray()['data'], 'pagination' => (bool)$data->nextPageUrl()]);
+        return $this->loadPaginatedData(
+            Continent::query()->where('status', 'active'),
+            $request,
+            ['en_name', 'ar_name', 'id']
+        );
     }
 
-    /**
-     * load all countries
-     * @param Request $request
-     * @return JsonResponse
-     */
-    public function loadCountriesAll(Request $request)
+    public function loadCountries(Request $request): JsonResponse
     {
-        $query = Country::query();
-        $search = strtolower($request->get('search', false));
-        if ($search) {
-            $query = $query->where(function ($query) use ($search) {
-                return $query->whereRaw('lower(en_name) like (?)', ["%{$search}%"])
-                    ->orwhereRaw('lower(ar_name) like (?)', ["%{$search}%"])
-                    ->orwhereRaw('lower(native_name) like (?)', ["%{$search}%"])
-                    ->orwhereRaw('lower(id) like (?)', ["%{$search}%"]);
-            });
-        }
-        $data = $query->paginate(25);
-        return response()->json(['items' => $data->toArray()['data'], 'pagination' => (bool)$data->nextPageUrl()]);
+        return $this->loadPaginatedData(
+            Country::query()->where('status', 'active'),
+            $request,
+            ['en_name', 'ar_name', 'native_name', 'id']
+        );
     }
 
-    /**
-     * load phone code related to country
-     * @param Request $request
-     * @return JsonResponse
-     */
-    public function loadPhoneCodes(Request $request)
+    public function loadCountriesAll(Request $request): JsonResponse
+    {
+        return $this->loadPaginatedData(
+            Country::query(),
+            $request,
+            ['en_name', 'ar_name', 'native_name', 'id']
+        );
+    }
+
+    public function loadPhoneCodes(Request $request): JsonResponse
     {
         $query = CountryPhoneCode::query()->where('status', 'active');
-        $country_id = strtolower($request->get('country_id', false));
-        if ($country_id) {
-            $query = $query->where(function ($query) use ($country_id) {
-                return $query->whereRaw('lower(country_id) like (?)', $country_id);
-            });
-
+        if ($countryId = $request->get('country_id')) {
+            $query->where('country_id', $countryId);
         }
-        $search = strtolower($request->get('search', false));
-        if ($search) {
-            $query = $query->where(function ($query) use ($search) {
-                return $query->whereRaw('lower(code) like (?)', ["%{$search}%"])
-                    ->orwhereRaw('lower(id) like (?)', ["%{$search}%"]);
-            });
-        }
-        $data = $query->paginate(25);
-        return response()->json(['items' => $data->toArray()['data'], 'pagination' => (bool)$data->nextPageUrl()]);
+        return $this->loadPaginatedData(
+            $query,
+            $request,
+            ['code', 'id']
+        );
     }
 
-    /**
-     * load all phone codes
-     * @param Request $request
-     * @return JsonResponse
-     */
-    public function loadPhoneCodesAll(Request $request)
+    public function loadPhoneCodesAll(Request $request): JsonResponse
     {
-        $query = CountryPhoneCode::query()->where('status', 'active');
-        $search = strtolower($request->get('search', false));
-        if ($search) {
-            $query = $query->where(function ($query) use ($search) {
-                return $query->whereRaw('lower(code) like (?)', ["%{$search}%"])
-                    ->orwhereRaw('lower(id) like (?)', ["%{$search}%"]);
-            });
-        }
-        $data = $query->paginate(25);
-        return response()->json(['items' => $data->toArray()['data'], 'pagination' => $data->nextPageUrl() ? true : false]);
+        return $this->loadPaginatedData(
+            CountryPhoneCode::query()->where('status', 'active'),
+            $request,
+            ['code', 'id']
+        );
     }
 
-    /**
-     * load all admin roles
-     * @param Request $request
-     * @return JsonResponse
-     */
-    public function loadAdminRoles(Request $request)
+    public function loadAdminRoles(Request $request): JsonResponse
     {
-        $query = Role::query()->where('id','>',3)->where('status', 'active');
-        $search = strtolower($request->get('search', false));
-        if ($search) {
-            $query = $query->where(function ($query) use ($search) {
-                return $query->whereRaw('lower(en_name) like (?)', ["%{$search}%"])
-                    ->orwhereRaw('lower(ar_name) like (?)', ["%{$search}%"])
-                    ->orwhereRaw('lower(id) like (?)', ["%{$search}%"]);
-            });
-        }
-        $data = $query->paginate(25);
-        return response()->json(['items' => $data->toArray()['data'], 'pagination' => $data->nextPageUrl() ? true : false]);
+        return $this->loadPaginatedData(
+            Role::query()->where('id', '>', 3)->where('status', 'active'),
+            $request,
+            ['en_name', 'ar_name', 'id']
+        );
     }
 
-    /**
-     * load all admins with editors
-     * @param Request $request
-     * @return JsonResponse
-     */
-    public function loadAdminsWithEditors(Request $request)
+    public function loadAdminsWithEditors(Request $request): JsonResponse
     {
-        $query = User::query()->where('role_id', '>',3)->where('status', 'active');
-        $search = strtolower($request->get('search', false));
-        if ($search) {
-            $query = $query->where(function ($query) use ($search) {
-                return $query->whereRaw('lower(first_name) like (?)', ["%{$search}%"])
-                    ->orwhereRaw('lower(last_name) like (?)', ["%{$search}%"])
-                    ->orwhereRaw('lower(email) like (?)', ["%{$search}%"])
-                    ->orwhereRaw('lower(mobile) like (?)', ["%{$search}%"])
-                    ->orwhereRaw('lower(id) like (?)', ["%{$search}%"]);
-            });
-        }
-        $data = $query->orderBy('id','DESC')->paginate(25);
-        return response()->json(['items' => $data->toArray()['data'], 'pagination' => (bool)$data->nextPageUrl()]);
+        $query = User::query()->where('role_id', '>', 3)->where('status', 'active')->orderByDesc('id');
+        return $this->loadPaginatedData(
+            $query,
+            $request,
+            ['first_name', 'last_name', 'email', 'mobile', 'id']
+        );
     }
 
-    /**
-     * load all admin roles
-     * @param Request $request
-     * @return JsonResponse
-     */
-    public function loadModelTypes(Request $request)
+    public function loadModelTypes(Request $request): JsonResponse
     {
-        $search = strtolower($request->get('search', false));
         $query = Log::query()->groupBy('model_type');
-        if ($search) {
-            $query = $query->where(function ($query) use ($search) {
-                return $query->whereRaw('lower(model_type) like (?)', ["%{$search}%"]);
-
-            });
-        }
-        $data = $query->paginate(25);
-        return response()->json(['items' => $data->toArray()['data']]);
+        return $this->loadPaginatedData(
+            $query,
+            $request,
+            ['model_type']
+        );
     }
 }
