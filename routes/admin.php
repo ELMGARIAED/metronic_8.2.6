@@ -155,7 +155,9 @@ Route::name('admin.')->group(function () {
         Route::middleware('permission:activate_sub_categories')->post('/{category_id}/activate', 'activate')->name('activate');
         Route::middleware('permission:add_sub_categories')->get('/{category_id}/create', 'create')->name('create');
         Route::middleware('permission:add_sub_categories')->post('/{category_id}/store', 'store')->name('store');
-        Route::middleware('permission:edit_sub_categories')->get('/{category_id}/edit/{id}', 'edit')->name('edit');
+        Route::middleware('permission:edit_sub_categories')->get('/{category_id}/edit/{id}', function ($category_id, $id) {
+            return app(SubCategoriesController::class)->edit($id);
+        })->name('edit');
         Route::middleware('permission:edit_sub_categories')->post('/{category_id}/update', 'update')->name('update');
     });
 
@@ -168,7 +170,9 @@ Route::name('admin.')->group(function () {
         Route::middleware('permission:activate_extra_sub_categories')->post('/{category_id}/{sub_category_id}/activate', 'activate')->name('activate');
         Route::middleware('permission:add_extra_sub_categories')->get('/{category_id}/{sub_category_id}/create', 'create')->name('create');
         Route::middleware('permission:add_extra_sub_categories')->post('/{category_id}/{sub_category_id}/store', 'store')->name('store');
-        Route::middleware('permission:edit_extra_sub_categories')->get('/{category_id}/{sub_category_id}/edit/{id}', 'edit')->name('edit');
+        Route::middleware('permission:edit_extra_sub_categories')->get('/{category_id}/{sub_category_id}/edit/{id}', function ($category_id,$sub_category_id, $id) {
+            return app(ExtraSubCategoriesController::class)->edit($id);
+        })->name('edit');
         Route::middleware('permission:edit_extra_sub_categories')->post('/{category_id}/{sub_category_id}/update', 'update')->name('update');
     });
 

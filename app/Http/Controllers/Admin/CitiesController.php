@@ -32,13 +32,12 @@ class CitiesController extends BaseAdminController
         return view("{$this->viewPath}.add", compact('country_id'));
     }
 
-    public function edit($id): View|Factory|Application
+    public function edit($id): Factory|View|Application
     {
-        $data = City::query()->findOrFail($id);
+        $data = $this->modelClass::findOrFail($id);
         $country_id = request()->route('country_id');
         return view("{$this->viewPath}.edit", compact('data', 'country_id'));
     }
-
     public function store(Request $request): array
     {
         $country_id = $request->route('country_id');
