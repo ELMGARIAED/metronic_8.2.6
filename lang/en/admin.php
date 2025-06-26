@@ -272,4 +272,6 @@ return [
     'Faq' => 'FAQ',
     'AdminContact' => 'Admin Contact',
     'Permission' => 'Permission',
+    'GeneralSetting' => 'General Settings',
+    'Page' => 'Page',
 ];

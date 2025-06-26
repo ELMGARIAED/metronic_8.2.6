@@ -272,4 +272,6 @@ return [
     'Faq' => 'الأسئلة الشائعة',
     'AdminContact' => 'تواصلات العضو',
     'Permission' => 'الصلاحية',
+    'GeneralSetting' => 'الإعدادات العامة',
+    'Page' => 'الصفحة',
 ];

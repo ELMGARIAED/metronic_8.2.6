@@ -2,47 +2,30 @@
 
 namespace App\Http\Controllers\Admin;
 
+use App\Http\Requests\Admin\UpdateGeneralSettingRequest;
 use App\Models\GeneralSetting;
 use Illuminate\Contracts\View\Factory;
+use Illuminate\Contracts\View\View;
+use Illuminate\Foundation\Application;
 use Illuminate\Http\Request;
-use App\Http\Controllers\Controller;
-use Illuminate\View\View;
 
-class GeneralSettingsController extends Controller
+class GeneralSettingsController extends BaseAdminController
 {
+    protected string $modelClass = GeneralSetting::class;
+    protected string $viewPath = 'admin.pages.settings.general';
+    protected array $formFields = [
+        'ar_name', 'en_name', 'ar_description', 'en_description', 'ar_company_name', 'en_company_name',
+        'ar_address', 'en_address', 'mobile', 'email', 'fax', 'telephone', 'whatsapp', 'viber', 'snapchat',
+        'facebook', 'twitter', 'instagram', 'google', 'linkedin', 'application_commission', 'app_logo', 'status',
+    ];
+    protected array $fileUploads = ['app_logo' => 'setting/app'];
+    protected array $displayNameFields = ['name'];
+    protected bool $useLogs = true;
+    protected ?string $updateRequestClass = UpdateGeneralSettingRequest::class;
 
-    /**
-     * Show the form for editing the specified resource.
-     *
-     * @return Factory|View
-     */
-    public function edit()
+    public function edit($id =1): Application|View|Factory
     {
-        $data = GeneralSetting::query()->findOrFail(1);
-        return view('admin.pages.settings.general.edit', ['data' => $data]);
-
-    }
-
-    /**
-     * Update the specified resource in storage.
-     *
-     * @param Request $request
-     * @return array
-     */
-    public function update(Request $request)
-    {
-        $request->validate([
-            'app_logo' => photo_role(),
-        ],[
-            'app_logo.image'=>admin('Image is not correct'),
-            'app_logo.max'=>admin('Image is too big'),
-        ]);
-        $data = $request->all();
-        if($request->hasFile('app_logo')){
-            $app_logo = $request->file('app_logo');
-            $data['app_logo'] = uploadFileImage($app_logo, 'setting/app');
-        }
-        GeneralSetting::query()->findOrFail($request->get('id'))->update($data);
-        return ["result" => "ok", "message" => admin("Edit Operation Successfully")];
+        $data = $this->modelClass::findOrFail($id);
+        return view("{$this->viewPath}.edit", compact('data'));
     }
 }
