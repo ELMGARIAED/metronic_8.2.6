@@ -274,4 +274,5 @@ return [
     'Permission' => 'الصلاحية',
     'GeneralSetting' => 'الإعدادات العامة',
     'Page' => 'الصفحة',
+    'Walkthrough' => 'الشاشة التعريفية',
 ];

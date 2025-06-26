@@ -274,4 +274,5 @@ return [
     'Permission' => 'Permission',
     'GeneralSetting' => 'General Settings',
     'Page' => 'Page',
+    'Walkthrough' => 'Walkthrough',
 ];
