@@ -2,209 +2,85 @@
 
 namespace App\Http\Controllers\Admin;
 
-
-use App\Http\Controllers\Controller;
 use App\Models\Log;
 use Carbon\Carbon;
-use Illuminate\Contracts\Routing\ResponseFactory;
-use Illuminate\Contracts\View\Factory;
-use Illuminate\Contracts\View\View;
-use Illuminate\Foundation\Application;
-use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
-use Illuminate\Http\Response;
-use Yajra\DataTables\DataTables;
-use Yajra\DataTables\Exceptions\Exception;
 
-class LogsController extends Controller
+class LogsController extends BaseAdminController
 {
-    /**
-     * Show the index page.
-     * @return Factory|View|Application|\Illuminate\View\View
-     */
-    public function index()
-    {
-        return view('admin.pages.logs.index');
-    }
+    protected string $modelClass = Log::class;
+    protected string $viewPath = 'admin.pages.logs';
+    protected array $displayNameFields = ['type'];
+    protected bool $useLogs = false;
 
-    /**
-     * load in index page
-     * @param Request $request
-     * @return JsonResponse
-     * @throws Exception
-     */
-    public function load(Request $request)
+    protected function getFilters(Request $request, $query): void
     {
-        $logs = Log::query()->whereNotIn('type', ['try_login', 'login']);
-        $id = $request->get('id', false);
-        if ($id) {
-            $logs->where('id', $id);
+        if ($request->routeIs('admin.logs.load_logins')) {
+            $query->whereIn('type', ['try_login', 'login']);
+        } else {
+            $query->whereNotIn('type', ['try_login', 'login']);
         }
-        $user_id = $request->get('user_id', false);
-        if ($user_id) {
-            $logs->where('user_id', $user_id);
+
+        if ($id = $request->get('id')) {
+            $query->where('id', $id);
         }
-        $country_id = $request->get('country_id', false);
-        if ($country_id) {
-            $logs->where('country_id', $country_id);
+
+        if ($userId = $request->get('user_id')) {
+            $query->where('user_id', $userId);
         }
-        $type = $request->get('type', false);
-        if ($type) {
-            $logs->where('type', $type);
+
+        if ($countryId = $request->get('country_id')) {
+            $query->where('country_id', $countryId);
         }
-        $model_type = $request->get('model_type', false);
-        if ($model_type) {
-            $logs->where('model_type', $model_type);
+
+        if ($type = $request->get('type')) {
+            $query->where('type', $type);
         }
-        $title = $request->get('title', false);
-        if ($title) {
-            // for elasticsearch
+
+        if ($modelType = $request->get('model_type')) {
+            $query->where('model_type', $modelType);
+        }
+
+        if ($title = $request->get('title')) {
+            // Elasticsearch-based search (uncomment if enabled)
             // $idsArr = Log::query()->search($title)->keys()->toArray();
-            // $logs = $logs->whereIn('id', $idsArr);
-            $logs = $logs->where(function ($query) use ($title) {
-                return $query->whereRaw('CONVERT(data_before USING utf8mb4) like (?)', ["%" . '\"display_name\":' . "%" . $title . "%"])->orWhereRaw('CONVERT(data_current USING utf8mb4) like (?)', ["%" . '\"display_name\":' . "%" . $title . "%"]);
+            // $query->whereIn('id', $idsArr);
+            // Fallback to MySQL LIKE search
+            $query->where(function ($q) use ($title) {
+                $q->whereRaw("CONVERT(data_before USING utf8mb4) like ?", ['%"display_name":"%' . $title . '%'])
+                    ->orWhereRaw("CONVERT(data_current USING utf8mb4) like ?", ['%"display_name":"%' . $title . '%']);
             });
         }
-        $start_date = $request->get('start_date', false);
-        if ($start_date) {
-            $logs->whereDate('created_at', '>=', $start_date);
+
+        if ($startDate = $request->get('start_date')) {
+            $query->whereDate('created_at', '>=', $startDate);
         }
-        $end_date = $request->get('end_date', false);
-        if ($end_date) {
-            $logs->whereDate('created_at', '<=', $end_date);
+
+        if ($endDate = $request->get('end_date')) {
+            $query->whereDate('created_at', '<=', $endDate);
         }
-        return DataTables::make($logs)
-            ->escapeColumns([])
-            ->addColumn('created_at', function ($log) {
-                return Carbon::parse($log->created_at)->toDateString();
-            })
-            ->addColumn('country_name', function ($log) {
-                return $log->country->name ?? '-';
-            })
-            ->addColumn('profile_image', function ($log) {
-                return $log->user->profile_image;
-            })
-            ->addColumn('title', function ($log) {
-                return json_decode($log->data_current)->display_name ?? (json_decode($log->data_before)->display_name ?? '-');
-            })
-            ->addColumn('email', function ($log) {
-                return $log->user->email;
-            })
-            ->addColumn('full_name', function ($log) {
-                return $log->user->full_name;
-            })
-            ->addColumn('full_mobile_number', function ($log) {
-                return $log->user->full_mobile_number;
-            })
-            ->addColumn('actions', function ($question) {
-                return null;
-            })
-            ->make();
     }
 
-    /**
-     * Show the index page.
-     * @return Factory|View|Application|\Illuminate\View\View
-     */
+    protected function getExtraColumns(): array
+    {
+        return [
+            'country_name' => fn($log) => $log->country->name ?? '-',
+            'profile_image' => fn($log) => $log->user->profile_image ?? '',
+            'title' => fn($log) => json_decode($log->data_current)->display_name ?? (json_decode($log->data_before)->display_name ?? '-'),
+            'email' => fn($log) => $log->user->email ?? '-',
+            'full_name' => fn($log) => $log->user->full_name ?? '-',
+            'full_mobile_number' => fn($log) => $log->user->full_mobile_number ?? '-',
+        ];
+    }
+
     public function logins()
     {
-        return view('admin.pages.logs.logins');
+        return view("{$this->viewPath}.logins");
     }
 
-    /**
-     * load logins in index page
-     * @param Request $request
-     * @return JsonResponse
-     * @throws Exception
-     */
-    public function load_logins(Request $request)
-    {
-        $logs = Log::query()->whereIn('type', ['try_login', 'login']);
-        $id = $request->get('id', false);
-        if ($id) {
-            $logs->where('id', $id);
-        }
-        $user_id = $request->get('user_id', false);
-        if ($user_id) {
-            $logs->where('user_id', $user_id);
-        }
-        $country_id = $request->get('country_id', false);
-        if ($country_id) {
-            $logs->where('country_id', $country_id);
-        }
-        $type = $request->get('type', false);
-        if ($type) {
-            $logs->where('type', $type);
-        }
-        $title = $request->get('title', false);
-        if ($title) {
-            $logs->where(function ($query) use ($title) {
-                return $query->whereRaw('CONVERT(data_before USING utf8mb4) like (?)', ["%" . '\"display_name\":' . "%" . $title . "%"])
-                    ->orWhereRaw('CONVERT(data_current USING utf8mb4) like (?)', ["%" . '\"display_name\":' . "%" . $title . "%"]);
-            });
-        }
-        $start_date = $request->get('start_date', false);
-        if ($start_date) {
-            $logs->whereDate('created_at', '>=', $start_date);
-        }
-        $end_date = $request->get('end_date', false);
-        if ($end_date) {
-            $logs->whereDate('created_at', '<=', $end_date);
-        }
-        return DataTables::make($logs)
-            ->escapeColumns([])
-            ->addColumn('created_at', function ($log) {
-                return Carbon::parse($log->created_at)->toDateString();
-            })
-            ->addColumn('country_name', function ($log) {
-                return $log->country->name ?? '-';
-            })
-            ->addColumn('profile_image', function ($log) {
-                return $log->user->profile_image;
-            })
-            ->addColumn('title', function ($log) {
-                return json_decode($log->data_current)->display_name ?? (json_decode($log->data_before)->display_name ?? '-');
-            })
-            ->addColumn('email', function ($log) {
-                return $log->user->email;
-            })
-            ->addColumn('full_name', function ($log) {
-                return $log->user->full_name;
-            })
-            ->addColumn('full_mobile_number', function ($log) {
-                return $log->user->full_mobile_number;
-            })
-            ->addColumn('actions', function ($question) {
-                return null;
-            })
-            ->make();
-    }
-
-    /**
-     * Show the details page.
-     * @param $id
-     * @return Factory|View|Application|\Illuminate\View\View
-     */
     public function view($id)
     {
         $data = Log::query()->findOrFail($id);
-        return view('admin.pages.logs.show', ['data' => $data]);
-
-    }
-
-    /**
-     * Delete Item
-     * @param Request $request
-     * @return ResponseFactory|Application|Response
-     */
-    public function destroy(Request $request)
-    {
-        $data = Log::query()->findOrFail($request->get('id'));
-        if (!$data) return response(["msg" => "not found"], 404);
-        if ($data->delete()) {
-            return response(["msg" => "success"], 200);
-        } else {
-            return response(["msg" => "error"], 400);
-        }
+        return view("{$this->viewPath}.show", compact('data'));
     }
 }

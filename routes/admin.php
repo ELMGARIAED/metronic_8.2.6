@@ -250,6 +250,6 @@ Route::name('admin.')->group(function () {
         Route::middleware('permission:show_logs')->get('/view/{id}', 'view')->name('view');
         Route::middleware('permission:delete_logs')->post('/delete', 'destroy')->name('destroy');
         Route::middleware('permission:show_login_logs')->get('/logins', 'logins')->name('logins');
-        Route::middleware('permission:show_login_logs')->get('/load_logins', 'load_logins')->name('load_logins');
+        Route::middleware('permission:show_login_logs')->get('/load_logins', 'load')->name('load_logins');
     });
 });
