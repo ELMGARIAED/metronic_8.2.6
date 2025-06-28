@@ -263,11 +263,7 @@
                     },
                     plugins: {
                         trigger: new FormValidation.plugins.Trigger(),
-                        bootstrap: new FormValidation.plugins.Bootstrap5({
-                            rowSelector: '.fv-row',
-                            eleInvalidClass: '',  // comment to enable invalid state icons
-                            eleValidClass: '' // comment to enable valid state icons
-                        })
+                        bootstrap: new FormValidation.plugins.Bootstrap5({ rowSelector: '.fv-row' })
                     }
                 }
             );
