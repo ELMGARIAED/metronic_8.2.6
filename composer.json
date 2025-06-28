@@ -19,6 +19,7 @@
         "league/flysystem-sftp-v3": "3.0",
         "mavinoo/laravel-batch": "^2.4",
         "opcodesio/log-viewer": "^3.18",
+        "predis/predis": "^3.0",
         "yajra/laravel-datatables-oracle": "^12.4"
     },
     "require-dev": {
