@@ -164,7 +164,7 @@ function direction(?string $dot = null): string
  * @param string|null $defaultValue
  * @return void
  */
-function writeMissingTranslation(string $group, string $key, string $defaultValue = null): void
+function writeMissingTranslation(string $group, string $key, ?string $defaultValue = null): void
 {
     $defaultValue ??= $key;
     $languages = ['en', 'ar'];
