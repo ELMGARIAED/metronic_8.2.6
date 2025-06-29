@@ -59,7 +59,7 @@ abstract class BaseAdminController extends Controller
 
         $dataTable = DataTables::make($query)
             ->escapeColumns([])
-            ->addColumn('created_at', fn($item) => Carbon::parse($item->created_at)->toDateString())
+            ->addColumn('created_at', fn($item) => Carbon::parse($item->created_at)->toDateTimeString())
             ->addColumn('actions', fn($item) => null);
 
         foreach ($this->getExtraColumns() as $key => $callback) {
