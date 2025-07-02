@@ -19,7 +19,6 @@
             ['title' => $data->type_name . ' ' . admin($data->model_type_name), 'route' => route('admin.logs.view', $data->id)],
         ];
     @endphp
-
     @foreach($breadcrumbs as $breadcrumb)
         <div class="menu-item menu-here-bg menu-lg-down-accordion me-0 me-lg-2"
              data-kt-menu-trigger="{default: 'click', lg: 'hover'}"
@@ -35,7 +34,6 @@
         </div>
     @endforeach
 @endsection
-
 @section('content')
     <div class="d-flex flex-column flex-column-fluid">
         <div id="kt_app_content" class="app-content flex-column-fluid">
@@ -170,7 +168,6 @@
         </div>
     </div>
 @endsection
-
 @section('scripts')
     <script src="{{ asset('/adminAssets/plugins/custom/datatables/datatables.bundle.js') }}"></script>
 @endsection
