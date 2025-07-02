@@ -1,14 +1,11 @@
 @extends('admin.layout.master')
-
 @section('pageTitle')
     {{ $data->type_name . ' ' . admin($data->model_type_name) }}
 @endsection
-
 @section('styles')
     <link href="{{ asset('/adminAssets/plugins/custom/datatables/datatables.bundle.' . direction('.') . 'css') }}"
           rel="stylesheet" type="text/css"/>
 @endsection
-
 @section('header_links')
     @php
         $breadcrumbs = [

@@ -3,41 +3,31 @@
     {{admin('Admin Contacts Management')}}
 @endsection
 @section('styles')
-    <link href="{{asset('/adminAssets/plugins/custom/datatables/datatables.bundle.'.direction('.').'css')}}"
+    <link href="{{ asset('/adminAssets/plugins/custom/datatables/datatables.bundle.' . direction('.') . 'css') }}"
           rel="stylesheet" type="text/css"/>
 @endsection
 @section('header_links')
-    <!--begin:Menu item-->
-    <div data-kt-menu-trigger="{default: 'click', lg: 'hover'}" data-kt-menu-placement="bottom-start"
-         class="menu-item menu-here-bg menu-lg-down-accordion me-0 me-lg-2">
-        <!--begin:Menu link-->
-        <a href="{{route('admin.home')}}" class="menu-link">
-            <span class="menu-title">{{admin('Home')}}</span>
-            <span class="menu-arrow d-lg-none"></span>
-        </a>
-        <!--end:Menu link-->
-
-    </div>
-    <!--end:Menu item-->
-    <!--begin:Menu item-->
-    <div data-kt-menu-trigger="{default: 'click', lg: 'hover'}" data-kt-menu-placement="bottom-start"
-         class="menu-item menu-here-bg menu-lg-down-accordion me-0 me-lg-2">
-        <!--begin:Menu link-->
-        <span class="bullet bg-gray-500 w-5px h-2px"></span>
-        <!--end:Menu link-->
-    </div>
-    <!--end:Menu item-->
-    <!--begin:Menu item-->
-    <div data-kt-menu-trigger="{default: 'click', lg: 'hover'}" data-kt-menu-placement="bottom-start"
-         class="menu-item menu-here-bg menu-lg-down-accordion me-0 me-lg-2">
-        <!--begin:Menu link-->
-        <a href="{{route('admin.admin_contacts.index')}}" class="menu-link">
-            <span class="menu-title">{{admin('Admin Contacts Management')}}</span>
-            <span class="menu-arrow d-lg-none"></span>
-        </a>
-        <!--end:Menu link-->
-    </div>
-    <!--end:Menu item-->
+    @php
+        $breadcrumbs = [
+            ['title' => admin('Home'), 'route' => route('admin.home')],
+            null,
+            ['title' => admin('Admin Contacts Management'), 'route' => route('admin.admin_contacts.index')],
+        ];
+    @endphp
+    @foreach($breadcrumbs as $breadcrumb)
+        <div class="menu-item menu-here-bg menu-lg-down-accordion me-0 me-lg-2"
+             data-kt-menu-trigger="{default: 'click', lg: 'hover'}"
+             data-kt-menu-placement="bottom-start">
+            @if($breadcrumb)
+                <a href="{{ $breadcrumb['route'] }}" class="menu-link">
+                    <span class="menu-title">{{ $breadcrumb['title'] }}</span>
+                    <span class="menu-arrow d-lg-none"></span>
+                </a>
+            @else
+                <span class="bullet bg-gray-500 w-5px h-2px"></span>
+            @endif
+        </div>
+    @endforeach
 @endsection
 @section('content')
     <div class="d-flex flex-column flex-column-fluid">
@@ -112,8 +102,8 @@
             <!--end::Content-->
         </div>
         @endsection
-        @section('scripts')
-            <script src="{{ asset('/adminAssets/plugins/custom/datatables/datatables.bundle.js') }}"
-                    type="text/javascript"></script>
-            @include('admin.js.pages.admin_contacts.index')
+@section('scripts')
+    <script src="{{ asset('/adminAssets/plugins/custom/datatables/datatables.bundle.js') }}"
+            type="text/javascript"></script>
+    @include('admin.js.pages.admin_contacts.index')
 @endsection
