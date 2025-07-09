@@ -1,9 +1,9 @@
 -- phpMyAdmin SQL Dump
--- version 5.2.1
+-- version 5.2.2
 -- https://www.phpmyadmin.net/
 --
 -- Host: localhost:3306
--- Generation Time: Jun 25, 2025 at 10:17 AM
+-- Generation Time: Jul 09, 2025 at 01:52 PM
 -- Server version: 8.0.30
 -- PHP Version: 8.3.9
 
@@ -31,8 +31,8 @@ CREATE TABLE `admin_contacts` (
   `id` bigint UNSIGNED NOT NULL,
   `email` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
   `subject` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
-  `content` blob,
-  `reply` blob,
+  `content` longtext COLLATE utf8mb4_unicode_ci,
+  `reply` longtext COLLATE utf8mb4_unicode_ci,
   `status` enum('active','inactive') CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'active',
   `updated_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
   `created_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP
@@ -716,8 +716,8 @@ CREATE TABLE `faqs` (
   `id` bigint UNSIGNED NOT NULL,
   `ar_name` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
   `en_name` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
-  `ar_value` blob NOT NULL,
-  `en_value` blob NOT NULL,
+  `ar_value` longtext COLLATE utf8mb4_unicode_ci NOT NULL,
+  `en_value` longtext COLLATE utf8mb4_unicode_ci NOT NULL,
   `status` enum('active','inactive') CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'active',
   `updated_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
   `created_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP
@@ -733,8 +733,8 @@ CREATE TABLE `general_settings` (
   `id` bigint UNSIGNED NOT NULL,
   `ar_name` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
   `en_name` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
-  `ar_description` blob,
-  `en_description` blob,
+  `ar_description` longtext COLLATE utf8mb4_unicode_ci,
+  `en_description` longtext COLLATE utf8mb4_unicode_ci,
   `ar_company_name` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
   `en_company_name` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
   `ar_address` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
@@ -809,16 +809,16 @@ CREATE TABLE `job_batches` (
 CREATE TABLE `logs` (
   `id` bigint UNSIGNED NOT NULL,
   `user_id` bigint UNSIGNED NOT NULL,
-  `data_before` blob,
-  `data_current` blob,
-  `type` enum('add','edit','delete','activate','disable','try_login','login','accept','reject','reply') COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'add',
-  `model_type` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `data_before` json DEFAULT NULL,
+  `data_current` json DEFAULT NULL,
+  `type` enum('add','edit','delete','activate','disable','try_login','login','accept','reject','reply') CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'add',
+  `model_type` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
   `model_id` bigint UNSIGNED NOT NULL,
-  `ip` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `ip` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
   `country_id` bigint UNSIGNED DEFAULT NULL,
-  `country_code` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
-  `city` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
-  `region` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `country_code` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `city` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `region` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
   `updated_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
   `created_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
@@ -975,8 +975,8 @@ CREATE TABLE `pages` (
   `key` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
   `ar_name` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
   `en_name` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
-  `ar_value` longblob NOT NULL,
-  `en_value` longblob NOT NULL,
+  `ar_value` longtext COLLATE utf8mb4_unicode_ci NOT NULL,
+  `en_value` longtext COLLATE utf8mb4_unicode_ci NOT NULL,
   `status` enum('active','inactive') CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'active',
   `updated_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
   `created_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP
@@ -987,9 +987,9 @@ CREATE TABLE `pages` (
 --
 
 INSERT INTO `pages` (`id`, `key`, `ar_name`, `en_name`, `ar_value`, `en_value`, `status`, `updated_at`, `created_at`) VALUES
-(1, 'privacy_policy', 'سياسة الخصوصية', 'Privacy Policy', 0x3c7020636c6173733d224d736f4e6f726d616c22206469723d2252544c22207374796c653d226d617267696e3a2030636d3b206261636b67726f756e642d696d6167653a20696e697469616c3b206261636b67726f756e642d706f736974696f6e3a20696e697469616c3b206261636b67726f756e642d73697a653a20696e697469616c3b206261636b67726f756e642d7265706561743a20696e697469616c3b206261636b67726f756e642d6174746163686d656e743a20696e697469616c3b206261636b67726f756e642d6f726967696e3a20696e697469616c3b206261636b67726f756e642d636c69703a20696e697469616c3b20666f6e742d73697a653a20313270743b20666f6e742d66616d696c793a2043616c696272692c2073616e732d73657269663b20636f6c6f723a20233030303030303b20646972656374696f6e3a2072746c3b20756e69636f64652d626964693a20656d6265643b20746578742d616c69676e3a2063656e7465723b223e3c7374726f6e673ed8b3d98ad8a7d8b3d8a920d8a7d984d8aed8b5d988d8b5d98ad8a93c2f7374726f6e673e3c2f703e, 0x3c70207374796c653d22746578742d616c69676e3a2063656e7465723b223e5072697661637920506f6c6963793c2f703e, 'active', '2024-08-09 13:38:24', '2024-08-09 11:07:33'),
-(2, 'term_conditions ', 'الشروط و الأحكام', 'Terms And Conditions', 0x3c70207374796c653d22746578742d616c69676e3a2063656e7465723b223e3c7374726f6e673ed8a7d984d8b4d8b1d988d8b720d98820d8a7d984d8a3d8add983d8a7d9853c2f7374726f6e673e3c2f703e, 0x3c70207374796c653d22746578742d616c69676e3a2063656e7465723b223e3c656d3e5465726d7320416e6420436f6e646974696f6e733c2f656d3e3c2f703e, 'active', '2024-08-09 13:38:58', '2024-08-09 11:07:37'),
-(3, 'about_us', 'من نحن', 'About Us', 0x3c70207374796c653d22746578742d616c69676e3a2063656e7465723b223e3c7374726f6e673ed985d98620d986d8add9863c2f7374726f6e673e3c2f703e, 0x3c70207374796c653d22746578742d616c69676e3a2063656e7465723b223e3c656d3e41626f75742055733c2f656d3e3c2f703e, 'active', '2024-08-09 13:39:25', '2024-08-09 11:07:53');
+(1, 'privacy_policy', 'سياسة الخصوصية', 'Privacy Policy', '<p class=\"MsoNormal\" dir=\"RTL\" style=\"margin: 0cm; background-image: initial; background-position: initial; background-size: initial; background-repeat: initial; background-attachment: initial; background-origin: initial; background-clip: initial; font-size: 12pt; font-family: Calibri, sans-serif; color: #000000; direction: rtl; unicode-bidi: embed; text-align: center;\"><strong>سياسة الخصوصية</strong></p>', '<p style=\"text-align: center;\">Privacy Policy</p>', 'active', '2024-08-09 13:38:24', '2024-08-09 11:07:33'),
+(2, 'term_conditions ', 'الشروط و الأحكام', 'Terms And Conditions', '<p style=\"text-align: center;\"><strong>الشروط و الأحكام</strong></p>', '<p style=\"text-align: center;\"><em>Terms And Conditions</em></p>', 'active', '2024-08-09 13:38:58', '2024-08-09 11:07:37'),
+(3, 'about_us', 'من نحن', 'About Us', '<p style=\"text-align: center;\"><strong>من نحن</strong></p>', '<p style=\"text-align: center;\"><em>About Us</em></p>', 'active', '2024-08-09 13:39:25', '2024-08-09 11:07:53');
 
 -- --------------------------------------------------------
 
@@ -1302,8 +1302,8 @@ CREATE TABLE `walkthroughs` (
   `id` bigint UNSIGNED NOT NULL,
   `en_title` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
   `ar_title` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
-  `en_description` blob NOT NULL,
-  `ar_description` blob NOT NULL,
+  `en_description` longtext COLLATE utf8mb4_unicode_ci NOT NULL,
+  `ar_description` longtext COLLATE utf8mb4_unicode_ci NOT NULL,
   `image` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT '/uploads/placeholder/default_image.png',
   `status` enum('active','inactive') CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'active',
   `updated_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,

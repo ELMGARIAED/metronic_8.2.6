@@ -15,8 +15,8 @@ return new class extends Migration
         Schema::create('logs', function (Blueprint $table) {
             $table->bigIncrements('id');
             $table->unsignedBigInteger('user_id');
-            $table->binary('data_before')->nullable();
-            $table->binary('data_current')->nullable();
+            $table->json('data_before')->nullable();
+            $table->json('data_current')->nullable();
             $table->enum('type', ['add', 'edit', 'delete','activate','disable','try_login','login','accept','reject','reply'])->default('add');
             $table->morphs('model');
             $table->string('ip')->nullable();

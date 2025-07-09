@@ -16,8 +16,8 @@ return new class extends Migration
             $table->bigIncrements('id');
             $table->string('en_title');
             $table->string('ar_title');
-            $table->binary('en_description');
-            $table->binary('ar_description');
+            $table->longText('en_description');
+            $table->longText('ar_description');
             $table->string('image')->default('/uploads/placeholder/default_image.png');
             $table->enum('status', ['active', 'inactive'])->default('active');
             $table->timestamp('updated_at')->default(DB::raw('CURRENT_TIMESTAMP on update CURRENT_TIMESTAMP'));

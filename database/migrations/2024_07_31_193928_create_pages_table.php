@@ -17,8 +17,8 @@ return new class extends Migration
             $table->string('key');
             $table->string('ar_name');
             $table->string('en_name');
-            $table->binary('ar_value');
-            $table->binary('en_value');
+            $table->longText('ar_value');
+            $table->longText('en_value');
             $table->enum('status', ['active', 'inactive'])->default('active');
             $table->timestamp('updated_at')->default(DB::raw('CURRENT_TIMESTAMP on update CURRENT_TIMESTAMP'));
             $table->timestamp('created_at')->default(DB::raw('CURRENT_TIMESTAMP'));

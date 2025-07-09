@@ -16,8 +16,8 @@ return new class extends Migration
             $table->bigIncrements('id');
             $table->string('email');
             $table->string('subject')->nullable();
-            $table->binary('content')->nullable();
-            $table->binary('reply')->nullable();
+            $table->longText('content')->nullable();
+            $table->longText('reply')->nullable();
             $table->enum('status', ['active', 'inactive'])->default('active');
             $table->timestamp('updated_at')->default(DB::raw('CURRENT_TIMESTAMP on update CURRENT_TIMESTAMP'));
             $table->timestamp('created_at')->default(DB::raw('CURRENT_TIMESTAMP'));

@@ -16,8 +16,8 @@ return new class extends Migration
             $table->bigIncrements('id');
             $table->string('ar_name');
             $table->string('en_name');
-            $table->binary('ar_description')->nullable();
-            $table->binary('en_description')->nullable();
+            $table->longText('ar_description')->nullable();
+            $table->longText('en_description')->nullable();
             $table->string('ar_company_name')->nullable();
             $table->string('en_company_name')->nullable();
             $table->string('ar_address')->nullable();
