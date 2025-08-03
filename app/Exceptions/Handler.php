@@ -2,6 +2,7 @@
 namespace App\Exceptions;
 
 use Exception;
+use Illuminate\Http\Exceptions\ThrottleRequestsException;
 use Throwable;
 use Illuminate\Support\Arr;
 use Illuminate\Http\Request;
@@ -129,7 +130,7 @@ class Handler extends ExceptionHandler
     protected function handleApiException(Throwable $e): JsonResponse
     {
         return match (true) {
-            $e instanceof AuthorizationException =>
+            $e instanceof AuthorizationException, $e instanceof GeneralException =>
             $this->setStatusCode(403)->respondWithError($e->getMessage()),
 
             $e instanceof MethodNotAllowedHttpException =>
@@ -144,8 +145,8 @@ class Handler extends ExceptionHandler
             $e instanceof ModelNotFoundException =>
             $this->setStatusCode(403)->respondWithError('The requested item is not available'),
 
-            $e instanceof GeneralException =>
-            $this->setStatusCode(403)->respondWithError($e->getMessage()),
+            $e instanceof ThrottleRequestsException =>
+            $this->setStatusCode(429)->respondWithError('Too many requests, please try again later'),
 
             $e instanceof ValidationException =>
             $this->setStatusCode(422)->respondWithError($this->extractValidationMessage($e)),
