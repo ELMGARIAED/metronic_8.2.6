@@ -5,6 +5,7 @@ use App\Http\Middleware\CheckPermission;
 use App\Http\Middleware\IsEmailActivation;
 use App\Http\Middleware\IsMobileActivation;
 use App\Http\Middleware\Localization;
+use App\Http\Middleware\SanitizeInput;
 use App\Http\Middleware\SetLocalLanguage;
 use Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse;
 use Illuminate\Cookie\Middleware\EncryptCookies;
@@ -46,6 +47,7 @@ return Application::configure(basePath: dirname(__DIR__))
             'IsEmailActivation' => IsEmailActivation::class,
             'IsMobileActivation' => IsMobileActivation::class,
             'permission' => CheckPermission::class,
+            'SanitizeInput' => SanitizeInput::class,
         ]);
         $middleware->group('web', [
             EncryptCookies::class,
@@ -56,15 +58,18 @@ return Application::configure(basePath: dirname(__DIR__))
             SubstituteBindings::class,
             Localization::class,
             SetLocalLanguage::class,
+            SanitizeInput::class,
         ]);
         $middleware->group('api', [
             'throttle:api',
             SubstituteBindings::class,
             SetLocalLanguage::class,
+            SanitizeInput::class,
         ]);
         $middleware->group('webhooks', [
             'throttle:api',
             SubstituteBindings::class,
+            SanitizeInput::class,
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions) {
