@@ -20,7 +20,7 @@ class SanitizeInput
         // SQL Injection
         '/\b(select|insert|update|delete|drop|union|truncate|alter|create)\b\s/i',
         '/\b(and|or)\b\s+[\'"]?\w+[\'"]?\s*=\s*[\'"]?\w+[\'"]?/i',
-        '/(--|#|\/\*)/',
+        '/(--|\/\*|\*\/)/',
         '/\b(sleep|benchmark|load_file|outfile)\b/i',
         '/(dbms_pipe\.receive_message|dbms_lock\.sleep|utl_http\.request|utl_file)/i',
         '/(chr\(\d+\)|concat\s*\(|\w+\s*\(\s*chr\(\d+\))/i',
