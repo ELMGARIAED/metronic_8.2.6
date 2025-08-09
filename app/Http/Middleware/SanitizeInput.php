@@ -15,7 +15,7 @@ class SanitizeInput
         '/<\?php/i',
 
         // Dangerous PHP functions
-        '/(shell_exec|exec|passthru|system|proc_open|popen|eval|assert|phpinfo|preg_replace|chmod|chown|unlink|fopen|fwrite|fclose)/i',
+        '/\b(shell_exec|exec|passthru|system|proc_open|popen|eval|assert|phpinfo|preg_replace|chmod|chown|unlink|fopen|fwrite|fclose)\b\s*\(/i',
 
         // SQL Injection
         '/\b(select|insert|update|delete|drop|union|truncate|alter|create)\b\s/i',
