@@ -59,24 +59,43 @@ class SanitizeInput
 
         // Validate uploaded files
         foreach ($request->files->all() as $key => $file) {
-            if ($file && $file->isValid()) {
-                $ext = strtolower($file->getClientOriginalExtension());
-                if (in_array($ext, $this->dangerousFileExtensions)) {
-                    Log::warning("Blocked dangerous file extension [$ext] in [$key]");
-                    return $this->abortResponse("Invalid file type uploaded.");
+            if (is_array($file)) {
+                foreach ($file as $f) {
+                    if ($f && $f->isValid()) {
+                        if ($this->isDangerousFile($f, $key)) {
+                            return $this->abortResponse("Invalid file uploaded.");
+                        }
+                    }
                 }
-
-                $mime = $file->getMimeType();
-                $allowed = collect($this->allowedMimePatterns)->contains(fn($pattern) => str_starts_with($mime, $pattern));
-
-                if (!$allowed) {
-                    Log::warning("Blocked MIME [$mime] not matching any allowed types in [$key]");
-                    return $this->abortResponse("Unsupported file type.");
+            } else {
+                if ($file && $file->isValid()) {
+                    if ($this->isDangerousFile($file, $key)) {
+                        return $this->abortResponse("Invalid file uploaded.");
+                    }
                 }
             }
         }
 
         return $next($request);
+    }
+    protected function isDangerousFile($file, $key): bool
+    {
+        $ext = strtolower($file->getClientOriginalExtension());
+        if (in_array($ext, $this->dangerousFileExtensions)) {
+            Log::warning("Blocked dangerous file extension [$ext] in [$key]");
+            return true;
+        }
+
+        $mime = $file->getMimeType();
+        $allowed = collect($this->allowedMimePatterns)
+            ->contains(fn($pattern) => str_starts_with($mime, $pattern));
+
+        if (!$allowed) {
+            Log::warning("Blocked MIME [$mime] not matching any allowed types in [$key]");
+            return true;
+        }
+
+        return false;
     }
 
     protected function sanitizeInputRecursive(array $inputs): ?array
