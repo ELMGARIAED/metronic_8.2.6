@@ -149,7 +149,7 @@ class Handler extends ExceptionHandler
             $this->setStatusCode(429)->respondWithError('Too many requests, please try again later'),
 
             $e instanceof ValidationException =>
-            $this->setStatusCode(422)->respondWithError($this->extractValidationMessage($e)),
+            $this->setStatusCode($e->status ?? 422)->respondWithError($this->extractValidationMessage($e)),
 
             $e instanceof UnauthorizedHttpException =>
             $this->setStatusCode($e->getStatusCode())->respondWithError('Token has not been provided.'),
