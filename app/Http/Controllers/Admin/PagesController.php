@@ -9,7 +9,7 @@ use Illuminate\Http\Request;
 class PagesController extends BaseAdminController
 {
     protected string $modelClass = Page::class;
-    protected string $viewPath = 'admin.pages.settings.Pages';
+    protected string $viewPath = 'admin.pages.settings.pages';
     protected array $formFields = ['en_name', 'ar_name', 'en_value', 'ar_value'];
     protected array $displayNameFields = ['name'];
     protected bool $useLogs = true;
