@@ -1,7 +1,7 @@
 @extends('admin.layout.master')
 @section('pageTitle')
     {{$data->name}}
-@endsection 
+@endsection
 @section('header_links')
     @php
         $breadcrumbs = [
