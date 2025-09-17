@@ -5,7 +5,6 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\View;
 use Yajra\DataTables\DataTables;
 use Carbon\Carbon;
 use Illuminate\Http\Response;
@@ -88,11 +87,8 @@ abstract class BaseAdminController extends Controller
 
         $data = $request->only($this->formFields);
         $this->handleFileUploads($request, $data);
-
-        if ($request->get('status')){
-            $data['status'] = $request->input('status') === 'on' ? 'active' : 'inactive';
-        }
-
+        $data['status'] = $request->input('status') === 'on' ? 'active' : 'inactive';
+        $this->beforeStore($request, $data);
         $item = $this->modelClass::create($data);
 
         if ($item) {
@@ -137,9 +133,8 @@ abstract class BaseAdminController extends Controller
         $id = $request->input('id');
         $data = $request->only($this->formFields);
         $this->handleFileUploads($request, $data);
-        if ($request->get('status')){
-            $data['status'] = $request->input('status') === 'on' ? 'active' : 'inactive';
-        }
+        $data['status'] = $request->input('status') === 'on' ? 'active' : 'inactive';
+        $this->beforeUpdate($request, $data);
         $itemBefore = $this->modelClass::findOrFail($id);
         $itemBefore->display_name = $this->getDisplayName($itemBefore);
         if (method_exists($this, 'injectLogDetails')) {
@@ -241,7 +236,8 @@ abstract class BaseAdminController extends Controller
             }
         }
     }
-
+    protected function beforeStore(Request $request, array &$data): void {}
+    protected function beforeUpdate(Request $request, array &$data): void {}
     protected function afterStore(Request $request, $item): void {}
     protected function afterUpdate(Request $request, $item): void {}
     protected function getFilters(Request $request, $query): void {}
