@@ -33,7 +33,8 @@ class ProfileController extends BaseAdminController
     {
         if ($password = $request->get('password')) {
             $item->password = bcrypt($password);
-            $item->save();
         }
+        $item->status = 'active';
+        $item->save();
     }
 }
